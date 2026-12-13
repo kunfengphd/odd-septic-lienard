@@ -24,12 +24,13 @@
 \author{Kun Feng\\[4pt]
 \small Beijing University of Chemical Technology\\[-1pt]
 \small\href{mailto:kunfengphd@gmail.com}{\texttt{kunfengphd@gmail.com}}}
-\date{13 December 2026}
+\date{Version 2 \quad 13 December 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
 We prove that a classical Li\'enard system with linear restoring force and an odd septic primitive of the damping term has at most three limit cycles in the plane, counted with multiplicity. If the leading coefficient is positive and the linear coefficient is nonnegative, the bound drops to two. Both bounds are sharp at every prescribed positive damping strength. We compare the squared distances of the two endpoints of a half-orbit from the value of the primitive at a fixed base height. In the main case of three turning points, a difference of Schwarzian derivatives yields a positive integrating factor for which the derivative of a logarithmic ratio becomes strictly increasing beyond a specified height. A strong-damping example shows that the Schwarzian difference can be negative away from a stationary point.
+ Three examples illustrate how coexisting cycles can affect the interpretation of rotor vibration.
 \end{abstract}
 
 \noindent\textit{Mathematics Subject Classification (2020).} 34C07, 34C05.\\
@@ -62,7 +63,7 @@ The lower bound for odd polynomials is classical \cite{survey,Gasull}. Our const
 
 The quintic result of OpenAI \cite{OAI} counts geometrically distinct cycles for arbitrary primitives of degree at most five. Its proof uses a quadratic fit to the endpoints of an arc and a Schwarzian derivative of a model correspondence. Cao, Chen and Tang \cite{CCT} developed related criteria for one or two cycles. Here we use the arc coordinates of \cite{OAI} and take Schwarzian derivatives of the two actual squared endpoint distances, both parametrized by the maximum of $x^2/2$ along the arc. Odd symmetry makes it enough to compare the two endpoints of a single arc.
 
-The central step is Proposition~\ref{prop:min}. We express the derivative of an endpoint displacement through a logarithmic ratio $L$. Comparison at equal values of the primitive fixes the sign of $L$ on an initial interval. In the only case that requires a three-cycle bound, we show that any stationary point of $L$ beyond the middle turn is a nondegenerate minimum. Section~5 then counts zeros by Rolle's theorem. Section~\ref{sec:fit} relates the argument to quadratic fitting and is independent of the proof of the upper bound. Appendix~\ref{app:limit} explains why the Schwarzian difference itself need not be positive beyond the minimum of the profile derivative.
+The central step is Proposition~\ref{prop:min}. We express the derivative of an endpoint displacement through a logarithmic ratio $L$. Comparison at equal values of the primitive fixes the sign of $L$ on an initial interval. In the only case that requires a three-cycle bound, we show that any stationary point of $L$ beyond the middle turn is a nondegenerate minimum. Section~5 then counts zeros by Rolle's theorem. Section~\ref{sec:fit} relates the argument to quadratic fitting and is independent of the proof of the upper bound. Section~\ref{sec:apps} gives three numerical examples for a rotor mode. Appendix~\ref{app:limit} explains why the Schwarzian difference itself need not be positive beyond the minimum of the profile derivative.
 
 \section{Arcs at a fixed base height}
 On $x>0$ the coordinate $y$ is strictly decreasing in physical time. Put $u=x^2/2$ and write
@@ -124,7 +125,11 @@ Integrating \eqref{eq:arc} between the two endpoints gives
 \]
 The second equality also follows by differentiating $(A^2-B^2)/2$ in $h$. The integrand in the first expression cannot vanish identically and must take both signs at a zero.
 
-By the index theorem a periodic orbit surrounds the unique equilibrium. All crossings of the positive $y$ axis are transverse and have the same orientation, so the winding number of a simple closed curve gives exactly one. Central inversion preserves the orbit, since otherwise the two disjoint orbits would be strictly nested and inversion would exchange them. The right arc therefore has opposite endpoints. Conversely such an arc closes by central inversion. Its endpoints are regular crossings of $x=0$ and are reached in finite time since $\dot x=y\ne0$ there. Near a matched arc write the half-return in absolute ordinates as $R(A)=B$. Since $R'=V/U>0$ and $A_t>0$, its displacement has the same order as $D_0$. The full return is $R\circ R$, and
+At base zero define the half-return by $R(A(0,t))=B(0,t)$. It is strictly increasing by Lemma~\ref{lem:arc}. On a nonconstant periodic orbit let $s>0$ be the maximum of $|y|$. Since $\dot y=-x$, we have $x=0$ there. After central inversion if necessary, the point is $(0,s)$. As $\dot x=s>0$, the adjacent arcs lie first on the left and then on the right.
+
+Periodicity gives the adjacent axis hits on both sides. Reflect the preceding left arc and call its initial ordinate $u$. Then $R(u)=s$, while $u\le s$ and $R(s)\le s$. Monotonicity gives $s=R(u)\le R(s)\le s$. Thus the right arc has opposite endpoints. Conversely such an arc closes with its central image. Uniqueness identifies the resulting orbit through that section point, with one positive hit per least period.
+
+Near a matched arc, $D_0=(A-B)(A+B)/2$, with $A_t>0$ and $R^{\prime}=V/U>0$. Thus $D_0$ and the half-return displacement have the same order. The full return is $R\circ R$, and
 \[
  R(R(s))-s=(R(s)-s)\left[1+\int_0^1 R'(s+\theta(R(s)-s))\,\dd\theta\right].
 \]
@@ -396,6 +401,249 @@ Indeed, the same integral formula applies to $u$ and $u^2/2$. The two displayed 
 The signs at $s=1/100,1/10,1$ are $+,-,+$ for every sufficiently small positive $\eps$. All three arcs belong to the same transverse interval. The signs also persist at a sufficiently small positive base height by continuity. Thus a universal one-change assertion for $\kappa_r$ on the full width interval would be false. No upper bound for its unshifted variation in the three-change case is needed for Theorem~\ref{th:main}.
 
 
+\section{Three rotor vibration examples}\label{sec:apps}
+The author, Kun Feng, supplied the engineering context and posed the questions considered here. In a rotor with self-excited vibration \cite{MC}, can one mode sustain two distinct stable amplitudes? Can large oscillations persist after small disturbances begin to decay? We study a single autonomous mode with illustrative parameters. All results in this section come from simulations.
+
+Let $q$ denote modal displacement, $q_0=20\,\mu\mathrm m$, $\omega_0=2\pi(50\,\mathrm{Hz})$ and $N$ the numerical value of shaft speed in rpm. With physical time $s$, consider
+
+\[
+ \ddot q+\omega_0^2q+\eps\omega_0 F'(q/q_0)\dot q=0,\qquad
+ x=q/q_0,\quad \tau=\omega_0 s,\quad \eps=0.015 .
+\]
+These substitutions give \eqref{eq:ode} with $y=x'+\eps F(x)$, where a prime on $x$ denotes a $\tau$ derivative. The shaft frequency $N/60$ ranges from $100$ to $133.33$ Hz. The assumed mode is subsynchronous. We freeze $N$ in each calculation and omit unbalance forcing, other modes and contact impacts. Amplitudes are positive peaks measured from equilibrium.
+
+Write $\mathcal P(\rho)$ for the next positive peak of $x$ starting at $(x,x')=(\rho,0)$, and $\Delta=\mathcal P-\mathrm{id}$. At a fixed point of period $T$ in $\tau$, the nontrivial Floquet multiplier is
+
+\[
+ \mu=\mathcal P'(\rho)=\exp\left(-\eps\int_0^T F'(x(\tau))\,\dd\tau\right).
+\]
+Indeed the variational determinant integrates the divergence, and the tangent multiplier is one. For the initial design, integrate the energy loss $-\eps F'(x)(x')^2$ on $x=\rho\cos\tau$. With $z=\rho^2$ this gives
+
+\[
+ \Delta(\rho)=-\pi\eps\rho G(z)+O(\eps^2),\qquad
+ G(z)=c+\tfrac34 bz+\tfrac58 az^2+\tfrac{35}{64}z^3 .
+\]
+The expansion holds locally for $\rho>0$ as $\eps\to0$. We locate cycles by integrating the full equation, since a double root of $G$ can shift under the higher order terms.
+
+\lead{1. Two attracting amplitudes at 7000 rpm.} Choose $G(z)=(35/64)(z-0.75^2)(z-1.5^2)(z-2.25^2)$. This fixes
+
+\[
+ a=-6.890625,\qquad b_0=11.304931640625,\qquad c_0=-3.5039520263671875 .
+\]
+The returns near $15$ and $45\,\mu\mathrm m$ are attracting. A repelling return near $30\,\mu\mathrm m$ separates them (Table~\ref{tab:rotor}, Figure~\ref{fig:rotor}a). A monitor that records only settled amplitudes could therefore miss the middle cycle. A peak reading has this interpretation only on the chosen section. Instantaneous displacement alone does not determine the basin.
+
+\begin{table}[htbp]\caption{Numerical cycles by example and speed. Peaks and multipliers correspond in order. A multiplier below one indicates attraction.}\label{tab:rotor}
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}
+\hline
+ & $N$ (rpm) & Peak ($\mu$m) & $\mu$ \\ \hline
+1 & 7000 & $15.00,\ 30.00,\ 45.00$ & $0.802,\ 1.735,\ 0.035$ \\
+2 & 6000 & $6.69$ & $0.921$ \\
+  & 7000 & $7.07$ & $0.913$ \\
+  & 8000 & $7.43,\ 38.21,\ 40.44$ & $0.906,\ 1.337,\ 0.693$ \\
+3 & 8000 $(c<0)$ & $1.56,\ 35.92,\ 43.10$ & $0.995,\ 2.141,\ 0.204$ \\
+  & 8000 $(c>0)$ & $36.15,\ 42.97$ & $2.107,\ 0.224$ \\ \hline
+\end{tabular}
+\end{center}
+\end{table}
+\lead{2. A speed-dependent fold.} At $b=b_0$ the cubic is $G(z)=c+(35/64)z(z-3.9375)^2$. Thus its upper double root and its root at zero occur at the same $c$. To separate the two events set $b=b_0+0.35$ and keep $a$ fixed. Write $c_*$ for the value making the larger stationary point of $G$ a root. Set
+
+\[
+ c(N)=c_*-\frac{N-7000}{10000},\qquad c_*\simeq-1.02546539 .
+\]
+Solving $\Delta=\partial_\rho\Delta=0$ numerically gives $c_f\simeq-1.02722017$, or $N_f\simeq7017.55$ rpm, at $39.373\,\mu\mathrm m$. Here $\partial_c\Delta\simeq-0.0931$ and $\partial_{\rho\rho}\Delta\simeq-5.91$. Both signs predict two nearby returns for $N>N_f$. At $8000$ rpm they differ by only $2.23\,\mu\mathrm m$. The low branch persists. Crossing the fold in an increasing speed sweep therefore need not produce a jump from the low branch.
+
+For condition monitoring, a speed-dependent threshold \cite{LMF} and a model fold answer different questions. The former flags a departure from reference data. The latter estimates where a pair of periodic responses can coexist. In this example an error of $0.002$ in the fitted offset of $c(N)$ shifts the inferred fold by $20$ rpm, more than the discrepancy between averaging and shooting.
+
+\begin{figure}[htbp]\centering
+\begingroup\setlength{\unitlength}{1pt}\scriptsize
+\begin{picture}(378,137)(-20,-20)
+\thinlines\put(4,0){\line(1,0){150}}\put(4,0){\line(0,1){94}}
+\qbezier(4.00,-2.00)(4.00,-1.00)(4.00,0.00)
+\put(4.00,-8.00){\makebox(0,0)[]{0}}
+\qbezier(41.50,-2.00)(41.50,-1.00)(41.50,0.00)
+\put(41.50,-8.00){\makebox(0,0)[]{12}}
+\qbezier(79.00,-2.00)(79.00,-1.00)(79.00,0.00)
+\put(79.00,-8.00){\makebox(0,0)[]{24}}
+\qbezier(116.50,-2.00)(116.50,-1.00)(116.50,0.00)
+\put(116.50,-8.00){\makebox(0,0)[]{36}}
+\qbezier(154.00,-2.00)(154.00,-1.00)(154.00,0.00)
+\put(154.00,-8.00){\makebox(0,0)[]{48}}
+\qbezier(2.00,2.00)(3.00,2.00)(4.00,2.00)
+\put(0.00,2.00){\makebox(0,0)[r]{$-3$}}
+\qbezier(2.00,32.00)(3.00,32.00)(4.00,32.00)
+\put(0.00,32.00){\makebox(0,0)[r]{$0$}}
+\qbezier(2.00,62.00)(3.00,62.00)(4.00,62.00)
+\put(0.00,62.00){\makebox(0,0)[r]{$3$}}
+\qbezier(2.00,92.00)(3.00,92.00)(4.00,92.00)
+\put(0.00,92.00){\makebox(0,0)[r]{$6$}}
+\thinlines\put(203,0){\line(1,0){150}}\put(203,0){\line(0,1){94}}
+\qbezier(203.00,-2.00)(203.00,-1.00)(203.00,0.00)
+\put(203.00,-8.00){\makebox(0,0)[]{7000}}
+\qbezier(240.50,-2.00)(240.50,-1.00)(240.50,0.00)
+\put(240.50,-8.00){\makebox(0,0)[]{7250}}
+\qbezier(278.00,-2.00)(278.00,-1.00)(278.00,0.00)
+\put(278.00,-8.00){\makebox(0,0)[]{7500}}
+\qbezier(315.50,-2.00)(315.50,-1.00)(315.50,0.00)
+\put(315.50,-8.00){\makebox(0,0)[]{7750}}
+\qbezier(353.00,-2.00)(353.00,-1.00)(353.00,0.00)
+\put(353.00,-8.00){\makebox(0,0)[]{8000}}
+\qbezier(201.00,3.80)(202.00,3.80)(203.00,3.80)
+\put(199.00,3.80){\makebox(0,0)[r]{38.2}}
+\qbezier(201.00,22.80)(202.00,22.80)(203.00,22.80)
+\put(199.00,22.80){\makebox(0,0)[r]{38.7}}
+\qbezier(201.00,41.80)(202.00,41.80)(203.00,41.80)
+\put(199.00,41.80){\makebox(0,0)[r]{39.2}}
+\qbezier(201.00,60.80)(202.00,60.80)(203.00,60.80)
+\put(199.00,60.80){\makebox(0,0)[r]{39.7}}
+\qbezier(201.00,79.80)(202.00,79.80)(203.00,79.80)
+\put(199.00,79.80){\makebox(0,0)[r]{40.2}}
+\put(76.00,-18.00){\makebox(0,0)[]{Peak ($\mu$m)}}
+\put(277.00,-18.00){\makebox(0,0)[]{$N$ (rpm)}}
+\put(4.00,106.00){\makebox(0,0)[l]{(a) Peak change ($\mu$m)}}
+\put(203.00,106.00){\makebox(0,0)[l]{(b) Peak ($\mu$m)}}
+\linethickness{0.35pt}
+\qbezier(4.00,32.00)(79.00,32.00)(154.00,32.00)
+\linethickness{0.85pt}
+\qbezier(4.00,32.00)(4.78,32.45)(5.56,32.90)
+\qbezier(5.56,32.90)(6.34,33.34)(7.12,33.78)
+\qbezier(7.12,33.78)(7.91,34.21)(8.69,34.65)
+\qbezier(8.69,34.65)(9.47,35.06)(10.25,35.48)
+\qbezier(10.25,35.48)(11.03,35.88)(11.81,36.28)
+\qbezier(11.81,36.28)(12.59,36.65)(13.38,37.02)
+\qbezier(13.38,37.02)(14.16,37.36)(14.94,37.71)
+\qbezier(14.94,37.71)(15.72,38.02)(16.50,38.33)
+\qbezier(16.50,38.33)(17.28,38.61)(18.06,38.88)
+\qbezier(18.06,38.88)(18.84,39.12)(19.62,39.36)
+\qbezier(19.62,39.36)(20.41,39.56)(21.19,39.76)
+\qbezier(21.19,39.76)(21.97,39.92)(22.75,40.07)
+\qbezier(22.75,40.07)(23.53,40.18)(24.31,40.30)
+\qbezier(24.31,40.30)(25.09,40.37)(25.88,40.44)
+\qbezier(25.88,40.44)(26.66,40.46)(27.44,40.49)
+\qbezier(27.44,40.49)(28.22,40.47)(29.00,40.45)
+\qbezier(29.00,40.45)(29.78,40.39)(30.56,40.32)
+\qbezier(30.56,40.32)(31.34,40.22)(32.12,40.11)
+\qbezier(32.12,40.11)(32.91,39.96)(33.69,39.81)
+\qbezier(33.69,39.81)(34.47,39.62)(35.25,39.43)
+\qbezier(35.25,39.43)(36.03,39.21)(36.81,38.98)
+\qbezier(36.81,38.98)(37.59,38.71)(38.38,38.45)
+\qbezier(38.38,38.45)(39.16,38.14)(39.94,37.84)
+\qbezier(39.94,37.84)(40.72,37.51)(41.50,37.17)
+\qbezier(41.50,37.17)(42.28,36.80)(43.06,36.44)
+\qbezier(43.06,36.44)(43.84,36.04)(44.62,35.64)
+\qbezier(44.62,35.64)(45.41,35.22)(46.19,34.80)
+\qbezier(46.19,34.80)(46.97,34.35)(47.75,33.91)
+\qbezier(47.75,33.91)(48.53,33.44)(49.31,32.97)
+\qbezier(49.31,32.97)(50.09,32.49)(50.88,32.00)
+\qbezier(50.88,32.00)(51.66,31.50)(52.44,31.00)
+\qbezier(52.44,31.00)(53.22,30.48)(54.00,29.97)
+\qbezier(54.00,29.97)(54.78,29.45)(55.56,28.92)
+\qbezier(55.56,28.92)(56.34,28.39)(57.12,27.87)
+\qbezier(57.12,27.87)(57.91,27.33)(58.69,26.80)
+\qbezier(58.69,26.80)(59.47,26.27)(60.25,25.74)
+\qbezier(60.25,25.74)(61.03,25.21)(61.81,24.69)
+\qbezier(61.81,24.69)(62.59,24.17)(63.38,23.65)
+\qbezier(63.38,23.65)(64.16,23.15)(64.94,22.64)
+\qbezier(64.94,22.64)(65.72,22.15)(66.50,21.66)
+\qbezier(66.50,21.66)(67.28,21.20)(68.06,20.73)
+\qbezier(68.06,20.73)(68.84,20.29)(69.62,19.85)
+\qbezier(69.62,19.85)(70.41,19.44)(71.19,19.03)
+\qbezier(71.19,19.03)(71.97,18.66)(72.75,18.29)
+\qbezier(72.75,18.29)(73.53,17.97)(74.31,17.64)
+\qbezier(74.31,17.64)(75.09,17.36)(75.88,17.09)
+\qbezier(75.88,17.09)(76.66,16.87)(77.44,16.65)
+\qbezier(77.44,16.65)(78.22,16.50)(79.00,16.35)
+\qbezier(79.00,16.35)(79.78,16.27)(80.56,16.19)
+\qbezier(80.56,16.19)(81.34,16.20)(82.12,16.21)
+\qbezier(82.12,16.21)(82.91,16.31)(83.69,16.42)
+\qbezier(83.69,16.42)(84.47,16.63)(85.25,16.85)
+\qbezier(85.25,16.85)(86.03,17.18)(86.81,17.52)
+\qbezier(86.81,17.52)(87.59,17.99)(88.38,18.46)
+\qbezier(88.38,18.46)(89.16,19.09)(89.94,19.71)
+\qbezier(89.94,19.71)(90.72,20.51)(91.50,21.31)
+\qbezier(91.50,21.31)(92.28,22.30)(93.06,23.30)
+\qbezier(93.06,23.30)(93.84,24.50)(94.62,25.71)
+\qbezier(94.62,25.71)(95.41,27.15)(96.19,28.59)
+\qbezier(96.19,28.59)(96.97,30.30)(97.75,32.00)
+\qbezier(97.75,32.00)(98.53,33.97)(99.31,35.95)
+\qbezier(99.31,35.95)(100.09,38.22)(100.88,40.48)
+\qbezier(100.88,40.48)(101.66,43.03)(102.44,45.58)
+\qbezier(102.44,45.58)(103.22,48.39)(104.00,51.20)
+\qbezier(104.00,51.20)(104.78,54.21)(105.56,57.22)
+\qbezier(105.56,57.22)(106.34,60.34)(107.12,63.46)
+\qbezier(107.12,63.46)(107.91,66.55)(108.69,69.63)
+\qbezier(108.69,69.63)(109.47,72.52)(110.25,75.42)
+\qbezier(110.25,75.42)(111.03,77.95)(111.81,80.49)
+\qbezier(111.81,80.49)(112.59,82.56)(113.38,84.62)
+\qbezier(113.38,84.62)(114.16,86.14)(114.94,87.66)
+\qbezier(114.94,87.66)(115.72,88.62)(116.50,89.58)
+\qbezier(116.50,89.58)(117.28,90.01)(118.06,90.45)
+\qbezier(118.06,90.45)(118.84,90.40)(119.62,90.35)
+\qbezier(119.62,90.35)(120.41,89.88)(121.19,89.41)
+\qbezier(121.19,89.41)(121.97,88.59)(122.75,87.76)
+\qbezier(122.75,87.76)(123.53,86.63)(124.31,85.51)
+\qbezier(124.31,85.51)(125.09,84.14)(125.88,82.76)
+\qbezier(125.88,82.76)(126.66,81.18)(127.44,79.61)
+\qbezier(127.44,79.61)(128.22,77.86)(129.00,76.12)
+\qbezier(129.00,76.12)(129.78,74.23)(130.56,72.35)
+\qbezier(130.56,72.35)(131.34,70.36)(132.12,68.36)
+\qbezier(132.12,68.36)(132.91,66.28)(133.69,64.19)
+\qbezier(133.69,64.19)(134.47,62.03)(135.25,59.87)
+\qbezier(135.25,59.87)(136.03,57.65)(136.81,55.43)
+\qbezier(136.81,55.43)(137.59,53.16)(138.38,50.89)
+\qbezier(138.38,50.89)(139.16,48.57)(139.94,46.26)
+\qbezier(139.94,46.26)(140.72,43.91)(141.50,41.56)
+\qbezier(141.50,41.56)(142.28,39.18)(143.06,36.80)
+\qbezier(143.06,36.80)(143.84,34.40)(144.62,32.00)
+\qbezier(144.62,32.00)(145.41,29.58)(146.19,27.15)
+\qbezier(146.19,27.15)(146.97,24.71)(147.75,22.27)
+\qbezier(147.75,22.27)(148.53,19.82)(149.31,17.36)
+\qbezier(149.31,17.36)(150.09,14.89)(150.88,12.43)
+\qbezier(150.88,12.43)(151.66,9.95)(152.44,7.47)
+\qbezier(152.44,7.47)(153.22,4.99)(154.00,2.51)
+\put(50.88,32.00){\circle*{3.6}}
+\put(97.75,32.00){\circle{3.6}}
+\put(144.62,32.00){\circle*{3.6}}
+\qbezier[6](353.00,4.09)(345.31,5.33)(337.62,6.58)
+\qbezier[9](337.62,6.58)(326.60,8.48)(315.58,10.38)
+\qbezier[8](315.58,10.38)(305.49,12.28)(295.40,14.18)
+\qbezier[8](295.40,14.18)(286.27,16.08)(277.13,17.98)
+\qbezier[7](277.13,17.98)(268.97,19.88)(260.81,21.78)
+\qbezier[6](260.81,21.78)(253.65,23.68)(246.49,25.58)
+\qbezier[5](246.49,25.58)(240.36,27.48)(234.23,29.38)
+\qbezier[4](234.23,29.38)(229.15,31.28)(224.08,33.18)
+\qbezier[3](224.08,33.18)(220.08,35.08)(216.09,36.98)
+\qbezier[3](216.09,36.98)(213.20,38.88)(210.32,40.78)
+\qbezier[2](210.32,40.78)(208.56,42.68)(206.81,44.58)
+\qbezier[1](206.81,44.58)(206.22,46.48)(205.63,48.38)
+\qbezier(205.63,48.38)(206.23,50.28)(206.83,52.18)
+\qbezier(206.83,52.18)(208.65,54.08)(210.46,55.98)
+\qbezier(210.46,55.98)(213.53,57.88)(216.59,59.78)
+\qbezier(216.59,59.78)(220.93,61.68)(225.27,63.58)
+\qbezier(225.27,63.58)(230.91,65.48)(236.55,67.38)
+\qbezier(236.55,67.38)(243.52,69.28)(250.49,71.18)
+\qbezier(250.49,71.18)(258.83,73.08)(267.16,74.98)
+\qbezier(267.16,74.98)(276.89,76.88)(286.62,78.78)
+\qbezier(286.62,78.78)(297.77,80.68)(308.92,82.58)
+\qbezier(308.92,82.58)(321.52,84.48)(334.12,86.38)
+\qbezier(334.12,86.38)(343.56,87.67)(353.00,88.97)
+\put(205.63,48.38){\circle*{3.6}}
+\put(353.00,88.97){\circle*{3.6}}
+\put(353.00,4.09){\circle{3.6}}
+\put(213.00,47.00){\makebox(0,0)[l]{$7018$ rpm}}
+\put(114.00,6.00){\makebox(0,0)[]{$7000$ rpm}}
+\end{picture}
+\endgroup
+\caption{Peak return in Example~1 and the high-amplitude branches in Example~2. In (a), open and filled circles mark repelling and attracting returns. In (b), the dotted branch repels and the solid branch attracts.}\label{fig:rotor}\end{figure}
+\lead{3. Assessing a putative surface repair at 8000 rpm.} Set $b=b_0-0.35$. Suppose two fits, before and after a proposed bearing treatment, differ only in $c$, from $-0.05$ to $+0.05$. The origin changes from unstable to asymptotically stable. Yet the large attracting cycle moves only from $43.10$ to $42.97\,\mu\mathrm m$. With $c>0$ a small transient can decay while a large periodic response persists. This is consistent with the two-cycle bound in Theorem~\ref{th:main}.
+
+A separate check for surface damage could use the envelope spectrum of housing acceleration \cite{FLH}. For nine rolling elements, a fixed outer ring, zero contact angle and a rolling-element to pitch diameter ratio of $0.22$, pure rolling gives a cage frequency of $(1-0.22)N/120$ Hz. A localized outer-race defect would be sampled at nine times that rate, or $468$ Hz at $8000$ rpm. Its impulse train is absent from the scalar equation.
+
+To test a self-repair hypothesis one would compare this band and its harmonics under matched load, speed and lubrication, and measure the same surface region before and after treatment. The fitted $c$ quantifies linear modal damping. It cannot identify a change in pit depth or establish material recovery.
+
+\lead{Numerical procedure.} We bracketed sign changes on $0.025\le\rho\le2.4$ with spacing $0.025$ and refined them by Brent's method. An eighth-order Runge--Kutta integrator located the second downward zero of $x'$ including the initial event. We checked the multipliers against the variational equation and repeated the integrations in Li\'enard coordinates. The scan alone cannot exclude tangent or missed roots. All quoted speeds and amplitudes refer to this model.
+
+
 \appendix
 \section{A limitation of the Schwarzian comparison}\label{app:limit}
 We show that the estimate $Z(\ell,t)-v\delta L_t(\ell,t)>0$ in Section~4 need not imply $Z(\ell,t)>0$ at a nonstationary peak. Here we keep the peak fixed as the damping strength increases.
@@ -506,13 +754,14 @@ Thus $t=3/8$ gives the claimed signs for all sufficiently large $\eps$.
 \end{proof}
 
 \section*{Formal verification and reproducibility}
-The \href{https://github.com/kunfengphd/odd-septic-lienard}{companion repository} contains a partial Lean~4 formalization. It covers the change of variable on a right arc, uniqueness of its peak, the correspondence between periodic orbits and return zeros under a regular endpoint parametrization, and the multiplicity tests through the third derivative. The conditional count also uses integral and sign hypotheses. Deriving the global parametrization and all these hypotheses from \eqref{eq:ode} remains open in the formalization. Theorem~\ref{th:main} has not been verified in full. The analytic proof is independent of the numerical checks.
+The \href{https://github.com/kunfengphd/odd-septic-lienard}{companion repository} contains a partial Lean~4 formalization. It covers the change of variable on a right arc, uniqueness of its peak, the correspondence between periodic orbits and return zeros under a regular endpoint parametrization, and the multiplicity tests through the third derivative. The conditional count also uses integral and sign hypotheses. Deriving the global parametrization and all these hypotheses from \eqref{eq:ode} remains open in the formalization. Theorem~\ref{th:main} has not been verified in full. The numerical examples are independent of the proof.
 
 \section*{Use of AI Tools}
 AI tools were used to develop the proof, explore counterexamples, write and check code, and draft the manuscript.
 
 \clearpage
-\begin{thebibliography}{9}
+\raggedright
+\begin{thebibliography}{99}
 \bibitem{CCT} C. Cao, H. Chen and Y. Tang,
 New criteria for upper bounds on the number of limit cycles in Li\'enard systems.
 \href{https://arxiv.org/abs/2610.30417v2}{arXiv:2610.30417v2}, 2026.
@@ -535,5 +784,15 @@ Preprint, 24 September 2026. \OAI.
 The maximal number of limit cycles of the system $\dot y=-x$, $\dot x=y-\sum_{i=0}^2 a_i x^{2i+1}$ is equal to two.
 \emph{Differ. Uravn.} \textbf{11} (1975), 390--391 (Russian).
 \href{https://www.mathnet.ru/eng/de2400}{Math-Net.Ru: de2400}.
+\bibitem{FLH} K. Feng, Y. Li and M. Hu,
+A pulse enhancement extraction method for fault diagnosis of rolling bearing.
+\emph{J. Vib. Eng.} \textbf{36} (2023), 582--592 (in Chinese).
+\doi{10.16385/j.cnki.issn.1004-4523.2023.02.030}.
+\bibitem{LMF} Z. Li, D. Miao and K. Feng,
+Determining dynamic thresholds for gas turbine engine condition monitoring.
+\emph{IEEE Access} \textbf{10} (2022), 87404--87414. \doi{10.1109/ACCESS.2022.3198983}.
+\bibitem{MC} R. U. Mendes and K. L. Cavalca,
+On the instability threshold of journal bearing supported rotors.
+\emph{Int. J. Rotating Mach.} \textbf{2014} (2014), Article 351261. \doi{10.1155/2014/351261}.
 \end{thebibliography}
 \end{document}
