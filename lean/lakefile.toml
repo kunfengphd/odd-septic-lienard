@@ -1,5 +1,5 @@
 name = "septic"
-version = "0.2.0"
+version = "0.3.0"
 defaultTargets = ["Septic"]
 
 [[require]]
@@ -9,4 +9,4 @@ rev = "44ac711a0bebe1a2ea9d4ffa84264fd9134ed4d7"
 
 [[lean_lib]]
 name = "Septic"
-roots = ["T2", "Physical", "Inverse", "Return", "HalfMap", "Uniqueness", "Assemble", "Crossing", "Closing", "OrbitBound", "Correspondence", "Pairing", "Septic"]
+roots = ["T2", "Physical", "Inverse", "Return", "HalfMap", "Uniqueness", "Assemble", "Crossing", "Closing", "OrbitBound", "Correspondence", "Pairing", "Eligibility", "SectionOrder", "OrbitZero", "EndpointChart", "ShotDomain", "NaturalDomain", "AxisEscape", "AxisExit", "Heights", "Profile", "SignCases", "LowProfile", "IntegralProfile", "Transport", "BranchFlow", "LevelBranch", "ArcLink", "ArcSource", "PicardTime", "FlowChain", "FlowBundle", "SmallCount", "Multiplicity", "PhysicalBound", "TwoSides", "CrossTime", "TimeGraph", "Joining", "MainBound", "ScaleOrbit", "FirstReturn", "SharpTests", "WeakArc", "Corrected", "Attainment", "Septic"]
