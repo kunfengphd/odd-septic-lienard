@@ -1,0 +1,891 @@
+\documentclass[UTF8,zihao=5,a4paper,fontset=fandol]{ctexart}
+\usepackage[landscape,a4paper,left=14mm,right=14mm,top=18mm,bottom=17mm,headheight=18pt,headsep=4mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,needspace}
+\usepackage{unicode-math}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,ItalicFont=*-italic,BoldFont=*-bold,BoldItalicFont=*-bolditalic]
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{122C44}
+\definecolor{sea}{HTML}{006861}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,unicode]{hyperref}
+\usepackage{bookmark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Sch}{\mathcal S}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\OAI}{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/two-limit-cycles-for-quintic-lienard-systems-September-24-2026/two-limit-cycles-for-quintic-lienard-systems-September-24-2026.pdf}{GitHub}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\kern1pt #1}}
+\newcommand{\lead}[1]{\par\Needspace{4\baselineskip}\smallskip\noindent{\color{ink}\bfseries #1}\quad}
+\newcommand{\ic}[1]{\textcolor{sea}{\textbf{#1}}}
+\newcommand{\titleblock}[2]{\begin{center}{\large\bfseries\color{sea}#1\par}\vspace{8pt}{\LARGE\bfseries\color{ink}#2\par}\end{center}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{sea}T2\enspace/\enspace Li\'enard}
+\cfoot{\small\thepage}
+\lfoot{\scriptsize\color{ink}13 December 2026}
+\raggedbottom
+\setlength{\emergencystretch}{1.7em}
+
+\theoremstyle{definition}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\rhead{\small\color{ink}奇七次系统的全局极限环上界}
+\rfoot{\small\color{ink}预印本 V2.5}
+\linespread{1.13}
+\hypersetup{pdftitle={奇七次 Liénard 系统极限环数的最优上界}}
+
+\renewcommand{\refname}{参考文献\quad / \quad References}
+\lhead{\small\color{sea}\bfseries 中文\quad\textnormal{奇七次 Li\'enard 系统}}
+\rhead{\small\color{ink}Odd septic Li\'enard systems\quad\textbf{ENGLISH}}
+\rfoot{\small\color{ink}中英对照预印本\quad / \quad Preprint V2.5}
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\pair}[2]{\par\noindent\hbox to \linewidth{%
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\raggedright #1\end{minipage}%
+\hfil{\color{sea!20}\vrule width .45pt}\hfil%
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\raggedright #2\end{minipage}}\par\vskip 3pt plus 1pt minus 1pt}
+\newcommand{\taghead}[1]{\textbf{\color{ink}#1}\hspace{5pt}}
+\begin{document}
+\pair{\titleblock{研究预印本 \enspace $\cdot$ \enspace V2.5}{奇七次 Li\'enard 系统极限环数的最优上界}}{\titleblock{Research preprint \enspace $\cdot$ \enspace V2.5}{A sharp bound on limit cycles of odd septic Li\'enard systems}}
+\begin{center}\bfseries Kun Feng\quad $\cdot$ \quad Beijing University of Chemical Technology\quad $\cdot$ \quad
+\href{mailto:kunfengphd@gmail.com}{\texttt{kunfengphd@gmail.com}}\end{center}
+\pair{\taghead{摘要}本文证明，对具有线性恢复力、阻尼项原函数为奇七次多项式的经典 Li\'enard 系统，全平面的极限环按重数计至多有三条。若原函数首项系数为正且一次项系数非负，上界降为二。给定任意正阻尼强度，两个上界都可达到。我们固定基高，比较半轨两个端点到该处原函数值的距离平方。在三个转折点的主要情形中，利用两个 Schwarzian 导数之差构造正积分因子，使一个对数比的导数乘以此因子后在指定高度以上严格递增。强阻尼例子表明，离开驻点后 Schwarzian 导数之差可为负。三个转子振动算例说明了共存极限环对振动判读的影响。}{\taghead{Abstract}We prove that a classical Li\'enard system with linear restoring force and an odd septic primitive of the damping term has at most three limit cycles in the plane, counted with multiplicity. If the leading coefficient is positive and the linear coefficient is nonnegative, the bound drops to two. Both bounds are sharp at every prescribed positive damping strength. We compare the squared distances of the two endpoints of a half-orbit from the value of the primitive at a fixed base height. In the main case of three turning points, a difference of Schwarzian derivatives yields a positive integrating factor for which the derivative of a logarithmic ratio becomes strictly increasing beyond a specified height. A strong-damping example shows that the Schwarzian difference can be negative away from a stationary point.  Three examples illustrate how coexisting cycles can affect the interpretation of rotor vibration.}
+\pair{\ic{数学主题分类（2020）}\enspace 34C07，34C05。\quad\ic{关键词}\enspace Li\'enard 方程，极限环，重数，Schwarzian 导数。}{\textit{Mathematics Subject Classification (2020).} 34C07, 34C05.\\
+\textit{Keywords.} Li\'enard equation, limit cycle, multiplicity, Schwarzian derivative.}
+\Needspace{33mm}\section{引言\quad / \quad Introduction}
+\pair{Lins、de Melo 和 Pugh \cite{LMP} 猜想，若经典 Li\'enard 系统的阻尼项具有 $n$ 次多项式原函数，极限环数不超过 $\lfloor(n-1)/2\rfloor$。一般七次多项式可产生至少四条 \cite{DPR} 乃至五条 \cite{MD} 极限环。Gasull \cite[p.~1347]{Gasull} 强调了另一个问题，即奇多项式原函数是否满足这一上界。Rychkov \cite{Rychkov} 证明了奇五次情形。本文研究奇七次情形。}{Lins, de Melo and Pugh \cite{LMP} conjectured the bound $\lfloor(n-1)/2\rfloor$ on the number of limit cycles of a classical Li\'enard system whose damping term has a polynomial primitive of degree $n$. In degree seven, general polynomials can produce at least four cycles \cite{DPR} and even five \cite{MD}. These examples leave open a distinct question emphasized by Gasull \cite[p.~1347]{Gasull}. Does the proposed bound hold when the primitive is odd? Rychkov \cite{Rychkov} proved the odd quintic case. In this paper we treat odd primitives of degree seven.}
+\pair{考虑系统}{Consider the system}
+\nopagebreak[3]
+\begin{equation}\label{eq:ode}
+ \dot x=y-\eps F(x),\qquad \dot y=-x,\qquad
+ F(x)=x^7+a x^5+b x^3+c x .
+\end{equation}
+\pair{等价的标量方程为 $\ddot x+\eps F'(x)\dot x+x=0$。一条孤立周期轨道的重数定义为其横截面返回位移的零点阶数。}{Thus $\ddot x+\eps F'(x)\dot x+x=0$. We count each isolated periodic orbit with the order of the corresponding zero of the displacement on a transverse section.}
+
+\Needspace{25mm}\refstepcounter{thm}\label{th:main}
+\pair{\taghead{定理~\thethm}对任意 $a,b,c\in\RR$ 及 $\eps>0$，系统 \eqref{eq:ode} 在全平面内按重数计至多有三条极限环。若 $c\ge0$，上界降为二。给定任何 $\eps>0$，都能选取相应系数，使这两个上界分别由简单极限环达到。}{\taghead{Theorem~\thethm}For all $a,b,c\in\RR$ and $\eps>0$, system \eqref{eq:ode} has at most three limit cycles in the plane, counted with multiplicity. For $c\ge0$ the bound improves to two. For every prescribed $\eps>0$, both bounds are attained by suitable coefficients with simple cycles.}
+\vspace{2pt}
+
+\pair{原函数首项系数为正时，提出该系数即得 \eqref{eq:ode} 的归一化形式。若为负，则反转时间并以 $-y$ 代替 $y$。变换后的返回映射与原返回映射的逆共轭，位移在不动点处的阶数不变。}{For a positive leading coefficient the normalization in \eqref{eq:ode} simply factors that coefficient out of the primitive. A negative leading coefficient reduces to the same case by reversing time and replacing $y$ by $-y$. This changes the return map to its inverse up to conjugacy and preserves the order of its displacement at a fixed point.}
+\pair{奇多项式的极限环数下界早已为人所知 \cite{survey,Gasull}。第~5 节的构造还能在任意给定的基高实现中点函数的三个简单零点。本文的主要问题是包含退化极限环在内的全局上界。对固定多项式，仅靠零阻尼附近的扰动估计不能处理任意阻尼强度。}{The lower bound for odd polynomials is classical \cite{survey,Gasull}. Our construction in Section~5 also realizes three simple zeros of a midpoint function at any prescribed base height. The main question is the global upper bound, including degenerate cycles. A perturbative estimate near zero damping alone cannot give this conclusion for a fixed polynomial and arbitrary strength.}
+\pair{OpenAI 的五次结果 \cite{OAI} 对次数不超过五的任意多项式原函数计数几何上不同的极限环。其证明用二次函数拟合弧的端点，并研究模型对应的 Schwarzian 导数。Cao、Chen 和 Tang \cite{CCT} 给出一条或两条极限环的相关判据。我们采用文献 \cite{OAI} 中的弧坐标，以弧上 $x^2/2$ 的最大值为参数，直接研究实际半轨两端距离平方的 Schwarzian 导数。由奇对称性，只需比较一条弧的两个端点。}{The quintic result of OpenAI \cite{OAI} counts geometrically distinct cycles for arbitrary primitives of degree at most five. Its proof uses a quadratic fit to the endpoints of an arc and a Schwarzian derivative of a model correspondence. Cao, Chen and Tang \cite{CCT} developed related criteria for one or two cycles. Here we use the arc coordinates of \cite{OAI} and take Schwarzian derivatives of the two actual squared endpoint distances, both parametrized by the maximum of $x^2/2$ along the arc. Odd symmetry makes it enough to compare the two endpoints of a single arc.}
+\pair{关键是命题~\ref{prop:min}。我们通过对数比 $L$ 表示端点位移的导数。等值配对先确定初始区间上 $L$ 的符号。在唯一需要三环上界的情形中，证明 $L$ 在中间转折点之后的每个驻点都是非退化极小点。第~5 节用 Rolle 定理计数。第~\ref{sec:fit} 节讨论二次拟合，独立于上界证明。第~\ref{sec:apps} 节给出三个转子模态算例。附录~\ref{app:limit} 解释为何越过轮廓导数的极小点后，Schwarzian 导数之差本身仍可能为负。}{The central step is Proposition~\ref{prop:min}. We express the derivative of an endpoint displacement through a logarithmic ratio $L$. Comparison at equal values of the primitive fixes the sign of $L$ on an initial interval. In the only case that requires a three-cycle bound, we show that any stationary point of $L$ beyond the middle turn is a nondegenerate minimum. Section~5 then counts zeros by Rolle's theorem. Section~\ref{sec:fit} relates the argument to quadratic fitting and is independent of the proof of the upper bound. Section~\ref{sec:apps} gives three numerical examples for a rotor mode. Appendix~\ref{app:limit} explains why the Schwarzian difference itself need not be positive beyond the minimum of the profile derivative.}
+\Needspace{33mm}\section{固定基高的半轨\quad / \quad Arcs at a fixed base height}
+\pair{在 $x>0$ 上，$y$ 随物理时间严格递减。令 $u=x^2/2$，则}{On $x>0$ the coordinate $y$ is strictly decreasing in physical time. Put $u=x^2/2$ and write}
+\nopagebreak[3]
+\begin{equation}\label{eq:arc}
+ u_y=\phi(u)-y,\qquad
+ \phi(h)=\eps F(\sqrt{2h}),\qquad k(h)=\phi'(h).
+\end{equation}
+\pair{以下用 $t$ 表示峰高。在 $u(\phi(t),t)=t>0$ 处给出初值，记解为 $u(y,t)$。在较低的正高度 $0<h<t$ 处，设两支反函数为 $y_-(h,t)<\phi(h)<y_+(h,t)$，记}{Throughout the proof $t$ is the peak height. Start the solution $u(y,t)$ at $u(\phi(t),t)=t>0$. At a lower height $0<h<t$ denote its two inverse branches by $y_-(h,t)<\phi(h)<y_+(h,t)$ and set}
+\nopagebreak[3]
+\[
+ A=y_+-\phi(h),\quad B=\phi(h)-y_-,\qquad
+ U=A_t,\quad V=B_t,\qquad r=(A+B)/2,\quad M=(A-B)/2.
+\]
+\pair{在 $h=0$ 处取右极限。固定基高 $\ell\ge0$。当 $t>\ell$ 且基高处的两个端点距离均严格为正时，称 $t\in\mathcal T_\ell$。基高为零时，这个限制排除了落在平衡点上的端点。}{At $h=0$ use one-sided limits. Fix a base $\ell\ge0$. We include a peak $t>\ell$ in $\mathcal T_\ell$ if both endpoint distances at $\ell$ are strictly positive. This qualification matters when $\ell=0$.}
+
+\Needspace{25mm}\refstepcounter{thm}\label{lem:arc}
+\pair{\taghead{引理~\thethm}集合 $\mathcal T_\ell$ 是一个开区间，允许为空。在此区间内，基高处的端点距离关于 $t$ 光滑，且 $U,V>0$。当 $\ell<h<t$ 时有}{\taghead{Lemma~\thethm}The set $\mathcal T_\ell$ is an open interval, possibly empty. On it the endpoint distances at $\ell$ are smooth in $t$ and $U,V>0$. For $\ell<h<t$ one has}
+\nopagebreak[3]
+\begin{equation}\label{eq:h}
+ A_h=-1/A-k,\qquad B_h=-1/B+k,\qquad
+ U_h=U/A^2,\qquad V_h=V/B^2 .
+\end{equation}
+\vspace{2pt}
+
+\pair{\taghead{证明}在 $u>0$ 内的每个临界点都有 $u_{yy}=-1$，故两支从峰顶向外严格下降。由于 $\phi$ 在 $[0,t]$ 上有界，$|y|$ 很大时方程由 $-y$ 项控制，两支均在有限距离内到达每个正的较低高度，趋近零高度的端点极限也有限。对反函数求导即得式 \eqref{eq:h}。}{\taghead{Proof}At every critical point in $u>0$, $u_{yy}=-1$. Both branches therefore descend strictly from the peak until each positive lower level is reached. They cannot stay above that level indefinitely, since $\phi$ is bounded on $[0,t]$ and the term $-y$ dominates for large $|y|$. The same bound gives finite endpoint limits at zero. Inversion gives \eqref{eq:h}.}
+
+\pair{用 $y-\phi(t)$ 作自变量可得 $u>0$ 上的光滑初值问题。再回到固定的 $y$，令 $\xi=u_t$，则 $\xi_y=k(u)\xi$。由于峰顶处 $u_y=0$，有 $\xi(\phi(t),t)=1$。在正高度处隐式求导得到}{Starting in the coordinate $y-\phi(t)$ gives a smooth initial value problem on $u>0$. Return to fixed $y$ and put $\xi=u_t$. Then $\xi_y=k(u)\xi$ and $\xi(\phi(t),t)=1$ since $u_y=0$ at the peak. Implicit differentiation at positive heights gives}
+\nopagebreak[3]
+\begin{equation}\label{eq:xi}
+ \xi(y_+,t)=AU,\qquad \xi(y_-,t)=BV .
+\end{equation}
+\pair{因此 $U,V>0$。在峰顶附近有}{In particular $U,V>0$. Near the peak,}
+\nopagebreak[3]
+\[
+ A,B=\sqrt{2(t-h)}+O(t-h),\qquad
+ U,V=\frac1{\sqrt{2(t-h)}}+O(1).
+\]
+\pair{等号左边的每个量都满足所列展开式。事实上，令 $w=y-\phi(t)$，则 $u=t-w^2/2+O(w^3)$ 且 $\xi=1+O(|w|)$。估计对 $t>0$ 局部一致。}{Each expansion holds for both quantities on its left. Indeed, with $w=y-\phi(t)$ one has $u=t-w^2/2+O(w^3)$ and $\xi=1+O(|w|)$. The estimates are locally uniform for $t>0$.}
+
+
+\pair{两个端点距离关于 $t$ 的单调次序在 $h\downarrow0$ 的极限下仍以弱不等式成立。因此若某个峰横截，则所有更高的峰也横截。在横截端点附近使用 $y_h=1/(\phi(h)-y)$，分母远离零，右端关于 $h$ 连续，关于 $y$ 的各阶导数分别在小邻域内有界。由解对初值的光滑依赖，横截峰集是开集，关于 $t$ 的导数可光滑延续到端点。该标量流对初值的导数严格为正，故 $U,V$ 保持严格为正。这里不要求在 $h=0$ 处关于 $h$ 高阶可微。}{The ordering of both distances in $t$ persists weakly in the limit $h\downarrow0$. Hence the transverse set is upward closed among $t>\ell$. At a transverse endpoint use $y_h=1/(\phi(h)-y)$ on a short final interval. Its denominator stays away from zero and the right side is continuous in $h$ with uniformly bounded derivatives in $y$ of every fixed order on a small neighborhood. Smooth dependence on the initial value yields openness and smooth extension of the $t$ derivatives. The derivative of this scalar flow with respect to its initial value is strictly positive. Thus strict positivity of $U,V$ persists. We require no higher smoothness in $h$ at zero.}
+\vspace{2pt}
+
+\pair{以下固定基高 $\ell$，仅对 $t\in\mathcal T_\ell$、$\ell\le h<t$ 作比较。定义}{Henceforth, for a fixed base $\ell$ all comparisons use $t\in\mathcal T_\ell$ and $\ell\le h<t$. Introduce}
+\nopagebreak[3]
+\begin{align}
+ D_\ell(t)&=\tfrac12(A^2-B^2)(\ell,t)=2rM,\label{eq:gap}\\
+ L(h,t)&=\log\frac{AU}{BV}
+ =\int_h^t k(s)\left(\frac1A+\frac1B\right)(s,t)\,\dd s .\label{eq:L}
+\end{align}
+\pair{对 $(\log\xi)_y=k(u)$ 从 $y_-$ 积分至 $y_+$ 并用式 \eqref{eq:xi}，即得积分表示。横截端点处 $k(h)=O(h^{-1/2})$ 所带来的奇性可积。计数的关键恒等式为}{The integral follows from \eqref{eq:xi} by integrating $(\log\xi)_y=k(u)$ from $y_-$ to $y_+$. Its singularity at zero is integrable since $k(h)=O(h^{-1/2})$ there and the endpoints are transverse. The decisive identity is}
+\nopagebreak[3]
+\begin{equation}\label{eq:key}
+ D_\ell'(t)=(BV)(\ell,t)\bigl(\exp L(\ell,t)-1\bigr).
+\end{equation}
+
+\Needspace{25mm}\refstepcounter{thm}\label{lem:count}
+\pair{\taghead{引理~\thethm}$D_\ell$ 的零点必在 $\phi(h)-\phi(\ell)$ 于 $h>\ell$ 首次变号之后。若没有变号则无零点。在 $\ell=0$ 处，这些零点与系统 \eqref{eq:ode} 的周期轨道对应，阶数等于返回映射所定义的重数。}{\taghead{Lemma~\thethm}Every zero of $D_\ell$ occurs strictly after the first change of sign of $\phi(h)-\phi(\ell)$ for $h>\ell$. At $\ell=0$, the zeros correspond to the periodic orbits of \eqref{eq:ode}, with orders equal to their return-map multiplicities.}
+\vspace{2pt}
+\pair{\taghead{证明}在两个端点间积分式 \eqref{eq:arc}，得}{\taghead{Proof}Integrating \eqref{eq:arc} between the two endpoints gives}
+\nopagebreak[3]
+\[
+ D_\ell(t)=\int_{y_-}^{y_+}(\phi(u(y,t))-\phi(\ell))\,\dd y
+ =\int_\ell^t k(h)(A+B)(h,t)\,\dd h .
+\]
+\pair{第二个等式也可对 $(A^2-B^2)/2$ 关于 $h$ 求导后积分得到。第一个积分的被积函数不恒为零，故零点处它必取正负两种符号。}{The second equality also follows by differentiating $(A^2-B^2)/2$ in $h$. The integrand in the first expression cannot vanish identically and must take both signs at a zero.}
+
+\pair{在基高为零时，定义半返回映射 $R(A(0,t))=B(0,t)$。引理~\ref{lem:arc} 保证它严格递增。取非恒定周期轨道上 $|y|$ 的最大值 $s>0$。由 $\dot y=-x$，极值处 $x=0$。必要时对整条轨道作中心反演，设该点为 $(0,s)$。由于 $\dot x=s>0$，此处前后分别是左、右半轨。}{At base zero define the half-return by $R(A(0,t))=B(0,t)$. It is strictly increasing by Lemma~\ref{lem:arc}. On a nonconstant periodic orbit let $s>0$ be the maximum of $|y|$. Since $\dot y=-x$, we have $x=0$ there. After central inversion if necessary, the point is $(0,s)$. As $\dot x=s>0$, the adjacent arcs lie first on the left and then on the right.}
+\pair{周期性保证两侧都有相邻的过轴点。把前一条左半轨作中心反演，记该弧起点的正纵坐标为 $u$。于是 $R(u)=s$，且 $u\le s$、$R(s)\le s$。单调性给出 $s=R(u)\le R(s)\le s$。故右半轨端点互为相反数。反之，这样的弧与其中心反演拼成周期轨道。由解的唯一性，经过该截面点的轨道唯一，且每周期只穿越正半轴一次。}{Periodicity gives the adjacent axis hits on both sides. Reflect the preceding left arc and call its initial ordinate $u$. Then $R(u)=s$, while $u\le s$ and $R(s)\le s$. Monotonicity gives $s=R(u)\le R(s)\le s$. Thus the right arc has opposite endpoints. Conversely such an arc closes with its central image. Uniqueness identifies the resulting orbit through that section point, with one positive hit per least period.}
+\pair{在匹配弧附近，$D_0=(A-B)(A+B)/2$，其中 $A_t>0$、$R^{\prime}=V/U>0$。因此 $D_0$ 与半返回位移的零点阶数相同。左半轨是右半轨关于原点的中心对称像，其内点均满足 $x<0$。因此第二段半轨的终点正是首次回到正 $y$ 轴的位置。全返回为 $R\circ R$，且}{Near a matched arc, $D_0=(A-B)(A+B)/2$, with $A_t>0$ and $R^{\prime}=V/U>0$. Thus $D_0$ and the half-return displacement have the same order. The left arc is the central reflection of a right arc. Its open segment lies in $x<0$, so the second half-trip gives the first return to the positive $y$-axis. Thus the full return is $R\circ R$, and}
+\nopagebreak[3]
+\[
+ R(R(s))-s=(R(s)-s)\left[1+\int_0^1 R'(s+\theta(R(s)-s))\,\dd\theta\right].
+\]
+\pair{方括号内的因子为正，因此这一步也保持多重零点的阶数。}{The factor is positive. In particular this reduction also preserves the order of a multiple zero.}
+
+\vspace{2pt}
+
+\Needspace{33mm}\section{轮廓等值配对\quad / \quad Comparison at equal values of the profile}
+\pair{令 $j=0,1,2$，记}{For $j=0,1,2$ put}
+\nopagebreak[3]
+\[
+ C_j(h,t)=U^j/A^{j+1}+V^j/B^{j+1}.
+\]
+\pair{固定 $t$。若 $\ell\le h_1<h_2<t$ 且 $\phi(h_1)=\phi(h_2)$，则}{For fixed $t$, if $\ell\le h_1<h_2<t$ and $\phi(h_1)=\phi(h_2)$, then}
+\nopagebreak[3]
+\begin{equation}\label{eq:pair}
+ C_j(h_1,t)<C_j(h_2,t).
+\end{equation}
+\pair{事实上，两支反函数夹出的区间随 $h$ 增加而严格收缩。轮廓等值时，$A,B$ 同时减小，而由式 \eqref{eq:h} 知 $U,V$ 同时增加。因此，在 $\int k C_j\,\dd h$ 中，若一段下降后又上升，覆盖同一组轮廓值，则其净贡献严格为正。只须在各段令 $z=\phi(h)$，将同一 $z$ 处的两个 $C_j$ 值相减。先升后降则净贡献为负。下文含 $C_1,C_2$ 的积分一律截止在严格低于峰顶的位置。$C_0$ 在峰顶的奇性可积。}{Indeed, the interval between the two inverse branches strictly contracts as $h$ increases. At equal profile values both distances $A,B$ decrease, whereas $U,V$ increase by \eqref{eq:h}. Thus in $\int k C_j\,\dd h$ a decreasing piece of $\phi$ followed by an increasing piece over the same values gives a strictly positive net contribution. To see this, substitute $z=\phi(h)$ on each piece and subtract the two values of $C_j$. The sign reverses for an increase followed by a decrease. All uses of $C_1,C_2$ below stop strictly below $t$. For $C_0$ the peak singularity is integrable.}
+
+\pair{设 $\ell<d<t$ 且 $k(d)=0$。利用 $C_0=-(A+B)_h$ 在 $[d,t]$ 上分部积分，得到}{Suppose $d$ is a zero of $k$ with $\ell<d<t$. Integration by parts on $[d,t]$, using $C_0=-(A+B)_h$, gives}
+\nopagebreak[3]
+\begin{align}
+ L(\ell,t)&=\int_\ell^d k C_0\,\dd h+\int_d^t k'(A+B)\,\dd h,\notag\\
+ L_t(\ell,t)&=-\int_\ell^d k C_1\,\dd h+\int_d^t k'(U+V)\,\dd h .\label{eq:lt}
+\end{align}
+\pair{在 $[\ell,d]$ 上，因 $d<t$ 且两端横截，求导后的被积函数局部受常数倍的 $|k|$ 控制。第二个积分在峰顶没有边界项。具体地，写 $(A+B)(h,t)=\int_h^t(U+V)(h,s)\,\dd s$ 再交换积分。引理~\ref{lem:arc} 的局部一致平方根倒数估计保证这一操作合法，并保证所得导数连续。}{On $[\ell,d]$ the differentiated integrand is locally bounded by a constant times $|k|$, since $d<t$ and both endpoints are transverse. In the second integral the peak contributes no boundary term. More explicitly, write $(A+B)(h,t)=\int_h^t(U+V)(h,s)\,\dd s$ and interchange the integrals. The locally uniform inverse square-root bound in Lemma~\ref{lem:arc} justifies this step and continuity of the resulting derivative.}
+
+\Needspace{22mm}\pair{\ic{$k$ 的符号分类。}}{\ic{The possible signs of $k$.}}
+\nopagebreak[4]
+\pair{令 $z=2h$，则}{With $z=2h$, one has}
+\nopagebreak[3]
+\begin{equation}\label{eq:pol}
+ k(h)=\eps\,\frac{P(z)}{\sqrt z},\qquad P(z)=7z^3+5az^2+3bz+c,\qquad
+ k''(h)=3\eps\,\frac{35z^3+5az^2-bz+c}{z^{5/2}} .
+\end{equation}
+\pair{在 $(\ell,\infty)$ 上忽略不改变符号的零点，符号次序只能是 $+$、$-+$、$+-+$ 或 $-+-+$。记 $\mathcal I$ 为 $\mathcal T_\ell$ 中严格位于 $\phi-\phi(\ell)$ 首次变号之后的区间。若无变号则取空集。由引理~\ref{lem:count}，只需在 $\mathcal I$ 上计数。}{Read the signs on $(\ell,\infty)$, ignoring zeros at which the sign is unchanged. The list is $+$, $-+$, $+-+$ or $-+-+$. Let $\mathcal I$ be the part of $\mathcal T_\ell$ strictly beyond the first sign change of $\phi-\phi(\ell)$, or the empty set if no change occurs. By Lemma~\ref{lem:count} only $\mathcal I$ matters.}
+
+\Needspace{22mm}\pair{\ic{至多一次变号。}}{\ic{At most one change.}}
+\nopagebreak[4]
+\pair{在 $+$ 情形没有零点。在 $-+$ 情形，每个 $t\in\mathcal I$ 都满足 $\phi(t)>\phi(\ell)$。下降段与上升段的一部分配对，剩下的上升段贡献为正。由式 \eqref{eq:pair} 得 $L(\ell,t)>0$，故 $D_\ell$ 至多有一个零点，且若存在则为单零点。}{For $+$ there is no zero of $D_\ell$. For $-+$, every $t\in\mathcal I$ satisfies $\phi(t)>\phi(\ell)$. The descending part is paired with part of the ascent, with a further positive contribution from the remaining ascent. Hence $L(\ell,t)>0$ by \eqref{eq:pair}, and $D_\ell$ has at most one zero, necessarily simple.}
+
+\Needspace{22mm}\pair{\ic{两次变号。}}{\ic{Two changes.}}
+\nopagebreak[4]
+\pair{在 $+-+$ 情形，记最后的转折高度为 $d$。可设 $\phi(d)<\phi(\ell)$，否则 $\mathcal I$ 为空。在 $\mathcal I$ 中直至 $d$，将上升段与后续下降段配对可得 $L(\ell,t)<0$。对 $t>d$，同理有 $\int_\ell^d k C_1\,\dd h<0$。又当 $h>d$ 时，$k'(h)>0$。事实上，$P$ 有两个不同正根，故三个根 $z_i$ 均实，最大根为 $2d$。当 $z>2d$ 时，}{For $+-+$ denote the last turning height by $d$. We may assume $\phi(d)<\phi(\ell)$, as otherwise $\mathcal I$ is empty. Up to and including $d$ we have $L(\ell,t)<0$ on $\mathcal I$ by pairing the rise with the subsequent fall. For $t>d$ the same argument gives $\int_\ell^d k C_1\,\dd h<0$. Also $k'(h)>0$ for $h>d$. Indeed $P$ has two distinct positive roots and all three roots $z_i$ are real, with the largest equal to $2d$. For $z>2d$,}
+\nopagebreak[3]
+\[
+ \frac{\dd}{\dd z}\log\frac{P(z)}{\sqrt z}=
+ \sum_{i=1}^3\frac1{z-z_i}-\frac1{2z}>0 .
+\]
+\pair{由式 \eqref{eq:lt} 得 $L_t(\ell,t)>0$。故 $L$ 在 $\mathcal I$ 内至多有一个零点，且该零点为单零点。}{Equation~\eqref{eq:lt} now gives $L_t(\ell,t)>0$. Thus $L$ has at most one zero on $\mathcal I$, and that zero is simple.}
+
+\Needspace{22mm}\pair{\ic{三次变号。}}{\ic{Three changes.}}
+\nopagebreak[4]
+\pair{设三个转折高度为 $d_1<d<e$。先设 $\phi(d)\le\phi(\ell)$。对 $t\in\mathcal I$，最后一次上升结束于 $\phi(\ell)$ 之上。在 $[\ell,t]$ 上，低于 $\phi(\ell)$ 的几乎每个被经过的水平，其穿越均依次构成先降后升的配对。高于 $\phi(\ell)$ 的部分只有最后一次上升。由式 \eqref{eq:pair} 得 $L>0$。}{Write the three turning heights as $d_1<d<e$. First suppose $\phi(d)\le\phi(\ell)$. For $t\in\mathcal I$ the final ascent ends above $\phi(\ell)$. For almost every level below $\phi(\ell)$ met on $[\ell,t]$, the crossings occur in successive down-up pairs. Above $\phi(\ell)$ there is just the final ascent. Hence $L>0$ by \eqref{eq:pair}.}
+
+\pair{于是只剩下}{We are left with}
+\nopagebreak[3]
+\begin{equation}\label{eq:maincase}
+ \ell<d_1<d<e,\qquad \phi(d)>\phi(\ell),\qquad
+ \sgn k=(-,+,-,+).
+\end{equation}
+\pair{在 $\mathcal I$ 中直至 $d$，等值配对给出 $L>0$。对 $t>d$，配对给出}{On $\mathcal I$ up to and including $d$, pairing gives $L>0$. For $t>d$ it gives}
+\nopagebreak[3]
+\begin{equation}\label{eq:positive}
+ \int_\ell^d k C_j\,\dd h>0\qquad (j=1,2).
+\end{equation}
+\pair{由 $P$ 有三个正根可知 $a<0,b>0,c<0$。按笛卡尔符号法则，式 \eqref{eq:pol} 中的 $k''$ 恰由负变正一次。由于 $k'(d)<0<k'(e)$，在 $[d,\infty)$ 上 $k'$ 恰有一个零点 $m$。特别地，}{The three positive roots of $P$ imply $a<0,b>0,c<0$. By Descartes' rule, $k''$ in \eqref{eq:pol} changes sign exactly once, from negative to positive. Since $k'(d)<0<k'(e)$, there is a unique zero $m$ of $k'$ on $[d,\infty)$. In particular}
+\nopagebreak[3]
+\begin{equation}\label{eq:turn}
+ d<m<e,\qquad k'<0\ \text{on }[d,m),\quad k'>0\ \text{on }(m,\infty),\quad
+ k''>0\ \text{on }[m,\infty).
+\end{equation}
+\pair{对 $d<t\le m$，式 \eqref{eq:lt} 给出 $L_t<0$。下面用两个 Schwarzian 导数的比较处理更高的峰。}{For $d<t\le m$, \eqref{eq:lt} gives $L_t<0$. To control the remaining peaks we compare two Schwarzian derivatives.}
+
+\Needspace{33mm}\section{对数比的驻点\quad / \quad A stationary point of the logarithmic ratio}
+\Needspace{25mm}\refstepcounter{thm}\label{prop:min}
+\pair{\taghead{命题~\thethm}在条件 \eqref{eq:maincase} 下，对任意 $t\in\mathcal T_\ell\cap(d,\infty)$ 有}{\taghead{Proposition~\thethm}Assume \eqref{eq:maincase}. On $\mathcal T_\ell\cap(d,\infty)$,}
+\nopagebreak[3]
+\[
+                  L_t(\ell,t)=0\quad\Longrightarrow\quad L_{tt}(\ell,t)>0.
+\]
+\vspace{2pt}
+
+\Needspace{33mm}\subsection{Schwarzian 导数之差的两个公式\quad / \quad Two formulas for the Schwarzian difference}
+\pair{对 $f_t>0$，记 $\Sch_t f=\partial_t(f_{tt}/f_t)-\tfrac12(f_{tt}/f_t)^2$。定义}{For $f_t>0$, put $\Sch_t f=\partial_t(f_{tt}/f_t)-\tfrac12(f_{tt}/f_t)^2$. Define}
+\nopagebreak[3]
+\[
+ X_+=A^2/2,\qquad X_-=B^2/2,\qquad
+ Z=\Sch_t X_+-\Sch_t X_-,\qquad J=AU^2+BV^2 .
+\]
+\pair{记 $b_\pm=\partial_t\log X_{\pm,t}$。由 $L_t=b_+-b_-$，将 $b_+^2-b_-^2$ 分解即得}{Put $b_\pm=\partial_t\log X_{\pm,t}$. Then $L_t=b_+-b_-$, and factoring $b_+^2-b_-^2$ gives}
+\nopagebreak[3]
+\begin{equation}\label{eq:Z}
+ Z=L_{tt}-\tfrac12 L_t\,\partial_t\log(X_{+,t}X_{-,t}).
+\end{equation}
+\Needspace{25mm}\refstepcounter{thm}\label{lem:S}
+\pair{\taghead{引理~\thethm}假设 \eqref{eq:maincase} 成立。对 $t\in\mathcal T_\ell$ 且 $t>d$，有}{\taghead{Lemma~\thethm}Assume \eqref{eq:maincase}. For $t>d$ in $\mathcal T_\ell$,}
+\nopagebreak[3]
+\begin{align}
+ Z(\ell,t)&=Z(d,t)+3\int_\ell^d k C_2\,\dd h >Z(d,t),\label{eq:low}\\
+ Z(d,t)&=k'(d)J(d,t)+\int_d^t k''(h)J(h,t)\,\dd h .\label{eq:high}
+\end{align}
+\vspace{2pt}
+\pair{\taghead{证明}若 $X_h=f(h,X)$，由定义求导得}{\taghead{Proof}If $X_h=f(h,X)$, differentiation of the defining formula gives}
+\nopagebreak[3]
+\[
+ \partial_h(X_{tt}/X_t)=f_{XX}X_t,\qquad
+ \partial_h\Sch_t X=f_{XXX}X_t^2 .
+\]
+\pair{这里 $(X_\pm)_h=-1\mp k\sqrt{2X_\pm}$，两个右端关于 $X$ 的三阶导数分别为 $-3k/A^5$ 和 $3k/B^5$。故 $Z_h=-3k C_2$。积分给出式 \eqref{eq:low} 的等号，严格不等号则来自式 \eqref{eq:positive}。在 $\ell=0$ 时，使用引理~\ref{lem:arc} 中前三阶 $t$ 导数的连续延拓及 $k$ 的可积性。}{Here $(X_\pm)_h=-1\mp k\sqrt{2X_\pm}$. The two third derivatives in $X$ are $-3k/A^5$ and $3k/B^5$. Thus $Z_h=-3k C_2$. Integration yields the equality in \eqref{eq:low}. Its strict inequality uses \eqref{eq:positive}. For $\ell=0$, use the continuous extensions of the first three $t$ derivatives from Lemma~\ref{lem:arc} and integrability of $k$.}
+
+\pair{为证式 \eqref{eq:high}，在 $u\ge d>0$ 的光滑部分固定 $y$ 对 $u(y,t)$ 求导，令 $n=u_{tt}/\xi$，$S=\Sch_t u$。将同一流恒等式用于变量 $y$，得到}{For \eqref{eq:high}, work on the smooth part $u\ge d>0$. Now differentiate $u(y,t)$ at fixed $y$ and set $n=u_{tt}/\xi$, $S=\Sch_t u$. The same flow identity, this time in $y$, gives}
+\nopagebreak[3]
+\[
+ n_y=k'(u)\xi,\qquad S_y=k''(u)\xi^2 .
+\]
+\pair{端点随 $t$ 移动。特别地，在固定高度 $h>0$ 处，}{The endpoints move with $t$. In particular, at any fixed height $h>0$,}
+\nopagebreak[3]
+\[
+ \partial_t\log X_{+,t}=n(y_+,t)+k(h)U,\qquad
+ \partial_t\log X_{-,t}=n(y_-,t)-k(h)V .
+\]
+\pair{固定 $h=d$ 时，含 $k(d)$ 的项关于 $t$ 恒为零。端点的移动仍通过 $n$ 贡献一项。具体地，}{At $h=d$ the terms with $k(d)$ vanish identically in $t$. The endpoint motion still enters through $n$. Indeed,}
+\nopagebreak[3]
+\[
+ \frac{\dd}{\dd t}n(y_\pm(d,t),t)
+ = n_t(y_\pm,t)+k'(d)\xi(y_\pm,t)y_{\pm,t},\qquad (y_{+,t},y_{-,t})=(U,-V).
+\]
+\pair{分别减去 $b_\pm^2/2$ 得}{Subtracting $b_\pm^2/2$ gives}
+\nopagebreak[3]
+\[
+ \Sch_t X_+=S(y_+,t)+k'(d)AU^2,\qquad
+ \Sch_t X_-=S(y_-,t)-k'(d)BV^2 .
+\]
+\pair{两式相减并积分 $S_y$。下支满足 $\dd y=\dd h/B$，上支满足 $\dd y=-\dd h/A$。由式 \eqref{eq:xi}，}{Subtract and integrate $S_y$. Along the lower branch $\dd y=\dd h/B$ and along the upper one $\dd y=-\dd h/A$. By \eqref{eq:xi},}
+\nopagebreak[3]
+\[
+ S(y_+,t)-S(y_-,t)=\int_d^t k''(h)(BV^2+AU^2)\,\dd h .
+\]
+\pair{式 \eqref{eq:high} 得证。峰顶处 $J=O((t-h)^{-1/2})$。而 $C_2$ 的增长阶为 $(t-h)^{-5/2}$，故 \eqref{eq:low} 中相应积分必须止于峰顶以下。这一推导避免了对含峰顶奇性的积分直接求两次导数。}{This proves \eqref{eq:high}. In particular $J=O((t-h)^{-1/2})$ at the peak. In contrast, $C_2$ grows as a constant times $(t-h)^{-5/2}$, so its integral in \eqref{eq:low} must stop below the peak. The argument avoids differentiating a singular integral twice.}
+\vspace{2pt}
+
+\Needspace{33mm}\subsection{跨越 $k$ 的极小点作估计\quad / \quad An estimate across the minimum of the profile derivative}
+\Needspace{23mm}\pair{\ic{命题~\ref{prop:min} 的证明}}{\ic{Proof of Proposition~\ref{prop:min}}}
+\nopagebreak[4]
+\pair{由 \eqref{eq:lt}、\eqref{eq:positive} 和 \eqref{eq:turn}，$d<t\le m$ 时 $L_t<0$。固定任意横截峰 $t>m$。记 $H_j=\int_\ell^d kC_j\,\dd h$，其中 $j=1,2$。在 $[d,e]$ 上令 $q=-k$，并记 $p=q(m)>0$、$v=V(m,t)>0$。在被积函数中略去 $t$，定义}{By \eqref{eq:lt}, \eqref{eq:positive} and \eqref{eq:turn} we have $L_t<0$ for $d<t\le m$. Fix any transverse $t>m$. Write $H_j=\int_\ell^d kC_j\,\dd h$ for $j=1,2$. On $[d,e]$ set $q=-k$ and put $p=q(m)>0$, $v=V(m,t)>0$. Suppress $t$ in the integrands and define}
+\nopagebreak[3]
+\[
+ I=\int_d^m q'V\,\dd h,\qquad K=\int_m^t k'(U+V)\,\dd h,\qquad
+ T=\int_m^t k''J\,\dd h .
+\]
+\pair{将式 \eqref{eq:lt} 在 $m$ 处分段并用式 \eqref{eq:positive}，得到}{Splitting \eqref{eq:lt} at $m$ and using \eqref{eq:positive} yields}
+\nopagebreak[3]
+\begin{equation}\label{eq:KI}
+ K-I-L_t(\ell,t)=H_1+\int_d^m q'U\,\dd h>0.
+\end{equation}
+\pair{特别地，在驻点处 $K>I>0$。}{In particular, $K>I>0$ at a stationary point.}
+
+\Needspace{22mm}\pair{\ic{区间 $[d,m]$。}}{\ic{The interval $[d,m]$.}}
+\nopagebreak[4]
+\pair{在式 \eqref{eq:high} 中分部积分到 $m$，因 $k'(m)=0$，$d$ 处的端点项恰好抵消。再用式 \eqref{eq:h} 得}{In \eqref{eq:high}, integrating by parts up to $m$ cancels the boundary term at $d$ because $k'(m)=0$. Equation \eqref{eq:h} then gives}
+\begin{align*}
+ Z(d,t)&=T+\int_d^m q'J_h\,\dd h,\\
+ J_h&=(1/A+q)U^2+(1/B-q)V^2>-qV^2.
+\end{align*}
+\pair{记 $I_h^*=\int_d^h q'(x)V(x)\,\dd x$。将 $(qV)'$ 从 $h$ 积至 $m$，得到}{Write $I_h^*=\int_d^h q'(x)V(x)\,\dd x$. Integrating $(qV)'$ from $h$ to $m$ gives}
+\nopagebreak[3]
+\[
+ pv-I+I_h^*-q(h)V(h)=\int_h^m \frac{q(x)V(x)}{B(x)^2}\,\dd x\ge0 .
+\]
+\pair{因 $q'\ge0$，有}{Since $q'\ge0$, we obtain}
+\nopagebreak[3]
+\[
+ \int_d^m q'qV^2\,\dd h\le\int_d^m(pv-I+I_h^*)q'V\,\dd h
+ =pvI-\tfrac12 I^2 .
+\]
+\pair{又 $q'>0$ 于 $(d,m)$，由 $J_h$ 的严格逐点下界得}{As $q'>0$ on $(d,m)$, the strict pointwise estimate for $J_h$ gives}
+\nopagebreak[3]
+\begin{equation}\label{eq:cost}
+ Z(d,t)>T-pvI+\tfrac12 I^2 .
+\end{equation}
+
+\Needspace{22mm}\pair{\ic{$m$ 以上的区间。}}{\ic{The interval beyond $m$.}}
+\nopagebreak[4]
+\pair{令 $s=\min(t,e)$，$\delta=q(s)\ge0$。只在 $m<h<s$ 上使用 $q\ge\delta$。由式 \eqref{eq:h}，$(AU)_h=qU$ 且 $(BV)_h=-qV$。因此}{Set $s=\min(t,e)$ and $\delta=q(s)\ge0$. Work only on $m<h<s$, where $q\ge\delta$. By \eqref{eq:h}, $(AU)_h=qU$ and $(BV)_h=-qV$. Hence}
+\nopagebreak[3]
+\[
+ (BV)(h)=(BV)(s)+\int_h^s qV,\qquad
+ (BV)(s)>\delta\int_h^s U .
+\]
+\pair{事实上，若 $s=t$，两个乘积在峰顶的极限均为一，且 $1-\int_h^t qU=(AU)(h)>0$。这也包括 $t=e$。若 $s=e<t$，则 $(BV)(e)>0$ 且 $\delta=0$。由于 $V\ge v$，有}{Indeed, if $s=t$, both products have limit one at the peak and $1-\int_h^t qU=(AU)(h)>0$. This includes $t=e$. If $s=e<t$, then $(BV)(e)>0$ and $\delta=0$. Since $V\ge v$,}
+\nopagebreak[3]
+\begin{equation}\label{eq:bridge}
+ J(h)>v(BV)(h)>v\delta\int_h^s(U+V)+v^2\int_h^s(q-\delta).
+\end{equation}
+\pair{乘以 $k''(h)>0$ 并在 $(m,s)$ 积分，$T$ 中略去的部分非负。由峰顶的逆平方根界，各积分均收敛。在 $m<h<x<s$ 上换序所得权重为 $\int_m^x k''=k'(x)$。因 $s=t$ 或 $\delta=0$，有 $\delta\int_m^s k'(U+V)=\delta K$。故}{Multiply by $k''(h)>0$ and integrate on $(m,s)$. The omitted part of $T$ is nonnegative. All integrals converge by the inverse square-root bound. Reversing order on $m<h<x<s$ gives the weight $\int_m^x k''=k'(x)$. Either $s=t$ or $\delta=0$, so $\delta\int_m^s k'(U+V)=\delta K$. Thus}
+\nopagebreak[3]
+\[
+ T>v\delta K+v^2\int_m^s k'(q-\delta)\,\dd h
+   =v\delta K+\tfrac12 v^2(p-\delta)^2 .
+\]
+\pair{代入式 \eqref{eq:cost} 并配方得}{Substituting in \eqref{eq:cost} and completing the square yields}
+\nopagebreak[3]
+\begin{equation}\label{eq:square}
+ Z(d,t)>v\delta(K-I)+\tfrac12[I-v(p-\delta)]^2 .
+\end{equation}
+\pair{结合式 \eqref{eq:low}、\eqref{eq:KI} 和 \eqref{eq:square}，对每个横截峰 $t>m$ 均有}{Combining \eqref{eq:low}, \eqref{eq:KI} and \eqref{eq:square}, for every transverse $t>m$ we find}
+\nopagebreak[3]
+\[
+ Z(\ell,t)-v\delta L_t(\ell,t)>
+ 3H_2+v\delta\left(H_1+\int_d^m q'U\,\dd h\right)
+ +\tfrac12[I-v(p-\delta)]^2>0 .
+\]
+\pair{在驻点处，由式 \eqref{eq:Z} 知左边即 $L_{tt}(\ell,t)$，命题得证。}{At a stationary point the left side equals $L_{tt}(\ell,t)$ by \eqref{eq:Z}, proving the proposition.}
+\vspace{2pt}
+
+\Needspace{22mm}\pair{\ic{单调性推论。}}{\ic{A monotonicity consequence.}}
+\nopagebreak[4]
+\pair{仍假设 \eqref{eq:maincase} 成立。若 $\mathcal T_\ell\cap(m,\infty)$ 非空，任取其中一点 $t_0$。在此区间上记 $v(\tau)=V(m,\tau)$，$\delta(\tau)=q(\min(\tau,e))$。定义}{Retain assumption \eqref{eq:maincase}. If $\mathcal T_\ell\cap(m,\infty)$ is nonempty, fix $t_0$ there. On this interval put $v(\tau)=V(m,\tau)$ and $\delta(\tau)=q(\min(\tau,e))$. Define}
+\nopagebreak[3]
+\[
+ W(t)=\frac{\exp\!\left[-\int_{t_0}^t v(\tau)\delta(\tau)\,\dd\tau\right]}
+ {\sqrt{X_{+,t}(\ell,t)X_{-,t}(\ell,t)}}.
+\]
+\pair{由式 \eqref{eq:Z}，$(W L_t)'=W(Z-v\delta L_t)>0$。在 $e$ 处只需 $\delta$ 连续。因而加权导数严格递增，无须假设 $L$ 为凸函数。}{Then $(W L_t)'=W(Z-v\delta L_t)>0$ by \eqref{eq:Z}. Only continuity of $\delta$ is used at $e$. This gives a strictly increasing weighted derivative without requiring convexity of $L$.}
+
+\Needspace{33mm}\section{零点计数和上界的达到\quad / \quad Counting zeros and attaining the bounds}
+\Needspace{25mm}\refstepcounter{thm}\label{th:all}
+\pair{\taghead{定理~\thethm}对任意固定的 $\ell\ge0$，在横截半宽区间上，$M(\ell,r)$ 的零点按重数计至多三个。若 $k$ 在 $(\ell,\infty)$ 上至多变号两次，上界为二。对每个 $\ell\ge0$ 和任意给定的 $\eps>0$，都能选取系数使 $M$ 有三个单零点。}{\taghead{Theorem~\thethm}For every fixed $\ell\ge0$, the function $M(\ell,r)$ on the interval of transverse half-widths has at most three zeros counted with multiplicity. If $k$ has at most two changes of sign on $(\ell,\infty)$, the bound is two. For every $\ell\ge0$ and every fixed $\eps>0$, there are coefficients giving three simple zeros.}
+\vspace{2pt}
+
+\Needspace{23mm}\pair{\ic{定理~\ref{th:main} 和定理~\ref{th:all} 的上界证明}}{\ic{Proof of the upper bounds in Theorems~\ref{th:main} and~\ref{th:all}}}
+\nopagebreak[4]
+\pair{参数变换 $t\mapsto r$ 正则，因为 $r_t=(U+V)/2>0$。故 $D_\ell=2rM$ 保持 $M$ 的零点阶数。在情形 \eqref{eq:maincase} 下，由命题~\ref{prop:min}，在 $d$ 之后每个 $L_t$ 的零点都严格从负向正穿越。这样的穿越至多一次，因为 $d<t\le m$ 时 $L_t<0$，此后 $WL_t$ 严格递增。因此这里 $L$ 严格单调，或先降后升且极小点非退化。它按重数计至多有两个零点。在 $\mathcal I$ 中直至 $d$ 没有其他 $L$ 的零点。在其余情形中，第 3 节已证 $L$ 在 $\mathcal I$ 内至多有一个单零点。}{The parameter change $t\mapsto r$ is regular because $r_t=(U+V)/2>0$. Hence $D_\ell=2rM$ preserves the orders of the zeros of $M$. In case \eqref{eq:maincase}, Proposition~\ref{prop:min} shows that each zero of $L_t$ beyond $d$ crosses strictly from negative to positive. There can be at most one such crossing. Indeed, $L_t<0$ for $d<t\le m$ and $WL_t$ is strictly increasing thereafter. Thus $L$ there is strictly monotone or decreases and then increases, with a nondegenerate minimum. It has at most two zeros counted with multiplicity. There are no additional zeros of $L$ in $\mathcal I$ up to $d$. In the other cases Section 3 gives at most one simple zero of $L$ on $\mathcal I$.}
+
+\pair{由式 \eqref{eq:key}，$D_\ell'$ 和 $L$ 的零点同阶。用 Rolle 定理，并在每个重零点处计入求导后保留的重数，得 $D_\ell$ 的总零点重数至多比 $D_\ell'$ 在 $\mathcal I$ 内的总零点重数多一。对任意有限个零点均可如此计数，也排除了无穷阶零点。再用引理~\ref{lem:count} 即得上界。基高为零时，三次变号必须满足 $c<0$。}{Equation~\eqref{eq:key} preserves the orders from $L$ to $D_\ell'$. Rolle's theorem, including the loss of one order at each multiple zero, bounds the total multiplicity of the zeros of $D_\ell$ by one more than that of $D_\ell'$ on $\mathcal I$. This argument applies to every finite selection of zeros and rules out flat zeros as well. Lemma~\ref{lem:count} finishes the count. At $\ell=0$ the three-change case requires $c<0$.}
+\vspace{2pt}
+
+\Needspace{23mm}\pair{\ic{达到上界的证明}}{\ic{Proof of sharpness}}
+\nopagebreak[4]
+\pair{固定 $\eps>0$ 和 $\ell\ge0$。若 $\ell=0$ 则取 $\sigma=1/2$，否则取 $\sigma=0$。定义}{Fix $\eps>0$ and $\ell\ge0$. Put $\sigma=1/2$ if $\ell=0$ and $\sigma=0$ otherwise. Define}
+\nopagebreak[3]
+\[
+ \beta_j=\int_0^1 w^{j-\sigma}(1-w)^{1/2}\,\dd w,\quad
+ \Pi(s)=\sum_{j=0}^3 p_js^j=(s-1)(s-2)(s-3),\quad
+ Q(w)=\sum_{j=0}^3\frac{\beta_3}{\beta_j}p_jw^j .
+\]
+\pair{对小的 $\rho>0$，由下式选定 $a,b,c$，}{For $\rho>0$ small choose $a,b,c$ by}
+\nopagebreak[3]
+\begin{equation}\label{eq:sharp}
+                 P(2h)=56\rho^3 Q((h-\ell)/\rho).
+\end{equation}
+\Needspace{29mm}
+\pair{两边 $h^3$ 的系数同为 $56$，故可如此选取。特别地，当 $\ell=0$ 时得到}{This is possible because the coefficient of $h^3$ is $56$ on either side. In particular for $\ell=0$ this gives}
+\nopagebreak[3]
+\[
+ a=-\tfrac{21}2\rho,\qquad b=\tfrac{385}{12}\rho^2,\qquad c=-\tfrac{105}4\rho^3 .
+\]
+\pair{令 $t=\ell+\rho s$，$1/2\le s\le7/2$，$A_0(h)=\sqrt{2(t-h)}$。差 $A-A_0$ 满足 $(A-A_0)_h=(A-A_0)/(AA_0)-k$，在峰顶趋于零。反向积分得}{Write $t=\ell+\rho s$, $1/2\le s\le7/2$, and $A_0(h)=\sqrt{2(t-h)}$. The difference $A-A_0$ satisfies $(A-A_0)_h=(A-A_0)/(AA_0)-k$ and tends to zero at the peak. Backward integration gives}
+\nopagebreak[3]
+\[
+ \max\{|A-A_0|,|B-A_0|\}\le\int_h^t |k(z)|\,\dd z=O(\rho^{4-\sigma}).
+\]
+\pair{先截断于 $t-\eta$，再令 $\eta\downarrow0$。反向积分因子不超过一，端点差趋于零。由连续性再取到基高的极限。因 $A_0(\ell)\ge\sqrt\rho$，这些峰均横截。在 $D_\ell$ 的积分中以 $2A_0$ 替代 $A+B$ 的误差至多为 $2(\int_\ell^t |k|)^2$。在 $D_\ell$ 的积分中令 $h=\ell+\rho w$，再除以 $112\eps\rho^{9/2-\sigma}$。若 $\ell>0$，除数还需乘 $\ell^{-1/2}$。所得函数一致收敛于}{First stop at $t-\eta$ and let $\eta\downarrow0$. The backward integrating factor has modulus at most one, so the terminal difference disappears. Pass to the base by continuity. Since $A_0(\ell)\ge\sqrt\rho$, these peaks are transverse. Replacing $A+B$ by $2A_0$ in the integral for $D_\ell$ costs at most $2(\int_\ell^t|k|)^2$. In the integral for $D_\ell$ substitute $h=\ell+\rho w$ and divide by $112\eps\rho^{9/2-\sigma}$, with the divisor further multiplied by $\ell^{-1/2}$ when $\ell>0$. The result converges uniformly to}
+\nopagebreak[3]
+\[
+             \int_0^s Q(w) w^{-\sigma}\sqrt{s-w}\,\dd w
+                =\beta_3 s^{3/2-\sigma}\Pi(s).
+\]
+\pair{极限函数在 $s=1/2,3/2,5/2,7/2$ 四点依次变号。由重数上界，所得三个零点均简单。对于 $\ell=0$ 的二环上界，改用 $\Pi(s)=(s+1)(s-1)(s-2)$，此时 $c>0$，前三个检验点的符号交替，故有两条简单极限环。}{The limiting signs alternate at $s=1/2,3/2,5/2,7/2$. The three zeros so obtained are simple by the multiplicity bound. For the two-cycle bound at $\ell=0$, use $\Pi(s)=(s+1)(s-1)(s-2)$ instead. This gives $c>0$ and the signs alternate at the first three test points.}
+\vspace{2pt}
+
+\Needspace{30mm}\subsection{修正能量法证明可达性\quad / \quad Attainment by a corrected energy}
+\pair{定理~\ref{th:main} 只需要基高 $\ell=0$ 的情形。下面给出 Lean 证明采用的另一种构造。先固定形状系数，令阻尼强度 $\delta>0$ 趋于零。记 $s=x^2+y^2$ 和 $\mathcal L=y\partial_x-x\partial_y$。}{For Theorem~\ref{th:main} we need only $\ell=0$. We give a second construction, used in the Lean proof. Fix the shape coefficients and let the strength $\delta>0$ tend to zero. Write $s=x^2+y^2$ and $\mathcal L=y\partial_x-x\partial_y$.}
+\pair{令 $H_0=0$，对 $1\le j\le4$ 递推定义}{Starting with $H_0=0$, define for $1\le j\le4$}
+\[
+ H_j=\frac{(2j-1)sH_{j-1}-x^{2j-1}y}{2j},\qquad H=H_4+aH_3+bH_2+cH_1 .
+\]
+\pair{由于 $\mathcal Ls=0$，归纳可得 $\mathcal LH_j=x^{2j}-\binom{2j}{j}s^j/4^j$。于是 $\mathcal LH=xF(x)-P_*(s)$，其中}{Since $\mathcal Ls=0$, induction gives $\mathcal LH_j=x^{2j}-\binom{2j}{j}s^j/4^j$. Thus $\mathcal LH=xF(x)-P_*(s)$, where}
+\[
+ P_*(s)=\frac{35}{128}s^4+\frac{5a}{16}s^3+\frac{3b}{8}s^2+\frac c2 s .
+\]
+\pair{修正能量 $W=s/2+\delta H$ 在 $x=0$ 上等于 $y^2/2$。沿原方程的解有}{The corrected energy $W=s/2+\delta H$ equals $y^2/2$ on the axis $x=0$. Along solutions we have}
+\[
+ \dot W=-\delta P_*(s)-\delta^2 F(x)\partial_x H(x,y).
+\]
+\pair{固定峰高 $t>0$。当 $\delta=0$ 时，从峰点出发的右半轨是圆 $s=2t$ 的右半圆，两端都横截纵轴。由解的连续依赖和横截性，充分小的 $\delta$ 仍给出右半轨，且整条弧上一致有 $s=2t+o(1)$。}{Fix a peak height $t>0$. At $\delta=0$ the right arc through the peak is the right semicircle $s=2t$, with two transverse crossings. Continuous dependence and transversality give a right arc for all sufficiently small $\delta$, with $s=2t+o(1)$ uniformly along the arc.}
+\pair{若 $P_*(2t)\ne0$，则可取一个固定的紧圆环，使 $P_*$ 在其上与零保持正距离，且余项的系数有界。故 $\dot W$ 在整条弧上与 $P_*(2t)$ 异号。由于 $D_0$ 等于初末能量之差，其符号与 $P_*(2t)$ 相同。}{If $P_*(2t)\ne0$, then $P_*$ is bounded away from zero on a fixed compact annulus, where the coefficient of the remainder is bounded. Hence $\dot W$ has sign opposite to $P_*(2t)$ throughout the arc. The initial energy minus the final energy is $D_0$, so $D_0$ has the sign of $P_*(2t)$.}
+\pair{两组系数对应的因式分解如下。}{The two choices of coefficients give the following factorizations.}
+\[
+\begin{array}{c@{\qquad}l}
+ (a,b,c)&128P_*(s)/35\\[2pt]
+ (-21/4,385/48,-105/32)&s(s-1)(s-2)(s-3)\\
+ (-7/4,-35/48,35/32)&s(s+1)(s-1)(s-2).
+\end{array}
+\]
+\pair{第一组取 $t=1/4,3/4,5/4,7/4$，第二组只取前三个峰高。每组在相邻检验点的位移异号，故分别出现至少三个和两个不同的周期轨道。}{Test the first row at $t=1/4,3/4,5/4,7/4$ and the second at the first three heights. Opposite signs at adjacent test points give at least three and two distinct periodic orbits, respectively.}
+\pair{对给定的 $\eps>0$，令 $q=(\delta/\eps)^{1/6}$。将两个相坐标同时乘以 $q$，新的阻尼强度为 $\eps$，系数变为 $(q^2a,q^4b,q^6c)$。此变换保持轨道数和 $c$ 的符号。由已证的重数上界，两组轨道都只能是简单极限环。}{For a prescribed $\eps>0$, put $q=(\delta/\eps)^{1/6}$. Multiplying both phase coordinates by $q$ gives strength $\eps$ and coefficients $(q^2a,q^4b,q^6c)$. This dilation preserves the orbit count and the sign of $c$. The multiplicity bounds force all the resulting cycles to be simple.}
+
+\Needspace{33mm}\section{二次拟合与符号估计的适用范围\quad / \quad Quadratic fitting and the range of the sign estimate}\label{sec:fit}
+\pair{仅在本节解释拟合坐标时使用文献 \cite[定理 3.6]{OAI}。本节 $v$ 表示半宽导数，与第 4 节的 $V(m,t)$ 不同。固定 $\ell$，令 $\HH(\lambda,\kappa,r)$ 为二次模型 $\lambda(u-\ell)+\kappa(u-\ell)^2/2$ 的相对中点。取 $\HH=M$ 和 $\HH_r=M_r=v$。由于 $|M|<r$ 及 $|v|=|U-V|/(U+V)<1$，数据位于拟合域内部。引用的定理给出光滑拟合，且}{For this interpretation only, use the quadratic fit of \cite[Theorem 3.6]{OAI}. Here $v$ denotes a width derivative, distinct from $V(m,t)$ in Section 4. At fixed $\ell$ let $\HH(\lambda,\kappa,r)$ be the relative midpoint of the model profile $\lambda(u-\ell)+\kappa(u-\ell)^2/2$. Fit $\HH=M$ and $\HH_r=M_r=v$. These data are interior since $|M|<r$ and $|v|=|U-V|/(U+V)<1$. The cited theorem gives a smooth fit with}
+\nopagebreak[3]
+\[
+ P_*=\HH_\lambda>0,\qquad G_*=\HH_\lambda\HH_{r\kappa}-\HH_\kappa\HH_{r\lambda}>0.
+\]
+\pair{$\HH$ 上的下标 $r$ 表示固定模型参数的偏导。对实际拟合固定基高求导，得 $P_*\lambda_r+\HH_\kappa\kappa_r=0$，故}{The subscript $r$ on $\HH$ holds the model parameters fixed. Differentiating the fit at fixed base gives $P_*\lambda_r+\HH_\kappa\kappa_r=0$, and hence}
+\nopagebreak[3]
+\[
+ M_{rr}=\HH_{rr}+\frac{G_*}{P_*}\kappa_r,\qquad
+ L=2\left(\operatorname{arctanh}(M/r)+\operatorname{arctanh}v\right).
+\]
+\Needspace{29mm}
+\pair{第二式用到了 $A=r+M$、$B=r-M$ 和 $U/V=(1+v)/(1-v)$。于是}{In the second formula we used $A=r+M$, $B=r-M$ and $U/V=(1+v)/(1-v)$. Consequently}
+\nopagebreak[3]
+\begin{equation}\label{eq:fit}
+ \frac{\dd L}{\dd r}=\frac{2G_*}{P_*(1-v^2)}(\kappa_r-\Gamma),\qquad
+ \Gamma=-\frac{P_*}{G_*}
+ \left[\HH_{rr}+(1-v^2)\frac{rv-M}{r^2-M^2}\right].
+\end{equation}
+\pair{在情形 \eqref{eq:maincase} 下，对应 $t>d$ 的半宽区间内，差 $\kappa_r-\Gamma$ 至多有一个零点。若有，必为负转正的单零点。事实上，$r_t>0$，且在驻点处 $\dd^2 L/\dd r^2=L_{tt}/r_t^2>0$。在两次变号且 $\phi(d)<\phi(\ell)$ 时，最后转折点 $d$ 之后该差严格为正。在 $t\le d$ 的部分，第 3 节的配对仅控制 $\mathcal I$ 上 $L$ 本身的符号。}{In case \eqref{eq:maincase}, on the interval corresponding to $t>d$, the difference $\kappa_r-\Gamma$ has at most one zero, necessarily simple and from negative to positive. Indeed $r_t>0$ and at a stationary point $\dd^2 L/\dd r^2=L_{tt}/r_t^2>0$. For the two-change case with $\phi(d)<\phi(\ell)$, the difference is positive beyond the last turn $d$. For $t\le d$ the comparison in Section 3 controls the sign of $L$ on $\mathcal I$ only.}
+
+\Needspace{22mm}\pair{\ic{为何要限制 $t>d$。}}{\ic{Why the restriction $t>d$ matters.}}
+\nopagebreak[4]
+\pair{取 $\ell=0$。固定 $r>0$，在 $\eps=0$ 处，未扰动半轨为 $u=(r^2-y^2)/2$，故 $D_0=2rM$ 的一阶变分为 $\int_{-r}^r F(\sqrt{r^2-y^2})\,\dd y$。因而}{Take $\ell=0$. At fixed $r>0$ the first variation of $D_0=2rM$ at $\eps=0$ is $\int_{-r}^r F(\sqrt{r^2-y^2})\,\dd y$ since the unperturbed arc is $u=(r^2-y^2)/2$. Thus}
+\nopagebreak[3]
+\[
+ M=\frac{\pi\eps}{256}(64cr+48br^3+40ar^5+35r^7)+O(\eps^2).
+\]
+\pair{在引理~\ref{lem:arc} 的端点论证中加入参数 $\eps$ 即得联合光滑性。因 $r_t>0$，局部展开可对半宽求任意固定阶导数。局部有 $r(t,\eps)=\sqrt{2t}+O(\eps)$，其 $t$ 导数也有相应估计。利用上文的两个反双曲正切，记 $z=2t$，得}{The endpoint argument in Lemma~\ref{lem:arc} applies with $\eps$ as a parameter. Since $r_t>0$, the expansion holds with any fixed number of width derivatives locally. Locally $r(t,\eps)=\sqrt{2t}+O(\eps)$ together with its $t$ derivatives. Using the two inverse hyperbolic tangents above, we obtain, with $z=2t$,}
+\nopagebreak[3]
+\[
+ L_t(0,t)=\frac{3\pi\eps}{8}(8b+20az+35z^2)+O(\eps^2).
+\]
+\pair{取 $(a,b,c)=(-21/2,385/12,-105/4)$。多项式 $P$ 在 $0,1,2,5/2,5$ 处的符号依次为 $-,+,+,-,+$。又 $F(\sqrt{3/2})/\sqrt{3/2}=13/8$，故 $\phi(3/4)>0$。于是条件 \eqref{eq:maincase} 成立，且 $1<d<5/4$。当 $\eps>0$ 充分小时，$z=3/2,2,5$ 所对应的峰都在 $\mathcal I$ 内。括号内二次式的值依次为 $245/12,-70/3,245/3$。由式 \eqref{eq:fit}，在 $\mathcal I$ 对应的半宽区间内，$\kappa_r-\Gamma$ 至少变号两次。此外，}{Choose $(a,b,c)=(-21/2,385/12,-105/4)$. The signs of $P$ at $0,1,2,5/2,5$ are $-,+,+,-,+$, and $\phi(3/4)>0$ since $F(\sqrt{3/2})/\sqrt{3/2}=13/8$. Thus \eqref{eq:maincase} holds and $1<d<5/4$. The peaks with $z=3/2,2,5$ all lie in $\mathcal I$ for small positive $\eps$. The quadratic in parentheses has respective values $245/12,-70/3,245/3$. By \eqref{eq:fit}, $\kappa_r-\Gamma$ therefore changes sign at least twice on $\mathcal I$ in width coordinates. Also,}
+\nopagebreak[3]
+\[
+ L_{tt}(0,5/4)=-105\pi\eps/4+O(\eps^2)<0 .
+\]
+\pair{这个峰位于 $d$ 之后且 $L_t<0$。因此不能把命题~\ref{prop:min} 加强为该区间上的凸性。}{This peak lies beyond $d$ and has $L_t<0$. Proposition~\ref{prop:min} thus cannot be replaced by convexity on that interval.}
+
+\Needspace{22mm}\pair{\ic{未经修正的导数可以至少变号两次。}}{\ic{The unshifted derivative can change sign at least twice.}}
+\nopagebreak[4]
+\pair{仍取 $\ell=0$，改令 $a=-1,b=0,c=1/1000$。零模型的一阶变分给出}{Still at $\ell=0$, take $a=-1,b=0,c=1/1000$. At the zero model the first variations give}
+\nopagebreak[3]
+\[
+ \HH=\lambda r^2/3+\kappa r^4/15+O((|\lambda|+|\kappa|)^2).
+\]
+\pair{事实上，将同一积分公式分别用于 $u$ 与 $u^2/2$ 即得。上述两个幂次在线性阶满足 $r^2\HH_{rr}=5r\HH_r-8\HH$，拟合参数为 $O(\eps)$。令 $s=r^2$，可得}{Indeed, the same integral formula applies to $u$ and $u^2/2$. The two displayed powers satisfy $r^2\HH_{rr}=5r\HH_r-8\HH$ to first order, and the fitted parameters are $O(\eps)$. It follows, with $s=r^2$, that}
+\nopagebreak[3]
+\[
+ r\frac{G_*}{P_*}\kappa_r
+     =\frac{\pi\eps}{256}\left(192c-120s^2+525s^3\right)+O(\eps^2).
+\]
+\pair{对每个充分小的正 $\eps$，在 $s=1/100,1/10,1$ 三点符号依次为 $+,-,+$。三条弧均位于同一横截区间。由连续性，在充分小的正基高上也保持这些符号。因此，全半宽区间上 $\kappa_r$ 一律至多变号一次的说法不成立。定理~\ref{th:main} 不需要对三次变号情形下未经修正的 $\kappa_r$ 给出一般上界。}{The signs at $s=1/100,1/10,1$ are $+,-,+$ for every sufficiently small positive $\eps$. All three arcs belong to the same transverse interval. The signs also persist at a sufficiently small positive base height by continuity. Thus a universal one-change assertion for $\kappa_r$ on the full width interval would be false. No upper bound for its unshifted variation in the three-change case is needed for Theorem~\ref{th:main}.}
+
+\section{转子振动的三个算例\quad / \quad Three rotor vibration examples}\label{sec:apps}
+\pair{本节的工程背景由作者冯坤提供，研究问题由作者提出。对于发生自激振动的转子 \cite{MC}，同一模态能否有两个不同的稳定振幅？小扰动开始衰减后，大振动能否持续？以下对单个自治模态进行分析，采用示例参数，数值结果均来自仿真。}{The author, Kun Feng, supplied the engineering context and posed the questions considered here. In a rotor with self-excited vibration \cite{MC}, can one mode sustain two distinct stable amplitudes? Can large oscillations persist after small disturbances begin to decay? We study a single autonomous mode with illustrative parameters. All results in this section come from simulations.}
+\pair{设 $q$ 为模态位移，取 $q_0=20\,\mu\mathrm m$，$\omega_0=2\pi(50\,\mathrm{Hz})$。$N$ 表示以 rpm 为单位的转速数值。以 $s$ 为物理时间，考虑}{Let $q$ denote modal displacement, $q_0=20\,\mu\mathrm m$, $\omega_0=2\pi(50\,\mathrm{Hz})$ and $N$ the numerical value of shaft speed in rpm. With physical time $s$, consider}
+\[
+ \ddot q+\omega_0^2q+\eps\omega_0 F'(q/q_0)\dot q=0,\qquad
+ x=q/q_0,\quad \tau=\omega_0 s,\quad \eps=0.015 .
+\]
+\pair{代换后令 $y=x'+\eps F(x)$ 即得 \eqref{eq:ode}，这里 $x'$ 表示对 $\tau$ 求导。轴转频 $N/60$ 在 $100$ 至 $133.33$ Hz 之间，假设的模态频率低于转频。每次计算固定转速，忽略不平衡激励、其他模态及接触冲击。振幅统一指相对平衡位置的单边正峰值。}{These substitutions give \eqref{eq:ode} with $y=x'+\eps F(x)$, where a prime on $x$ denotes a $\tau$ derivative. The shaft frequency $N/60$ ranges from $100$ to $133.33$ Hz. The assumed mode is subsynchronous. We freeze $N$ in each calculation and omit unbalance forcing, other modes and contact impacts. Amplitudes are positive peaks measured from equilibrium.}
+\pair{从 $(x,x')=(\rho,0)$ 出发，记 $x$ 的下一个正峰值为 $\mathcal P(\rho)$，令 $\Delta=\mathcal P-\mathrm{id}$。在不动点处，若无量纲周期为 $T$，则非平凡 Floquet 乘子为}{Write $\mathcal P(\rho)$ for the next positive peak of $x$ starting at $(x,x')=(\rho,0)$, and $\Delta=\mathcal P-\mathrm{id}$. At a fixed point of period $T$ in $\tau$, the nontrivial Floquet multiplier is}
+\[
+ \mu=\mathcal P'(\rho)=\exp\left(-\eps\int_0^T F'(x(\tau))\,\dd\tau\right).
+\]
+\pair{变分方程行列式由散度积分给出，切向乘子为一。设计初值时，在 $x=\rho\cos\tau$ 上积分能量变化率 $-\eps F'(x)(x')^2$。记 $z=\rho^2$，得到}{Indeed the variational determinant integrates the divergence, and the tangent multiplier is one. For the initial design, integrate the energy loss $-\eps F'(x)(x')^2$ on $x=\rho\cos\tau$. With $z=\rho^2$ this gives}
+\[
+ \Delta(\rho)=-\pi\eps\rho G(z)+O(\eps^2),\qquad
+ G(z)=c+\tfrac34 bz+\tfrac58 az^2+\tfrac{35}{64}z^3 .
+\]
+\pair{该展开在 $\eps\to0$ 时对正的 $\rho$ 局部成立。高阶项可移动 $G$ 的二重根所预示的临界位置，故下文使用原方程求周期轨道。}{The expansion holds locally for $\rho>0$ as $\eps\to0$. We locate cycles by integrating the full equation, since a double root of $G$ can shift under the higher order terms.}
+\Needspace{26mm}\pair{\ic{1. 7000 rpm 下的两个吸引振幅。} 选取 $G(z)=(35/64)(z-0.75^2)(z-1.5^2)(z-2.25^2)$。相应参数为}{\ic{1. Two attracting amplitudes at 7000 rpm.} Choose $G(z)=(35/64)(z-0.75^2)(z-1.5^2)(z-2.25^2)$. This fixes}
+\[
+ a=-6.890625,\qquad b_0=11.304931640625,\qquad c_0=-3.5039520263671875 .
+\]
+\pair{约 $15$ 和 $45\,\mu\mathrm m$ 的两个返回不动点均有吸引性，其间约 $30\,\mu\mathrm m$ 的不动点有排斥性（表~\ref{tab:rotor}、图~\ref{fig:rotor}a）。只记录稳态振幅可能遗漏中间的极限环。这一分界值只适用于所选的峰值截面，不能凭瞬时位移判定吸引域。}{The returns near $15$ and $45\,\mu\mathrm m$ are attracting. A repelling return near $30\,\mu\mathrm m$ separates them (Table~\ref{tab:rotor}, Figure~\ref{fig:rotor}a). A monitor that records only settled amplitudes could therefore miss the middle cycle. A peak reading has this interpretation only on the chosen section. Instantaneous displacement alone does not determine the basin.}
+\Needspace{52mm}\refstepcounter{table}\label{tab:rotor}
+\pair{\ic{表~\thetable}\quad 各算例的周期运动。振幅与乘子依次对应，乘子小于一表示有吸引性。}{\ic{Table~\thetable}\quad Numerical cycles by example and speed. Peaks and multipliers correspond in order. A multiplier below one indicates attraction.}
+
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}
+\hline
+ & $N$ (rpm) & Peak ($\mu$m) & $\mu$ \\ \hline
+1 & 7000 & $15.00,\ 30.00,\ 45.00$ & $0.802,\ 1.735,\ 0.035$ \\
+2 & 6000 & $6.69$ & $0.921$ \\
+  & 7000 & $7.07$ & $0.913$ \\
+  & 8000 & $7.43,\ 38.21,\ 40.44$ & $0.906,\ 1.337,\ 0.693$ \\
+3 & 8000 $(c<0)$ & $1.56,\ 35.92,\ 43.10$ & $0.995,\ 2.141,\ 0.204$ \\
+  & 8000 $(c>0)$ & $36.15,\ 42.97$ & $2.107,\ 0.224$ \\ \hline
+\end{tabular}
+\end{center}
+\Needspace{26mm}\pair{\ic{2. 随转速变化的极限环折叠。} 在 $b=b_0$ 时，$G(z)=c+(35/64)z(z-3.9375)^2$，故上方二重根与零根在同一 $c$ 值出现。为分开两种现象，取 $b=b_0+0.35$，保持 $a$ 不变。记使 $G$ 的较大驻点成为零点的参数为 $c_*$。设}{\ic{2. A speed-dependent fold.} At $b=b_0$ the cubic is $G(z)=c+(35/64)z(z-3.9375)^2$. Thus its upper double root and its root at zero occur at the same $c$. To separate the two events set $b=b_0+0.35$ and keep $a$ fixed. Write $c_*$ for the value making the larger stationary point of $G$ a root. Set}
+\[
+ c(N)=c_*-\frac{N-7000}{10000},\qquad c_*\simeq-1.02546539 .
+\]
+\pair{数值联立求解 $\Delta=\partial_\rho\Delta=0$，得 $c_f\simeq-1.02722017$，即 $N_f\simeq7017.55$ rpm，振幅为 $39.373\,\mu\mathrm m$。此处 $\partial_c\Delta\simeq-0.0931$，$\partial_{\rho\rho}\Delta\simeq-5.91$。由两者的符号判断，在 $N>N_f$ 一侧附近出现两个不动点。到 $8000$ rpm，两者仍只相差 $2.23\,\mu\mathrm m$。低幅支持续存在，故升速越过折叠点未必会使低幅运动跳到高幅支。}{Solving $\Delta=\partial_\rho\Delta=0$ numerically gives $c_f\simeq-1.02722017$, or $N_f\simeq7017.55$ rpm, at $39.373\,\mu\mathrm m$. Here $\partial_c\Delta\simeq-0.0931$ and $\partial_{\rho\rho}\Delta\simeq-5.91$. Both signs predict two nearby returns for $N>N_f$. At $8000$ rpm they differ by only $2.23\,\mu\mathrm m$. The low branch persists. Crossing the fold in an increasing speed sweep therefore need not produce a jump from the low branch.}
+\pair{在状态监测中，随工况变化的阈值 \cite{LMF} 用来识别观测值对基准数据的偏离，而模型折叠点估计一对周期响应可共存的边界。本例中，若拟合的 $c(N)$ 截距偏差为 $0.002$，推算的折叠转速就偏移 $20$ rpm，已超过平均法和打靶法的结果之差。}{For condition monitoring, a speed-dependent threshold \cite{LMF} and a model fold answer different questions. The former flags a departure from reference data. The latter estimates where a pair of periodic responses can coexist. In this example an error of $0.002$ in the fitted offset of $c(N)$ shifts the inferred fold by $20$ rpm, more than the discrepancy between averaging and shooting.}
+\Needspace{70mm}\refstepcounter{figure}\label{fig:rotor}\begin{center}
+\begingroup\setlength{\unitlength}{1pt}\scriptsize
+\begin{picture}(378,137)(-20,-20)
+\thinlines\put(4,0){\line(1,0){150}}\put(4,0){\line(0,1){94}}
+\qbezier(4.00,-2.00)(4.00,-1.00)(4.00,0.00)
+\put(4.00,-8.00){\makebox(0,0)[]{0}}
+\qbezier(41.50,-2.00)(41.50,-1.00)(41.50,0.00)
+\put(41.50,-8.00){\makebox(0,0)[]{12}}
+\qbezier(79.00,-2.00)(79.00,-1.00)(79.00,0.00)
+\put(79.00,-8.00){\makebox(0,0)[]{24}}
+\qbezier(116.50,-2.00)(116.50,-1.00)(116.50,0.00)
+\put(116.50,-8.00){\makebox(0,0)[]{36}}
+\qbezier(154.00,-2.00)(154.00,-1.00)(154.00,0.00)
+\put(154.00,-8.00){\makebox(0,0)[]{48}}
+\qbezier(2.00,2.00)(3.00,2.00)(4.00,2.00)
+\put(0.00,2.00){\makebox(0,0)[r]{$-3$}}
+\qbezier(2.00,32.00)(3.00,32.00)(4.00,32.00)
+\put(0.00,32.00){\makebox(0,0)[r]{$0$}}
+\qbezier(2.00,62.00)(3.00,62.00)(4.00,62.00)
+\put(0.00,62.00){\makebox(0,0)[r]{$3$}}
+\qbezier(2.00,92.00)(3.00,92.00)(4.00,92.00)
+\put(0.00,92.00){\makebox(0,0)[r]{$6$}}
+\thinlines\put(203,0){\line(1,0){150}}\put(203,0){\line(0,1){94}}
+\qbezier(203.00,-2.00)(203.00,-1.00)(203.00,0.00)
+\put(203.00,-8.00){\makebox(0,0)[]{7000}}
+\qbezier(240.50,-2.00)(240.50,-1.00)(240.50,0.00)
+\put(240.50,-8.00){\makebox(0,0)[]{7250}}
+\qbezier(278.00,-2.00)(278.00,-1.00)(278.00,0.00)
+\put(278.00,-8.00){\makebox(0,0)[]{7500}}
+\qbezier(315.50,-2.00)(315.50,-1.00)(315.50,0.00)
+\put(315.50,-8.00){\makebox(0,0)[]{7750}}
+\qbezier(353.00,-2.00)(353.00,-1.00)(353.00,0.00)
+\put(353.00,-8.00){\makebox(0,0)[]{8000}}
+\qbezier(201.00,3.80)(202.00,3.80)(203.00,3.80)
+\put(199.00,3.80){\makebox(0,0)[r]{38.2}}
+\qbezier(201.00,22.80)(202.00,22.80)(203.00,22.80)
+\put(199.00,22.80){\makebox(0,0)[r]{38.7}}
+\qbezier(201.00,41.80)(202.00,41.80)(203.00,41.80)
+\put(199.00,41.80){\makebox(0,0)[r]{39.2}}
+\qbezier(201.00,60.80)(202.00,60.80)(203.00,60.80)
+\put(199.00,60.80){\makebox(0,0)[r]{39.7}}
+\qbezier(201.00,79.80)(202.00,79.80)(203.00,79.80)
+\put(199.00,79.80){\makebox(0,0)[r]{40.2}}
+\put(76.00,-18.00){\makebox(0,0)[]{Peak ($\mu$m)}}
+\put(277.00,-18.00){\makebox(0,0)[]{$N$ (rpm)}}
+\put(4.00,106.00){\makebox(0,0)[l]{(a) Peak change ($\mu$m)}}
+\put(203.00,106.00){\makebox(0,0)[l]{(b) Peak ($\mu$m)}}
+\linethickness{0.35pt}
+\qbezier(4.00,32.00)(79.00,32.00)(154.00,32.00)
+\linethickness{0.85pt}
+\qbezier(4.00,32.00)(4.78,32.45)(5.56,32.90)
+\qbezier(5.56,32.90)(6.34,33.34)(7.12,33.78)
+\qbezier(7.12,33.78)(7.91,34.21)(8.69,34.65)
+\qbezier(8.69,34.65)(9.47,35.06)(10.25,35.48)
+\qbezier(10.25,35.48)(11.03,35.88)(11.81,36.28)
+\qbezier(11.81,36.28)(12.59,36.65)(13.38,37.02)
+\qbezier(13.38,37.02)(14.16,37.36)(14.94,37.71)
+\qbezier(14.94,37.71)(15.72,38.02)(16.50,38.33)
+\qbezier(16.50,38.33)(17.28,38.61)(18.06,38.88)
+\qbezier(18.06,38.88)(18.84,39.12)(19.62,39.36)
+\qbezier(19.62,39.36)(20.41,39.56)(21.19,39.76)
+\qbezier(21.19,39.76)(21.97,39.92)(22.75,40.07)
+\qbezier(22.75,40.07)(23.53,40.18)(24.31,40.30)
+\qbezier(24.31,40.30)(25.09,40.37)(25.88,40.44)
+\qbezier(25.88,40.44)(26.66,40.46)(27.44,40.49)
+\qbezier(27.44,40.49)(28.22,40.47)(29.00,40.45)
+\qbezier(29.00,40.45)(29.78,40.39)(30.56,40.32)
+\qbezier(30.56,40.32)(31.34,40.22)(32.12,40.11)
+\qbezier(32.12,40.11)(32.91,39.96)(33.69,39.81)
+\qbezier(33.69,39.81)(34.47,39.62)(35.25,39.43)
+\qbezier(35.25,39.43)(36.03,39.21)(36.81,38.98)
+\qbezier(36.81,38.98)(37.59,38.71)(38.38,38.45)
+\qbezier(38.38,38.45)(39.16,38.14)(39.94,37.84)
+\qbezier(39.94,37.84)(40.72,37.51)(41.50,37.17)
+\qbezier(41.50,37.17)(42.28,36.80)(43.06,36.44)
+\qbezier(43.06,36.44)(43.84,36.04)(44.62,35.64)
+\qbezier(44.62,35.64)(45.41,35.22)(46.19,34.80)
+\qbezier(46.19,34.80)(46.97,34.35)(47.75,33.91)
+\qbezier(47.75,33.91)(48.53,33.44)(49.31,32.97)
+\qbezier(49.31,32.97)(50.09,32.49)(50.88,32.00)
+\qbezier(50.88,32.00)(51.66,31.50)(52.44,31.00)
+\qbezier(52.44,31.00)(53.22,30.48)(54.00,29.97)
+\qbezier(54.00,29.97)(54.78,29.45)(55.56,28.92)
+\qbezier(55.56,28.92)(56.34,28.39)(57.12,27.87)
+\qbezier(57.12,27.87)(57.91,27.33)(58.69,26.80)
+\qbezier(58.69,26.80)(59.47,26.27)(60.25,25.74)
+\qbezier(60.25,25.74)(61.03,25.21)(61.81,24.69)
+\qbezier(61.81,24.69)(62.59,24.17)(63.38,23.65)
+\qbezier(63.38,23.65)(64.16,23.15)(64.94,22.64)
+\qbezier(64.94,22.64)(65.72,22.15)(66.50,21.66)
+\qbezier(66.50,21.66)(67.28,21.20)(68.06,20.73)
+\qbezier(68.06,20.73)(68.84,20.29)(69.62,19.85)
+\qbezier(69.62,19.85)(70.41,19.44)(71.19,19.03)
+\qbezier(71.19,19.03)(71.97,18.66)(72.75,18.29)
+\qbezier(72.75,18.29)(73.53,17.97)(74.31,17.64)
+\qbezier(74.31,17.64)(75.09,17.36)(75.88,17.09)
+\qbezier(75.88,17.09)(76.66,16.87)(77.44,16.65)
+\qbezier(77.44,16.65)(78.22,16.50)(79.00,16.35)
+\qbezier(79.00,16.35)(79.78,16.27)(80.56,16.19)
+\qbezier(80.56,16.19)(81.34,16.20)(82.12,16.21)
+\qbezier(82.12,16.21)(82.91,16.31)(83.69,16.42)
+\qbezier(83.69,16.42)(84.47,16.63)(85.25,16.85)
+\qbezier(85.25,16.85)(86.03,17.18)(86.81,17.52)
+\qbezier(86.81,17.52)(87.59,17.99)(88.38,18.46)
+\qbezier(88.38,18.46)(89.16,19.09)(89.94,19.71)
+\qbezier(89.94,19.71)(90.72,20.51)(91.50,21.31)
+\qbezier(91.50,21.31)(92.28,22.30)(93.06,23.30)
+\qbezier(93.06,23.30)(93.84,24.50)(94.62,25.71)
+\qbezier(94.62,25.71)(95.41,27.15)(96.19,28.59)
+\qbezier(96.19,28.59)(96.97,30.30)(97.75,32.00)
+\qbezier(97.75,32.00)(98.53,33.97)(99.31,35.95)
+\qbezier(99.31,35.95)(100.09,38.22)(100.88,40.48)
+\qbezier(100.88,40.48)(101.66,43.03)(102.44,45.58)
+\qbezier(102.44,45.58)(103.22,48.39)(104.00,51.20)
+\qbezier(104.00,51.20)(104.78,54.21)(105.56,57.22)
+\qbezier(105.56,57.22)(106.34,60.34)(107.12,63.46)
+\qbezier(107.12,63.46)(107.91,66.55)(108.69,69.63)
+\qbezier(108.69,69.63)(109.47,72.52)(110.25,75.42)
+\qbezier(110.25,75.42)(111.03,77.95)(111.81,80.49)
+\qbezier(111.81,80.49)(112.59,82.56)(113.38,84.62)
+\qbezier(113.38,84.62)(114.16,86.14)(114.94,87.66)
+\qbezier(114.94,87.66)(115.72,88.62)(116.50,89.58)
+\qbezier(116.50,89.58)(117.28,90.01)(118.06,90.45)
+\qbezier(118.06,90.45)(118.84,90.40)(119.62,90.35)
+\qbezier(119.62,90.35)(120.41,89.88)(121.19,89.41)
+\qbezier(121.19,89.41)(121.97,88.59)(122.75,87.76)
+\qbezier(122.75,87.76)(123.53,86.63)(124.31,85.51)
+\qbezier(124.31,85.51)(125.09,84.14)(125.88,82.76)
+\qbezier(125.88,82.76)(126.66,81.18)(127.44,79.61)
+\qbezier(127.44,79.61)(128.22,77.86)(129.00,76.12)
+\qbezier(129.00,76.12)(129.78,74.23)(130.56,72.35)
+\qbezier(130.56,72.35)(131.34,70.36)(132.12,68.36)
+\qbezier(132.12,68.36)(132.91,66.28)(133.69,64.19)
+\qbezier(133.69,64.19)(134.47,62.03)(135.25,59.87)
+\qbezier(135.25,59.87)(136.03,57.65)(136.81,55.43)
+\qbezier(136.81,55.43)(137.59,53.16)(138.38,50.89)
+\qbezier(138.38,50.89)(139.16,48.57)(139.94,46.26)
+\qbezier(139.94,46.26)(140.72,43.91)(141.50,41.56)
+\qbezier(141.50,41.56)(142.28,39.18)(143.06,36.80)
+\qbezier(143.06,36.80)(143.84,34.40)(144.62,32.00)
+\qbezier(144.62,32.00)(145.41,29.58)(146.19,27.15)
+\qbezier(146.19,27.15)(146.97,24.71)(147.75,22.27)
+\qbezier(147.75,22.27)(148.53,19.82)(149.31,17.36)
+\qbezier(149.31,17.36)(150.09,14.89)(150.88,12.43)
+\qbezier(150.88,12.43)(151.66,9.95)(152.44,7.47)
+\qbezier(152.44,7.47)(153.22,4.99)(154.00,2.51)
+\put(50.88,32.00){\circle*{3.6}}
+\put(97.75,32.00){\circle{3.6}}
+\put(144.62,32.00){\circle*{3.6}}
+\qbezier[6](353.00,4.09)(345.31,5.33)(337.62,6.58)
+\qbezier[9](337.62,6.58)(326.60,8.48)(315.58,10.38)
+\qbezier[8](315.58,10.38)(305.49,12.28)(295.40,14.18)
+\qbezier[8](295.40,14.18)(286.27,16.08)(277.13,17.98)
+\qbezier[7](277.13,17.98)(268.97,19.88)(260.81,21.78)
+\qbezier[6](260.81,21.78)(253.65,23.68)(246.49,25.58)
+\qbezier[5](246.49,25.58)(240.36,27.48)(234.23,29.38)
+\qbezier[4](234.23,29.38)(229.15,31.28)(224.08,33.18)
+\qbezier[3](224.08,33.18)(220.08,35.08)(216.09,36.98)
+\qbezier[3](216.09,36.98)(213.20,38.88)(210.32,40.78)
+\qbezier[2](210.32,40.78)(208.56,42.68)(206.81,44.58)
+\qbezier[1](206.81,44.58)(206.22,46.48)(205.63,48.38)
+\qbezier(205.63,48.38)(206.23,50.28)(206.83,52.18)
+\qbezier(206.83,52.18)(208.65,54.08)(210.46,55.98)
+\qbezier(210.46,55.98)(213.53,57.88)(216.59,59.78)
+\qbezier(216.59,59.78)(220.93,61.68)(225.27,63.58)
+\qbezier(225.27,63.58)(230.91,65.48)(236.55,67.38)
+\qbezier(236.55,67.38)(243.52,69.28)(250.49,71.18)
+\qbezier(250.49,71.18)(258.83,73.08)(267.16,74.98)
+\qbezier(267.16,74.98)(276.89,76.88)(286.62,78.78)
+\qbezier(286.62,78.78)(297.77,80.68)(308.92,82.58)
+\qbezier(308.92,82.58)(321.52,84.48)(334.12,86.38)
+\qbezier(334.12,86.38)(343.56,87.67)(353.00,88.97)
+\put(205.63,48.38){\circle*{3.6}}
+\put(353.00,88.97){\circle*{3.6}}
+\put(353.00,4.09){\circle{3.6}}
+\put(213.00,47.00){\makebox(0,0)[l]{$7018$ rpm}}
+\put(114.00,6.00){\makebox(0,0)[]{$7000$ rpm}}
+\end{picture}
+\endgroup\end{center}
+\pair{\ic{图~\thefigure}\quad 图 (a) 为例一的峰值增量，空心点与实心点分别表示排斥与吸引不动点。图 (b) 为例二的两条高幅支，点线表示排斥，实线表示吸引。}{\ic{Figure~\thefigure}\quad Peak return in Example~1 and the high-amplitude branches in Example~2. In (a), open and filled circles mark repelling and attracting returns. In (b), the dotted branch repels and the solid branch attracts.}
+\Needspace{26mm}\pair{\ic{3. 8000 rpm 下的轴承表面修复评估。} 取 $b=b_0-0.35$。假设在轴承表面处理前后拟合模型，仅 $c$ 从 $-0.05$ 变为 $+0.05$。原点从不稳定转为渐近稳定，但大振幅吸引环仅从 $43.10$ 移到 $42.97\,\mu\mathrm m$。当 $c>0$ 时，小扰动可以衰减，同时大振幅周期运动依然存在。这与定理~\ref{th:main} 的二环上界一致。}{\ic{3. Assessing a putative surface repair at 8000 rpm.} Set $b=b_0-0.35$. Suppose two fits, before and after a proposed bearing treatment, differ only in $c$, from $-0.05$ to $+0.05$. The origin changes from unstable to asymptotically stable. Yet the large attracting cycle moves only from $43.10$ to $42.97\,\mu\mathrm m$. With $c>0$ a small transient can decay while a large periodic response persists. This is consistent with the two-cycle bound in Theorem~\ref{th:main}.}
+\pair{对表面损伤可另行检查轴承座加速度的包络谱 \cite{FLH}。以九个滚动体、外圈固定、接触角为零、滚动体直径与节圆直径之比为 $0.22$ 的轴承为例。纯滚动时保持架转频为 $(1-0.22)N/120$ Hz，滚动体经过外圈局部缺陷的频率为其九倍，在 $8000$ rpm 下即 $468$ Hz。标量方程未包含这种冲击序列。}{A separate check for surface damage could use the envelope spectrum of housing acceleration \cite{FLH}. For nine rolling elements, a fixed outer ring, zero contact angle and a rolling-element to pitch diameter ratio of $0.22$, pure rolling gives a cage frequency of $(1-0.22)N/120$ Hz. A localized outer-race defect would be sampled at nine times that rate, or $468$ Hz at $8000$ rpm. Its impulse train is absent from the scalar equation.}
+\pair{检验表面自修复假设时，应在载荷、转速和润滑条件可比时对照该频带及其谐波，并对同一表面区域进行处理前后的形貌测量。拟合系数 $c$ 表征模态线性阻尼，无法由此推断点蚀深度变化或认定材料已修复。}{To test a self-repair hypothesis one would compare this band and its harmonics under matched load, speed and lubrication, and measure the same surface region before and after treatment. The fitted $c$ quantifies linear modal damping. It cannot identify a change in pit depth or establish material recovery.}
+\Needspace{26mm}\pair{\ic{数值方法。} 在 $0.025\le\rho\le2.4$ 上以 $0.025$ 为步长搜索变号区间，用 Brent 法精化求根。采用八阶 Runge--Kutta 法积分，把初始事件计入后，定位 $x'$ 第二次从正到负的过零事件。用变分方程核对乘子，并在 Li\'enard 坐标下重新积分。网格扫描本身不能排除相切零点或其他漏根。所有转速与振幅均为模型算例值。}{\ic{Numerical procedure.} We bracketed sign changes on $0.025\le\rho\le2.4$ with spacing $0.025$ and refined them by Brent's method. An eighth-order Runge--Kutta integrator located the second downward zero of $x'$ including the initial event. We checked the multipliers against the variational equation and repeated the integrations in Li\'enard coordinates. The scan alone cannot exclude tangent or missed roots. All quoted speeds and amplitudes refer to this model.}
+
+\appendix
+\Needspace{36mm}\section{Schwarzian 比较的局限性\quad / \quad A limitation of the Schwarzian comparison}\label{app:limit}
+\pair{本附录说明，当峰高 $t$ 不是 $L(\ell,\cdot)$ 的驻点时，第~4 节的估计 $Z(\ell,t)-v\delta L_t(\ell,t)>0$ 未必能推出 $Z(\ell,t)>0$。下面固定峰高，令阻尼强度增大。}{We show that the estimate $Z(\ell,t)-v\delta L_t(\ell,t)>0$ in Section~4 need not imply $Z(\ell,t)>0$ at a nonstationary peak. Here we keep the peak fixed as the damping strength increases.}
+
+\Needspace{38mm}\refstepcounter{thm}
+\pair{\taghead{命题~\thethm}设 $\ell=0$ 且条件 \eqref{eq:maincase} 成立。固定多项式，令 $\psi=\phi/\eps$，再固定满足 $\psi(t)<\psi(d_1)$ 的峰高 $m<t<e$。则对每个 $\eps>0$ 均有 $t\in\mathcal T_0$，且}{\taghead{Proposition~\thethm}Assume \eqref{eq:maincase} with $\ell=0$. Keep the polynomial fixed, put $\psi=\phi/\eps$, and fix $m<t<e$ such that $\psi(t)<\psi(d_1)$. Then $t\in\mathcal T_0$ for every $\eps>0$, and}
+\nopagebreak[3]
+\[
+ \lim_{\eps\to\infty}\frac{L_t(0,t)}{\eps^2}=-\psi'(t)^2,\qquad
+ \lim_{\eps\to\infty}\frac{Z(0,t)}{\eps^4}=-\tfrac12\psi'(t)^4 .
+\]
+\nopagebreak[3]
+\pair{特别地，$L_t(0,t)$ 和 $Z(0,t)$ 可以同时严格为负。}{In particular both signs can be strictly negative.}
+\vspace{2pt}
+
+\Needspace{32mm}
+\pair{\taghead{证明}令 $s=t-h$，$r_0=\sqrt{2s}$，在 $[d,t]$ 上记 $Q=-\psi'$，并令 $p=Q(m)$。此时 $0\le Q\le p$。对 $(w,W)=(A,U)$ 和 $(B,V)$，均有}{\taghead{Proof}Put $s=t-h$, $r_0=\sqrt{2s}$ and $Q=-\psi'$ on $[d,t]$, with $p=Q(m)$. Here $0\le Q\le p$. For $(w,W)=(A,U),(B,V)$ we have}
+\nopagebreak[3]
+\[
+ w_s=1/w+c(s),\qquad W_s=-W/w^2,\qquad
+ w\sim r_0,\quad W\sim1/r_0
+\]
+\pair{其中两种情形的强迫项 $c$ 分别为 $-\eps Q(t-s)$ 和 $+\eps Q(t-s)$。强迫项逐点增大时，$w$ 和 $W$ 均不减。}{with $c=-\eps Q(t-s),+\eps Q(t-s)$, respectively. Both $w$ and $W$ are increasing in the forcing in the weak sense.}
+\pair{事实上，两个解之差 $w_1-w_2$ 满足系数为 $-1/(w_1 w_2)$ 的线性方程，且在 $s\downarrow0$ 时趋于零。从 $s=\eta>0$ 开始积分，再令 $\eta\downarrow0$。初值之差所乘的因子不超过一。若 $w_1\ge w_2$，则比值 $W_1/W_2$ 单调不减，且在 $sdownarrow0$ 时趋于一。}{Indeed, the difference of two $w$'s solves a linear equation with coefficient $-1/(w_1 w_2)$ and tends to zero at $s=0$. Integrate from $s=\eta>0$ and let $\eta\downarrow0$. The initial difference is multiplied by a factor at most one. For ordered $w_1\ge w_2$, the ratio $W_1/W_2$ is nondecreasing from one.}
+
+\Needspace{27mm}
+\pair{对常值强迫项 $\gamma$，我们用下式定义 $w$。}{For a constant forcing $\gamma$, define $w$ by}
+\nopagebreak[3]
+\[
+ s=\int_0^w\frac{x}{1+\gamma x}\,\dd x,\qquad 1+\gamma w>0 .
+\]
+\pair{此积分从零增至无穷，且在 $w\downarrow0$ 时与 $w^2/2$ 渐近等价。因此 $W=w_s=1/w+\gamma$ 满足变分方程和所需的归一化条件。分别与强迫项为 $0,\pm\eps p$ 的解比较，得到}{This integral increases from zero to infinity and is asymptotic to $w^2/2$ at zero. Hence $W=w_s=1/w+\gamma$ solves the variation equation with the required normalization. Comparison with $0,\pm\eps p$ therefore gives}
+\nopagebreak[3]
+\[
+ A\le r_0\le B,\qquad U\le r_0^{-1},\qquad
+ A^{-1},\,V\le r_0^{-1}+\eps p .
+\]
+\pair{事实上，当强迫项为负常数时，$1/w=W+\eps p\le r_0^{-1}+\eps p$。当强迫项为正常数时，$W=\eps p+1/w\le\eps p+r_0^{-1}$。}{Indeed for the negative constant, $1/w=W+\eps p\le r_0^{-1}+\eps p$, and for the positive one, $W=\eps p+1/w\le\eps p+r_0^{-1}$.}
+
+\Needspace{27mm}
+\pair{两端点均为横截点，因为当 $0\le h\le d$ 时有}{Both endpoints are transverse, since for $0\le h\le d$}
+\nopagebreak[3]
+\[
+ B(h)\ge\eps(\psi(h)-\psi(t))\ge\eps(\psi(d_1)-\psi(t))>0,
+ \quad A(h)\ge A(d)+\eps(\psi(d)-\psi(h)).
+\]
+\pair{特别地，在 $[0,d_1]$ 上有 $A\ge\eps\psi(d)$。在整个 $[0,d]$ 上均有 $U\le U(d)=O(1)$ 和 $V\le V(d)=O(\eps)$。于是对 $j=1,2$，有}{In particular $A\ge\eps\psi(d)$ on $[0,d_1]$. There and on the rest of $[0,d]$ we have $U\le U(d)=O(1)$, $V\le V(d)=O(\eps)$. Thus for $j=1,2$,}
+\nopagebreak[3]
+\[
+ \int_0^d |k| C_j\,\dd h=O(\eps^j).
+\]
+\pair{事实上，由于 $\int_0^d |k|=O(\eps)$，含 $B$ 的项积分后为 $O(1)$，含 $A$ 的项在 $[0,d_1]$ 上的积分亦为 $O(1)$。在 $[d_1,d]$ 上有 $(A^{-j})_h\ge j k/A^{j+1}$，故余下的积分不超过 $U(d)^j/(jA(d)^j)=O(\eps^j)$。}{Indeed the $B$ term is $O(1)$ after integration, as is the $A$ term on $[0,d_1]$, since $\int_0^d |k|=O(\eps)$. On $[d_1,d]$, $(A^{-j})_h\ge j k/A^{j+1}$, so the remaining integral is at most $U(d)^j/(jA(d)^j)=O(\eps^j)$.}
+
+\Needspace{27mm}
+\pair{令 $H(h)=\int_h^t Q(\tau)\,\dd\tau$。对 $B_s$ 积分，并利用 $B\ge r_0$，得 $\eps H\le B\le\eps H+r_0$。对每个固定的 $h\in[d,t)$，有}{Set $H(h)=\int_h^t Q(\tau)\,\dd\tau$. Integrating $B_s$ and using $B\ge r_0$ gives $\eps H\le B\le\eps H+r_0$. For each fixed $h\in[d,t)$,}
+\nopagebreak[3]
+\[
+ B(h)/\eps\longrightarrow H(h),\qquad V(h)/\eps\longrightarrow Q(t).
+\]
+
+\Needspace{27mm}
+\pair{为证第二个极限，取 $0<\delta<t-h$，记 $Q$ 在 $[t-\delta,t]$ 上的最小值和最大值分别为 $a_\delta,b_\delta$。与强迫项为常数的解比较，得到}{To prove the second limit, let $0<\delta<t-h$ and denote the minimum and maximum of $Q$ on $[t-\delta,t]$ by $a_\delta,b_\delta$. Constant forcing comparison gives}
+\nopagebreak[3]
+\[
+ a_\delta\le V(t-\delta)/\eps
+ \le b_\delta+1/(\eps\sqrt{2\delta}).
+\]
+\pair{此外，}{Moreover,}
+\nopagebreak[3]
+\[
+ 0\le\log\frac{V(t-\delta)}{V(h)}
+ =\int_h^{t-\delta}\frac{\dd\tau}{B(\tau)^2}
+ \le \frac{t-h}{\eps^2H(t-\delta)^2}.
+\]
+\pair{先令 $\eps\to\infty$，再令 $\delta\downarrow0$，即得所需极限。}{Letting $\eps\to\infty$ and then $\delta\downarrow0$ proves the claim.}
+
+\Needspace{27mm}
+\pair{因此在 $[d,t)$ 上逐点有 $(U+V)/\eps\to Q(t)$ 和 $J/\eps^3\to H Q(t)^2$。当 $\eps\ge1$ 时，二者均以 $C(1+s^{-1/2})$ 为上界，因为 $H\le ps$，且}{Hence $(U+V)/\eps\to Q(t)$ and $J/\eps^3\to H Q(t)^2$ pointwise on $[d,t)$. For $\eps\ge1$ both are bounded by $C(1+s^{-1/2})$, since $H\le ps$ and}
+\nopagebreak[3]
+\[
+ J/\eps^3\le r_0^{-1}+(ps+r_0)(p+r_0^{-1})^2 .
+\]
+
+\Needspace{36mm}
+\pair{结合 $[0,d]$ 上的估计，对式 \eqref{eq:lt}、\eqref{eq:low} 和 \eqref{eq:high} 应用控制收敛定理。$L_t(0,t)/\eps^2$ 和 $Z(0,t)/\eps^4$ 的极限分别为}{Apply dominated convergence to \eqref{eq:lt}, \eqref{eq:low} and \eqref{eq:high}, using the estimate on $[0,d]$. The limits of $L_t(0,t)/\eps^2$ and $Z(0,t)/\eps^4$ are respectively}
+\nopagebreak[3]
+\begin{align*}
+ -Q(t)\int_d^t Q'\,\dd h&=-Q(t)^2,\\
+ -Q(t)^2\left[Q'(d)H(d)+\int_d^t Q''H\,\dd h\right]
+ &=-Q(t)^2\int_d^t Q'Q\,\dd h=-Q(t)^4/2 ,
+\end{align*}
+\nopagebreak[3]
+\pair{其中用到了 $H'=-Q$、$H(t)=0$ 和 $Q(d)=0$。}{where $H'=-Q$, $H(t)=0$ and $Q(d)=0$.}
+
+\Needspace{27mm}
+\pair{下面给出一个具体例子。取}{For an explicit example take}
+\nopagebreak[3]
+\[
+ \ell=0,\qquad P(z)=7(z-1/100)(z-1/4)(z-1),\qquad
+ \psi(h)=\sqrt z\,R(z),\qquad z=2h,
+\]
+
+\Needspace{35mm}
+\pair{其中 $R(z)=z^3-441z^2/250+49z/80-7/400$。此时 $d_1=1/200$，$d=1/8$，$e=1/2$。因 $R(1/4)=41/1000$，条件 \eqref{eq:maincase} 成立。又有 $R(1/100)>-7/400$、$R(3/4)=-257/2000$ 及 $(2zP'-P)(3/4)=7\cdot73/400>0$。因此}{where $R(z)=z^3-441z^2/250+49z/80-7/400$. Then $d_1=1/200$, $d=1/8$, $e=1/2$. As $R(1/4)=41/1000$, condition \eqref{eq:maincase} holds. Also $R(1/100)>-7/400$, $R(3/4)=-257/2000$, and $(2zP'-P)(3/4)=7\cdot73/400>0$. Hence}
+\nopagebreak[3]
+\[
+ m<3/8<e,\qquad
+ \psi(3/8)=-257\sqrt3/4000<\psi(d_1).
+\]
+\nopagebreak[3]
+\pair{故取 $t=3/8$ 时，对所有充分大的 $\eps$，上述两个量都严格为负。}{Thus $t=3/8$ gives the claimed signs for all sufficiently large $\eps$.}
+\vspace{2pt}
+
+\Needspace{45mm}\section*{形式化验证与复现\quad / \quad Formal verification and reproducibility}
+\pair{定理~\ref{th:main} 已在 Lean~4 中完成形式化证明。\texttt{Attainment.lean} 中的 \texttt{Septic.main\_theorem} 给出按重数计算的两条上界，并证明对每个给定的 $\eps>0$ 都能达到相应上界。形式化证明确定了正 $y$ 轴上的首次返回，并比较其位移零点与 $D_0$ 零点的阶数。可达性采用第 5 节的修正能量法。定理~\ref{th:all} 关于任意正基高的完整结论、二次拟合、强阻尼计算和数值实验尚未纳入这项验证。\href{https://github.com/kunfengphd/odd-septic-lienard}{配套材料}提供源文件、依赖版本和复核步骤。}{Theorem~\ref{th:main} has been formalized in Lean~4. The declaration \texttt{Septic.main\_theorem} in \texttt{Attainment.lean} proves both upper bounds with multiplicity and their attainment at every prescribed $\eps>0$. The formal proof identifies the first return to the positive $y$-axis and compares the orders of its displacement zeros with those of $D_0$. For sharpness it uses the corrected energy in Section~5. The formalization does not cover the full positive-base statement of Theorem~\ref{th:all}, the quadratic fit, the strong-damping calculation or the numerical experiments. The \href{https://github.com/kunfengphd/odd-septic-lienard}{companion materials} give the source files, dependency versions and instructions for replaying the proofs.}
+\Needspace{40mm}\section*{作者贡献与 AI 工具使用说明\quad / \quad Author contributions and use of AI tools}
+\pair{冯坤从旋转机械自激振动的工程问题中提炼出本文的数学问题，确认这类系统的极限环计数属于 Hilbert 第十六问题第二部分的一个特例。他确定了研究方向，提出证明思路，并在研究过程中指导 AI 工具的使用。第~\ref{sec:apps} 节的工程背景和研究问题也由冯坤提出。}{Kun Feng formulated the mathematical problem from questions about self-excited vibration in rotating machinery. The author identified the limit-cycle count for this family as a special case of the second part of Hilbert's sixteenth problem. The author set the research direction, proposed approaches to the proof and guided the use of AI tools throughout the investigation. The author also supplied the engineering context and posed the questions in Section~\ref{sec:apps}.}
+\pair{AI 工具协助完成理论推导、反例搜索、代码编写与核查以及文稿起草。}{AI tools assisted with the derivations, the search for counterexamples, the preparation and checking of code, and the drafting of the manuscript.}
+
+\clearpage
+\raggedright
+\begin{thebibliography}{99}
+\bibitem{CCT} C. Cao, H. Chen and Y. Tang,
+New criteria for upper bounds on the number of limit cycles in Li\'enard systems.
+\href{https://arxiv.org/abs/2610.30417v2}{arXiv:2610.30417v2}, 2026.
+\bibitem{MD} P. De Maesschalck and F. Dumortier,
+Classical Li\'enard equations of degree $n\ge6$ can have $[(n-1)/2]+2$ limit cycles.
+\emph{J. Differential Equations} \textbf{250} (2011), 2162--2176. \doi{10.1016/j.jde.2010.12.003}.
+\bibitem{DPR} F. Dumortier, D. Panazzolo and R. Roussarie,
+More limit cycles than expected in Li\'enard equations.
+\emph{Proc. Amer. Math. Soc.} \textbf{135} (2007), 1895--1904. \doi{10.1090/S0002-9939-07-08688-1}.
+\bibitem{Gasull} A. Gasull, From Abel's differential equations to Hilbert's 16th problem.
+\emph{S\~ao Paulo J. Math. Sci.} \textbf{18} (2024), 1342--1379. \doi{10.1007/s40863-024-00471-2}.
+\bibitem{LMP} A. Lins, W. de Melo and C. C. Pugh, On Li\'enard's equation.
+In \emph{Geometry and Topology}, Lecture Notes in Math. \textbf{597}, Springer, 1977, 335--357. \doi{10.1007/BFb0085364}.
+\bibitem{survey} J. Llibre and X. Zhang,
+Limit cycles of the classical Li\'enard differential systems: A survey on the Lins Neto, de Melo and Pugh's conjecture.
+\emph{Expo. Math.} \textbf{35} (2017), 286--299. \doi{10.1016/j.exmath.2016.12.001}.
+\bibitem{OAI} OpenAI, Two limit cycles for quintic Li\'enard systems.
+Preprint, 24 September 2026. \OAI.
+\bibitem{Rychkov} G. S. Rychkov,
+The maximal number of limit cycles of the system $\dot y=-x$, $\dot x=y-\sum_{i=0}^2 a_i x^{2i+1}$ is equal to two.
+\emph{Differ. Uravn.} \textbf{11} (1975), 390--391 (Russian).
+\href{https://www.mathnet.ru/eng/de2400}{Math-Net.Ru: de2400}.
+\bibitem{FLH} K. Feng, Y. Li and M. Hu,
+A pulse enhancement extraction method for fault diagnosis of rolling bearing.
+\emph{J. Vib. Eng.} \textbf{36} (2023), 582--592 (in Chinese).
+\doi{10.16385/j.cnki.issn.1004-4523.2023.02.030}.
+\bibitem{LMF} Z. Li, D. Miao and K. Feng,
+Determining dynamic thresholds for gas turbine engine condition monitoring.
+\emph{IEEE Access} \textbf{10} (2022), 87404--87414. \doi{10.1109/ACCESS.2022.3198983}.
+\bibitem{MC} R. U. Mendes and K. L. Cavalca,
+On the instability threshold of journal bearing supported rotors.
+\emph{Int. J. Rotating Mach.} \textbf{2014} (2014), Article 351261. \doi{10.1155/2014/351261}.
+\end{thebibliography}
+\end{document}
