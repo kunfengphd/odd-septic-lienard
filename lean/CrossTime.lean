@@ -1,0 +1,311 @@
+module
+
+public import ShotDomain
+public import LevelBranch
+
+@[expose] public section
+
+/-!
+# Time of crossing a moving height
+
+The normalized orbit is followed on its two monotone parts. The local
+time variable on each part is jointly continuous in height and peak.
+The zero-height section is covered by the smooth transverse coordinate
+q rather than by q²/2.
+-/
+
+namespace Septic.Axis
+
+open Set Filter Septic.Physical
+open scoped Topology
+noncomputable section
+
+variable {ε a b c t l r h : ℝ} {x y L R : ℝ → ℝ} {X Y : ℝ → ℝ → ℝ}
+
+def entry (X : ℝ → ℝ → ℝ) (L : ℝ → ℝ) (h t : ℝ) :=
+  Function.invFunOn (fun s => X s t) (Icc (L t) 0) (Real.sqrt (2*h))
+
+def leave (X : ℝ → ℝ → ℝ) (R : ℝ → ℝ) (h t : ℝ) :=
+  Function.invFunOn (fun s => X s t) (Icc 0 (R t)) (Real.sqrt (2*h))
+
+def distanceA (ε a b c : ℝ) (X Y : ℝ → ℝ → ℝ) (L : ℝ → ℝ) (h t : ℝ) :=
+  Y (entry X L h t) t - phi ε a b c h
+
+def distanceB (ε a b c : ℝ) (X Y : ℝ → ℝ → ℝ) (R : ℝ → ℝ) (h t : ℝ) :=
+  phi ε a b c h - Y (leave X R h t) t
+
+structure Moving (ε a b c : ℝ) (X Y : ℝ → ℝ → ℝ) (L R : ℝ → ℝ) (t : ℝ) : Prop where
+  near : ∀ᶠ s in 𝓝 t, Excursion ε a b c s (fun j => X j s) (fun j => Y j s) (L s) (R s)
+  left : ContinuousAt L t
+  right : ContinuousAt R t
+  xC : ∀ j ∈ Icc (L t) (R t), ContDiffAt ℝ 4 (Function.uncurry X) (j,t)
+  yC : ∀ j ∈ Icc (L t) (R t), ContDiffAt ℝ 4 (Function.uncurry Y) (j,t)
+
+
+theorem Excursion.monotone_parts (e : Excursion ε a b c t x y l r) :
+    StrictMonoOn x (Icc l 0) ∧ StrictAntiOn x (Icc 0 r) := by
+  have h0 : (0 : ℝ) ∈ Ioo l r := ⟨e.left,e.right⟩
+  have hy : StrictAntiOn y (Icc l r) := by
+    apply strictAntiOn_of_deriv_neg (convex_Icc l r)
+    · exact fun a ha => (e.ode a ha).dy.continuousAt.continuousWithinAt
+    · intro a ha
+      rw [interior_Icc] at ha
+      rw [(e.ode a (Ioo_subset_Icc_self ha)).dy.deriv]
+      exact neg_neg_of_pos (e.positive a ha)
+  obtain ⟨τ,hτ,_,_,hg⟩ := closed_graph (e.left.trans e.right) e.ode e.start e.finish e.positive
+  have hm (a : ℝ) (ha : a ∈ Ioo l r) : y a ∈ Ioo (y r) (y l) :=
+    ⟨hy (Ioo_subset_Icc_self ha) ⟨ha.1.le.trans ha.2.le,le_rfl⟩ ha.2,
+     hy ⟨le_rfl,ha.1.le.trans ha.2.le⟩ (Ioo_subset_Icc_self ha) ha.1⟩
+  have hd (j : ℝ) (ha : j ∈ Ioo l r) :
+      deriv (arc x τ) (y j) = ε * F a b c (x j) - y j := by
+    rw [(hg.interior (y j) (hm j ha)).2.deriv]
+    unfold arc
+    rw [hτ j (Ioo_subset_Icc_self ha),phi_at_right (e.positive j ha).le]
+  have hz : deriv (arc x τ) (y 0) = 0 := (hd 0 h0).trans (sub_eq_zero.mpr e.turn.symm)
+  have hs := peak_signs isOpen_Ioo ordConnected_Ioo hg.interior (hm 0 h0) hz
+  have xc : ContinuousOn x (Icc l r) :=
+    fun a ha => (e.ode a ha).dx.continuousAt.continuousWithinAt
+  constructor
+  · apply strictMonoOn_of_deriv_pos (convex_Icc l 0) (xc.mono (Icc_subset_Icc le_rfl e.right.le))
+    intro p hp
+    rw [interior_Icc] at hp
+    have h : p ∈ Ioo l r := ⟨hp.1,hp.2.trans e.right⟩
+    have hn := hs.2.1 _ (hm p h) (hy (Ioo_subset_Icc_self h) (Ioo_subset_Icc_self h0) hp.2)
+    rw [hd p h] at hn
+    rw [(e.ode p (Ioo_subset_Icc_self h)).dx.deriv]
+    exact sub_pos.mpr (sub_neg.mp hn)
+  · apply strictAntiOn_of_deriv_neg (convex_Icc 0 r) (xc.mono (Icc_subset_Icc e.left.le le_rfl))
+    intro p hp
+    rw [interior_Icc] at hp
+    have h : p ∈ Ioo l r := ⟨e.left.trans hp.1,hp.2⟩
+    have hn := hs.1 _ (hm p h) (hy (Ioo_subset_Icc_self h0) (Ioo_subset_Icc_self h) hp.1)
+    rw [hd p h] at hn
+    rw [(e.ode p (Ioo_subset_Icc_self h)).dx.deriv]
+    exact sub_neg.mpr (sub_pos.mp hn)
+
+
+theorem Excursion.crossings
+    (e : Excursion ε a b c t (fun j => X j t) (fun j => Y j t) (L t) (R t))
+    (hh : h ∈ Icc 0 t) :
+    entry X L h t ∈ Icc (L t) 0 ∧ X (entry X L h t) t = Real.sqrt (2*h) ∧
+    leave X R h t ∈ Icc 0 (R t) ∧ X (leave X R h t) t = Real.sqrt (2*h) := by
+  have hc : ContinuousOn (fun j => X j t) (Icc (L t) (R t)) :=
+    fun j hj => (e.ode j hj).dx.continuousAt.continuousWithinAt
+  have h0 : 0 < X 0 t := e.positive 0 ⟨e.left,e.right⟩
+  have hq : Real.sqrt (2*h) ≤ X 0 t :=
+    (Real.sqrt_le_iff).mpr ⟨h0.le,by linarith [e.peak,hh.2]⟩
+  have hn := Real.sqrt_nonneg (2*h)
+  have hl := intermediate_value_Icc e.left.le
+    (hc.mono (Icc_subset_Icc le_rfl e.right.le))
+    (show Real.sqrt (2*h) ∈ Icc (X (L t) t) (X 0 t) from ⟨e.start ▸ hn,hq⟩)
+  have hr := intermediate_value_Icc' e.right.le
+    (hc.mono (Icc_subset_Icc e.left.le le_rfl))
+    (show Real.sqrt (2*h) ∈ Icc (X (R t) t) (X 0 t) from ⟨e.finish ▸ hn,hq⟩)
+  exact ⟨Function.invFunOn_mem hl,Function.invFunOn_eq hl,
+    Function.invFunOn_mem hr,Function.invFunOn_eq hr⟩
+
+
+/-- Bracket a moving inverse by two fixed interior points. This proof
+also covers a base endpoint at which the inverse function theorem in
+the height coordinate would fail. -/
+theorem monotone_selector {α : Type*} {F : Filter α}
+    {A B S Q : α → ℝ} {W : α → ℝ → ℝ} {w : ℝ → ℝ} {s : ℝ}
+    (ha : Tendsto A F (𝓝 l)) (hb : Tendsto B F (𝓝 r))
+    (hm : StrictMonoOn w (Icc l r)) (hs : s ∈ Icc l r)
+    (hq : Tendsto Q F (𝓝 (w s)))
+    (hc : ∀ j ∈ Ioo l r, Tendsto (fun p => W p j) F (𝓝 (w j)))
+    (he : ∀ᶠ p in F, StrictMonoOn (W p) (Icc (A p) (B p)) ∧
+      S p ∈ Icc (A p) (B p) ∧ W p (S p) = Q p) :
+    Tendsto S F (𝓝 s) := by
+  refine tendsto_order.2 ⟨?_,?_⟩
+  · intro b hb'
+    rcases lt_or_ge b l with h|h
+    · filter_upwards [ha.eventually (Ioi_mem_nhds h),he] with p hp ep
+      exact lt_of_lt_of_le hp ep.2.1.1
+    obtain ⟨j,hbj,hjs⟩ := exists_between hb'
+    have hj : j ∈ Ioo l r := ⟨h.trans_lt hbj,hjs.trans_le hs.2⟩
+    have hlt := hm (Ioo_subset_Icc_self hj) hs hjs
+    filter_upwards [ha.eventually (Iio_mem_nhds hj.1),hb.eventually (Ioi_mem_nhds hj.2),
+      (hc j hj).eventually_lt hq hlt,he] with p hp hq' hval ep
+    have hj' : j ∈ Icc (A p) (B p) := ⟨le_of_lt hp,le_of_lt hq'⟩
+    rw [← ep.2.2] at hval
+    exact hbj.trans ((ep.1.lt_iff_lt hj' ep.2.1).mp hval)
+  · intro b hb'
+    rcases lt_or_ge r b with h|h
+    · filter_upwards [hb.eventually (Iio_mem_nhds h),he] with p hp ep
+      exact lt_of_le_of_lt ep.2.1.2 hp
+    obtain ⟨j,hsj,hjb⟩ := exists_between hb'
+    have hj : j ∈ Ioo l r := ⟨hs.1.trans_lt hsj,hjb.trans_le h⟩
+    have hlt := hm hs (Ioo_subset_Icc_self hj) hsj
+    filter_upwards [ha.eventually (Iio_mem_nhds hj.1),hb.eventually (Ioi_mem_nhds hj.2),
+      hq.eventually_lt (hc j hj) hlt,he] with p hp hq' hval ep
+    have hj' : j ∈ Icc (A p) (B p) := ⟨le_of_lt hp,le_of_lt hq'⟩
+    rw [← ep.2.2] at hval
+    exact ((ep.1.lt_iff_lt ep.2.1 hj').mp hval).trans hjb
+
+
+theorem Moving.times (H : Moving ε a b c X Y L R t)
+    {F : Filter (ℝ × ℝ)} (hh : h ∈ Icc 0 t)
+    (hf : Tendsto Prod.fst F (𝓝 h)) (hs : Tendsto Prod.snd F (𝓝 t))
+    (hr : ∀ᶠ p in F, p.1 ∈ Icc 0 p.2) :
+    Tendsto (Function.uncurry (entry X L)) F (𝓝 (entry X L h t)) ∧
+    Tendsto (Function.uncurry (leave X R)) F (𝓝 (leave X R h t)) := by
+  have e := H.near.self_of_nhds
+  have hm := e.monotone_parts
+  obtain ⟨hu,hux,hv,hvx⟩ := e.crossings hh
+  have hc (j : ℝ) (hj : j ∈ Icc (L t) (R t)) :
+      Tendsto (fun p => X j p.2) F (𝓝 (X j t)) :=
+    (H.xC j hj).continuousAt.tendsto.comp (tendsto_const_nhds.prodMk_nhds hs)
+  have hq : Tendsto (fun p => Real.sqrt (2 * p.1)) F (𝓝 (Real.sqrt (2*h))) :=
+    (tendsto_const_nhds.mul hf).sqrt
+  constructor
+  · refine monotone_selector (F := F) (A := fun p => L p.2) (B := fun _ => 0)
+      (W := fun p j => X j p.2) (Q := fun p => Real.sqrt (2 * p.1))
+      (H.left.tendsto.comp (f := Prod.snd) hs) tendsto_const_nhds hm.1 hu ?_ ?_ ?_
+    · rw [hux]
+      exact hq
+    · exact fun j hj => hc j ⟨hj.1.le,(hj.2.trans e.right).le⟩
+    · filter_upwards [hs.eventually H.near,hr] with p hp hp'
+      have hh' := hp.crossings hp'
+      exact ⟨hp.monotone_parts.1,hh'.1,hh'.2.1⟩
+  · refine monotone_selector (F := F) (A := fun _ => 0) (B := fun p => R p.2)
+      (W := fun p j => -X j p.2) (Q := fun p => -Real.sqrt (2 * p.1))
+      (w := fun j => -X j t) tendsto_const_nhds (H.right.tendsto.comp (f := Prod.snd) hs) hm.2.neg hv ?_ ?_ ?_
+    · rw [hvx]
+      exact hq.neg
+    · exact fun j hj => (hc j ⟨(e.left.trans hj.1).le,hj.2.le⟩).neg
+    · filter_upwards [hs.eventually H.near,hr] with p hp hp'
+      have hh' := hp.crossings hp'
+      exact ⟨hp.monotone_parts.2.neg,hh'.2.2.1,congrArg Neg.neg hh'.2.2.2⟩
+
+theorem Moving.continuous (H : Moving ε a b c X Y L R t) (hh : h ∈ Ioo 0 t) :
+    ContinuousAt (Function.uncurry (distanceA ε a b c X Y L)) (h,t) ∧
+    ContinuousAt (Function.uncurry (distanceB ε a b c X Y R)) (h,t) := by
+  have hr : ∀ᶠ p : ℝ × ℝ in 𝓝 (h,t), p.1 ∈ Icc 0 p.2 := by
+    filter_upwards [continuousAt_fst.eventually (Ioi_mem_nhds hh.1),
+      (isOpen_lt continuous_fst continuous_snd).eventually_mem (show (h,t) ∈
+        {p : ℝ × ℝ | p.1 < p.2} from hh.2)] with p hp hq
+    exact ⟨le_of_lt hp,le_of_lt hq⟩
+  have e := H.near.self_of_nhds
+  obtain ⟨hu,_,hv,_⟩ := e.crossings (Ioo_subset_Icc_self hh)
+  obtain ⟨hU,hV⟩ := H.times (Ioo_subset_Icc_self hh)
+    continuousAt_fst.tendsto continuousAt_snd.tendsto hr
+  have hA : ContinuousAt (fun p : ℝ × ℝ => Y (entry X L p.1 p.2) p.2) (h,t) :=
+    (H.yC _ ⟨hu.1,hu.2.trans e.right.le⟩).continuousAt.tendsto.comp
+      (hU.prodMk_nhds continuousAt_snd.tendsto)
+  have hB : ContinuousAt (fun p : ℝ × ℝ => Y (leave X R p.1 p.2) p.2) (h,t) :=
+    (H.yC _ ⟨e.left.le.trans hv.1,hv.2⟩).continuousAt.tendsto.comp
+      (hV.prodMk_nhds continuousAt_snd.tendsto)
+  have hp : ContinuousAt (fun p : ℝ × ℝ => phi ε a b c p.1) (h,t) :=
+    (phi_derivative hh.1).continuousAt.tendsto.comp continuousAt_fst.tendsto
+  exact ⟨hA.sub hp,hp.sub hB⟩
+
+
+/-- Neither endpoint can be the equilibrium. Use uniqueness with
+one-sided derivatives on the original closed time interval. -/
+theorem Excursion.transverse (e : Excursion ε a b c t x y l r) : y l ≠ 0 ∧ y r ≠ 0 := by
+  let Z := fun s => (x s,y s)
+  let W := fun _ : ℝ => ((0,0) : ℝ × ℝ)
+  let I := Icc l r
+  have zc : ContinuousOn Z I := fun s hs => (e.ode s hs).vector.continuousAt.continuousWithinAt
+  have wc : ContinuousOn W I := continuousOn_const
+  have hc : IsCompact (Z '' I ∪ W '' I) :=
+    (isCompact_Icc.image_of_continuousOn zc).union (isCompact_Icc.image_of_continuousOn wc)
+  obtain ⟨K,hK⟩ := LocallyLipschitzOn.exists_lipschitzOnWith_of_compact hc
+    (field_C1 ε a b c).locallyLipschitz.locallyLipschitzOn
+  have hw (s : ℝ) : HasDerivAt W (field ε a b c (W s)) s := by
+    simp [W,field,F]
+    exact hasDerivAt_const s ((0,0) : ℝ × ℝ)
+  have hn : ¬ EqOn Z W I := by
+    intro he
+    exact (e.positive 0 ⟨e.left,e.right⟩).ne'
+      (congrArg Prod.fst (he (show (0:ℝ) ∈ I from ⟨e.left.le,e.right.le⟩)))
+  constructor
+  · intro he
+    exact hn (ODE_solution_unique_of_mem_Icc_right (v := fun _ => field ε a b c)
+      (s := fun _ => Z '' I ∪ W '' I) (fun _ _ => hK)
+      zc (fun s hs => (e.ode s (Ico_subset_Icc_self hs)).vector.hasDerivWithinAt)
+      (fun _ hs => Or.inl (mem_image_of_mem Z (Ico_subset_Icc_self hs)))
+      wc (fun s _ => (hw s).hasDerivWithinAt)
+      (fun _ hs => Or.inr (mem_image_of_mem W (Ico_subset_Icc_self hs))) (Prod.ext e.start he))
+  · intro he
+    exact hn (ODE_solution_unique_of_mem_Icc_left (v := fun _ => field ε a b c)
+      (s := fun _ => Z '' I ∪ W '' I) (fun _ _ => hK)
+      zc (fun s hs => (e.ode s (Ioc_subset_Icc_self hs)).vector.hasDerivWithinAt)
+      (fun _ hs => Or.inl (mem_image_of_mem Z (Ioc_subset_Icc_self hs)))
+      wc (fun s _ => (hw s).hasDerivWithinAt)
+      (fun _ hs => Or.inr (mem_image_of_mem W (Ioc_subset_Icc_self hs))) (Prod.ext e.finish he))
+
+
+/-- Transport the implicit inverse in q across the continuous square-root
+change of coordinate, using uniqueness on the ambient open chart. -/
+theorem Moving.endpoint (H : Moving ε a b c X Y L R t)
+    {j : ℝ} (hj : j ∈ Icc (L t) (R t)) (hx : X j t = 0) (hy : Y j t ≠ 0)
+    (σ : ℝ) (U : ℝ → ℝ → ℝ)
+    (hu : Tendsto (Function.uncurry U) ((𝓝[Icc 0 t] 0) ×ˢ (𝓝 t)) (𝓝 j))
+    (hv : ∀ᶠ p : ℝ × ℝ in (𝓝[Icc 0 t] 0) ×ˢ (𝓝 t),
+      X (U p.1 p.2) p.2 = Real.sqrt (2 * p.1)) :
+    Transport.Patch (fun a' s => σ * (Y (U a' s) s - phi ε a b c a')) (Icc 0 t) 0 t := by
+  let f : ℝ → ℝ := fun _ => Y j t + j
+  have hd : HasDerivAt (fun a => X a t) (Y j t) j := by
+    simpa [hx,F] using (H.near.self_of_nhds.ode j hj).dx
+  obtain ⟨T,hT,hc,hs,he⟩ := Inverse.exists_branch (by norm_num) (H.xC j hj) hx
+    (show HasDerivAt (fun a => X a t) (f 0 - j) j by simpa [f] using hd)
+    (show f 0 - j ≠ 0 by simpa [f] using hy)
+  have hf : Tendsto Prod.fst ((𝓝[Icc 0 t] 0) ×ˢ (𝓝 t)) (𝓝 (0 : ℝ)) :=
+    tendsto_fst.mono_right nhdsWithin_le_nhds
+  have hq : Tendsto (fun p => Real.sqrt (2 * p.1)) ((𝓝[Icc 0 t] 0) ×ˢ (𝓝 t)) (𝓝 0) := by
+    simpa using (tendsto_const_nhds (x := (2:ℝ)) |>.mul hf).sqrt
+  have ht := (hq.prodMk_nhds tendsto_snd).prodMk_nhds hu
+  have heq : ∀ᶠ p : ℝ × ℝ in (𝓝[Icc 0 t] 0) ×ˢ (𝓝 t),
+      U p.1 p.2 = T (Real.sqrt (2 * p.1)) p.2 := by
+    filter_upwards [ht.eventually he,hv] with p hp hx'
+    exact (hp.mp hx').symm
+  refine Transport.Patch.of_transverse_time (x := X) (y := Y) (T := T) (σ := σ)
+    (ε := ε) (a := a) (b := b) (c := c) (by rw [hT]; exact (H.xC j hj).of_le (by norm_num))
+    (by rw [hT]; exact (H.yC j hj).of_le (by norm_num))
+    (by rw [hT]; exact hd) (by rw [hT]; exact hy) hs hc.continuousAt ?_
+  · filter_upwards [heq.curry] with a' ha
+    filter_upwards [ha] with s hs'
+    rw [hs']
+
+
+theorem Excursion.peak_positive (e : Excursion ε a b c t x y l r) : 0 < t := by
+  rw [← e.peak]
+  exact half_pos (sq_pos_of_pos (e.positive 0 ⟨e.left,e.right⟩))
+
+theorem Excursion.at_axis
+    (e : Excursion ε a b c t (fun j => X j t) (fun j => Y j t) (L t) (R t)) :
+    entry X L 0 t = L t ∧ leave X R 0 t = R t := by
+  obtain ⟨hu,hux,hv,hvx⟩ := e.crossings (h := 0) ⟨le_rfl,e.peak_positive.le⟩
+  rw [mul_zero,Real.sqrt_zero] at hux hvx
+  exact ⟨e.monotone_parts.1.injOn hu ⟨le_rfl,e.left.le⟩ (hux.trans e.start.symm),
+    e.monotone_parts.2.injOn hv ⟨e.right.le,le_rfl⟩ (hvx.trans e.finish.symm)⟩
+
+theorem Moving.patches (H : Moving ε a b c X Y L R t) :
+    Transport.Patch (distanceA ε a b c X Y L) (Icc 0 t) 0 t ∧
+    Transport.Patch (distanceB ε a b c X Y R) (Icc 0 t) 0 t := by
+  have e := H.near.self_of_nhds
+  have hf : Tendsto Prod.fst ((𝓝[Icc 0 t] 0) ×ˢ (𝓝 t)) (𝓝 (0 : ℝ)) :=
+    tendsto_fst.mono_right nhdsWithin_le_nhds
+  have hs : Tendsto Prod.snd ((𝓝[Icc 0 t] 0) ×ˢ (𝓝 t)) (𝓝 t) := tendsto_snd
+  have hr : ∀ᶠ p : ℝ × ℝ in (𝓝[Icc 0 t] 0) ×ˢ (𝓝 t), p.1 ∈ Icc 0 p.2 := by
+    have hm : ∀ᶠ p : ℝ × ℝ in (𝓝[Icc 0 t] 0) ×ˢ (𝓝 t), p.1 ∈ Icc 0 t :=
+      tendsto_fst.eventually self_mem_nhdsWithin
+    filter_upwards [hm,hf.eventually_lt hs e.peak_positive] with p hp hlt
+    exact ⟨hp.1,hlt.le⟩
+  obtain ⟨hu,hv⟩ := H.times ⟨le_rfl,e.peak_positive.le⟩ hf hs hr
+  rw [e.at_axis.1] at hu
+  rw [e.at_axis.2] at hv
+  have hlr := (e.left.trans e.right).le
+  have ha := H.endpoint (left_mem_Icc.mpr hlr) e.start e.transverse.1 1 (entry X L) hu
+    (((hs.eventually H.near).and hr).mono fun _ h => (h.1.crossings h.2).2.1)
+  have hb := H.endpoint (right_mem_Icc.mpr hlr) e.finish e.transverse.2 (-1) (leave X R) hv
+    (((hs.eventually H.near).and hr).mono fun _ h => (h.1.crossings h.2).2.2.2)
+  simp only [one_mul] at ha
+  simp only [neg_one_mul,neg_sub] at hb
+  exact ⟨ha,hb⟩
+
+end
+end Septic.Axis
+end
