@@ -7,12 +7,11 @@ import shutil
 import subprocess
 
 base = Path(__file__).resolve().parent
-order = ("T2 Physical Inverse Return HalfMap Uniqueness Assemble Crossing "
-         "Closing OrbitBound Correspondence Pairing Septic").split()
+order = "T2 Physical Inverse Return HalfMap Uniqueness Assemble Crossing Closing OrbitBound Correspondence Pairing Eligibility SectionOrder OrbitZero EndpointChart ShotDomain NaturalDomain AxisEscape AxisExit Heights Profile SignCases LowProfile IntegralProfile Transport BranchFlow LevelBranch ArcLink ArcSource PicardTime FlowChain FlowBundle SmallCount Multiplicity PhysicalBound TwoSides CrossTime TimeGraph Joining MainBound ScaleOrbit FirstReturn SharpTests WeakArc Corrected Attainment Septic".split()
 standard = {"propext", "Classical.choice", "Quot.sound"}
 audit = (base / "Septic.lean").read_text(encoding="utf-8")
 expected = re.findall(r"^#print axioms (\S+)", audit, re.M)
-if len(expected) != 182 or len(set(expected)) != 182:
+if len(expected) != 568 or len(set(expected)) != 568:
     raise RuntimeError("Unexpected audit inventory")
 with TemporaryDirectory(prefix="septic-lean-") as tmp:
     env = os.environ.copy()
@@ -34,7 +33,7 @@ with TemporaryDirectory(prefix="septic-lean-") as tmp:
             raise RuntimeError(log)
         print(f"{name} OK", flush=True)
         if mod == "Septic":
-            rows = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log)
+            rows = re.findall(r"'([^\n]+?)' depends on axioms:\s*\[([^\]]*)\]", log)
             if [key for key, deps in rows] != expected:
                 raise RuntimeError("Missing or unexpected entries in audit\n" + log)
             for key, deps in rows:
