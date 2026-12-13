@@ -24,7 +24,7 @@
 \author{Kun Feng\\[4pt]
 \small Beijing University of Chemical Technology\\[-1pt]
 \small\href{mailto:kunfengphd@gmail.com}{\texttt{kunfengphd@gmail.com}}}
-\date{Version 2 \quad 13 December 2026}
+\date{Version 2.5 \quad 13 December 2026}
 
 \begin{document}
 \maketitle
@@ -129,7 +129,7 @@ At base zero define the half-return by $R(A(0,t))=B(0,t)$. It is strictly increa
 
 Periodicity gives the adjacent axis hits on both sides. Reflect the preceding left arc and call its initial ordinate $u$. Then $R(u)=s$, while $u\le s$ and $R(s)\le s$. Monotonicity gives $s=R(u)\le R(s)\le s$. Thus the right arc has opposite endpoints. Conversely such an arc closes with its central image. Uniqueness identifies the resulting orbit through that section point, with one positive hit per least period.
 
-Near a matched arc, $D_0=(A-B)(A+B)/2$, with $A_t>0$ and $R^{\prime}=V/U>0$. Thus $D_0$ and the half-return displacement have the same order. The full return is $R\circ R$, and
+Near a matched arc, $D_0=(A-B)(A+B)/2$, with $A_t>0$ and $R^{\prime}=V/U>0$. Thus $D_0$ and the half-return displacement have the same order. The left arc is the central reflection of a right arc. Its open segment lies in $x<0$, so the second half-trip gives the first return to the positive $y$-axis. Thus the full return is $R\circ R$, and
 \[
  R(R(s))-s=(R(s)-s)\left[1+\int_0^1 R'(s+\theta(R(s)-s))\,\dd\theta\right].
 \]
@@ -354,6 +354,33 @@ First stop at $t-\eta$ and let $\eta\downarrow0$. The backward integrating facto
 \]
 The limiting signs alternate at $s=1/2,3/2,5/2,7/2$. The three zeros so obtained are simple by the multiplicity bound. For the two-cycle bound at $\ell=0$, use $\Pi(s)=(s+1)(s-1)(s-2)$ instead. This gives $c>0$ and the signs alternate at the first three test points.
 \end{proof}
+
+\subsection{Attainment by a corrected energy}
+For Theorem~\ref{th:main} we need only $\ell=0$. We give a second construction, used in the Lean proof. Fix the shape coefficients and let the strength $\delta>0$ tend to zero. Write $s=x^2+y^2$ and $\mathcal L=y\partial_x-x\partial_y$.
+Starting with $H_0=0$, define for $1\le j\le4$
+\[
+ H_j=\frac{(2j-1)sH_{j-1}-x^{2j-1}y}{2j},\qquad H=H_4+aH_3+bH_2+cH_1 .
+\]
+Since $\mathcal Ls=0$, induction gives $\mathcal LH_j=x^{2j}-\binom{2j}{j}s^j/4^j$. Thus $\mathcal LH=xF(x)-P_*(s)$, where
+\[
+ P_*(s)=\frac{35}{128}s^4+\frac{5a}{16}s^3+\frac{3b}{8}s^2+\frac c2 s .
+\]
+The corrected energy $W=s/2+\delta H$ equals $y^2/2$ on the axis $x=0$. Along solutions we have
+\[
+ \dot W=-\delta P_*(s)-\delta^2 F(x)\partial_x H(x,y).
+\]
+Fix a peak height $t>0$. At $\delta=0$ the right arc through the peak is the right semicircle $s=2t$, with two transverse crossings. Continuous dependence and transversality give a right arc for all sufficiently small $\delta$, with $s=2t+o(1)$ uniformly along the arc.
+If $P_*(2t)\ne0$, then $P_*$ is bounded away from zero on a fixed compact annulus, where the coefficient of the remainder is bounded. Hence $\dot W$ has sign opposite to $P_*(2t)$ throughout the arc. The initial energy minus the final energy is $D_0$, so $D_0$ has the sign of $P_*(2t)$.
+The two choices of coefficients give the following factorizations.
+\[
+\begin{array}{c@{\qquad}l}
+ (a,b,c)&128P_*(s)/35\\[2pt]
+ (-21/4,385/48,-105/32)&s(s-1)(s-2)(s-3)\\
+ (-7/4,-35/48,35/32)&s(s+1)(s-1)(s-2).
+\end{array}
+\]
+Test the first row at $t=1/4,3/4,5/4,7/4$ and the second at the first three heights. Opposite signs at adjacent test points give at least three and two distinct periodic orbits, respectively.
+For a prescribed $\eps>0$, put $q=(\delta/\eps)^{1/6}$. Multiplying both phase coordinates by $q$ gives strength $\eps$ and coefficients $(q^2a,q^4b,q^6c)$. This dilation preserves the orbit count and the sign of $c$. The multiplicity bounds force all the resulting cycles to be simple.
 
 \section{Quadratic fitting and the range of the sign estimate}\label{sec:fit}
 For this interpretation only, use the quadratic fit of \cite[Theorem 3.6]{OAI}. Here $v$ denotes a width derivative, distinct from $V(m,t)$ in Section 4. At fixed $\ell$ let $\HH(\lambda,\kappa,r)$ be the relative midpoint of the model profile $\lambda(u-\ell)+\kappa(u-\ell)^2/2$. Fit $\HH=M$ and $\HH_r=M_r=v$. These data are interior since $|M|<r$ and $|v|=|U-V|/(U+V)<1$. The cited theorem gives a smooth fit with
@@ -754,10 +781,12 @@ Thus $t=3/8$ gives the claimed signs for all sufficiently large $\eps$.
 \end{proof}
 
 \section*{Formal verification and reproducibility}
-The \href{https://github.com/kunfengphd/odd-septic-lienard}{companion repository} contains a partial Lean~4 formalization. It covers the change of variable on a right arc, uniqueness of its peak, the correspondence between periodic orbits and return zeros under a regular endpoint parametrization, and the multiplicity tests through the third derivative. The conditional count also uses integral and sign hypotheses. Deriving the global parametrization and all these hypotheses from \eqref{eq:ode} remains open in the formalization. Theorem~\ref{th:main} has not been verified in full. The numerical examples are independent of the proof.
+Theorem~\ref{th:main} has been formalized in Lean~4. The declaration \texttt{Septic.main\_theorem} in \texttt{Attainment.lean} proves both upper bounds with multiplicity and their attainment at every prescribed $\eps>0$. The formal proof identifies the first return to the positive $y$-axis and compares the orders of its displacement zeros with those of $D_0$. For sharpness it uses the corrected energy in Section~5. The formalization does not cover the full positive-base statement of Theorem~\ref{th:all}, the quadratic fit, the strong-damping calculation or the numerical experiments. The \href{https://github.com/kunfengphd/odd-septic-lienard}{companion materials} give the source files, dependency versions and instructions for replaying the proofs.
 
-\section*{Use of AI Tools}
-AI tools were used to develop the proof, explore counterexamples, write and check code, and draft the manuscript.
+\section*{Author contributions and use of AI tools}
+Kun Feng formulated the mathematical problem from questions about self-excited vibration in rotating machinery. The author identified the limit-cycle count for this family as a special case of the second part of Hilbert's sixteenth problem. The author set the research direction, proposed approaches to the proof and guided the use of AI tools throughout the investigation. The author also supplied the engineering context and posed the questions in Section~\ref{sec:apps}.
+
+AI tools assisted with the derivations, the search for counterexamples, the preparation and checking of code, and the drafting of the manuscript.
 
 \clearpage
 \raggedright
