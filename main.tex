@@ -505,8 +505,11 @@ $(2zP'-P)(3/4)=7\cdot73/400>0$. Hence
 Thus $t=3/8$ gives the claimed signs for all sufficiently large $\eps$.
 \end{proof}
 
+\section*{Formal verification and reproducibility}
+The \href{https://github.com/kunfengphd/odd-septic-lienard}{companion repository} contains a partial Lean~4 formalization. It covers the change of variable on a right arc, uniqueness of its peak, the correspondence between periodic orbits and return zeros under a regular endpoint parametrization, and the multiplicity tests through the third derivative. The conditional count also uses integral and sign hypotheses. Deriving the global parametrization and all these hypotheses from \eqref{eq:ode} remains open in the formalization. Theorem~\ref{th:main} has not been verified in full. The analytic proof is independent of the numerical checks.
+
 \section*{Use of AI Tools}
-AI tools were used extensively to develop the proof, explore counterexamples, run numerical checks and draft the manuscript. The argument is analytic. No claim of a complete formal verification is made.
+AI tools were used to develop the proof, explore counterexamples, write and check code, and draft the manuscript.
 
 \clearpage
 \begin{thebibliography}{9}
