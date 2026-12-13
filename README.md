@@ -22,6 +22,10 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 
 The bibliography is included in the source. No external figures, network access or shell escape are required.
 
-## Status
+## Lean verification · 形式化验证
 
-This is a preprint. The manuscript describes the use of AI tools in its development. No claim of journal acceptance or a complete Lean verification is made.
+[Lean code and bilingual scope statement](lean/README.md) · [Axiom report](lean/axioms.txt)
+
+The Lean 4 formalization is partial. The return-map correspondence and upper bound have explicit hypotheses. The main theorem has not been verified in full. The paper describes the use of AI tools.
+
+Lean 4 代码完成了部分证明。返回映射对应关系和上界定理仍含明确的假设，主定理尚未完成全部形式化验证。论文附有 AI 工具使用说明。
