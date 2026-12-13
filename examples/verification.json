@@ -1,0 +1,52 @@
+{
+  "inputs": {
+    "a": -6.890625,
+    "b_base": 11.304931640625,
+    "c_base": -3.5039520263671875,
+    "epsilon": 0.015,
+    "unit_um": 20.0,
+    "f0_Hz": 50.0
+  },
+  "software": {
+    "Python": "3.12.16",
+    "NumPy": "2.3.5",
+    "SciPy": "1.16.3"
+  },
+  "scan": {
+    "r_min": 0.025,
+    "r_max": 2.4,
+    "step": 0.025,
+    "positive_fixed_points": {
+      "1_design": 3,
+      "2_6000": 1,
+      "2_7000": 1,
+      "2_8000": 3,
+      "3_negative": 3,
+      "3_positive": 2
+    }
+  },
+  "cycles_max_abs": {
+    "return_residual": 7.771561172376096e-15,
+    "J_vs_multiplier": 5.284661597215745e-14,
+    "return_slope_error": 4.3520742565306136e-14,
+    "tolerance_change_r": 2.035571711189732e-11,
+    "tolerance_change_period": 2.1368684599565313e-11,
+    "tolerance_change_mu": 5.2134407901860413e-11,
+    "lienard_residual": 9.14823772291129e-14,
+    "lienard_delta_period": 8.526512829121202e-14
+  },
+  "folds_max_abs": {
+    "return_residual": 1.5543122344752192e-15,
+    "J_minus_1": 1.2545520178264269e-14,
+    "log_multiplier": 4.4608414184743594e-15,
+    "tolerance_change_c": 1.6061374452647215e-11,
+    "tolerance_change_r": 2.8976820942716586e-13,
+    "lienard_residual": 1.887379141862766e-14,
+    "lienard_delta_period": 2.4868995751603507e-14
+  },
+  "curve_max_abs": {
+    "residual": 1.5226930827338947e-11,
+    "derivative_check": 3.4861002973229915e-14
+  },
+  "limits": "Illustrative simulations. Numerical discrepancies are not certified bounds. The finite grid does not exclude missed, tangent or out-of-range roots."
+}
