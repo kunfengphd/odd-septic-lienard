@@ -1,0 +1,4 @@
+'Rotor.Join.prepend_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Join.all_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Join.reference_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.Join.all_verified' depends on axioms: [propext, Classical.choice, Quot.sound]

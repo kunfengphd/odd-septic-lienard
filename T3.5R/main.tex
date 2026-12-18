@@ -1,0 +1,2010 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in,top=1.03in,bottom=1.04in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,68,109}
+\usepackage[colorlinks=true,allcolors=linkblue,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Limit cycles and folds in a class of odd polynomial Lienard systems},
+  pdfauthor={Kun Feng},pdfsubject={Dynamical systems},
+  pdfkeywords={Lienard equation, limit cycles, folds, basin boundary, rotor dynamics}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.4pt plus .4pt minus .4pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\allowdisplaybreaks[1]
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\pagestyle{myheadings}
+\markboth{Kun Feng}{\small\textsc{Kun Feng}\hfill Limit cycles and folds in odd polynomial Li\'enard systems\hfill}
+\title{\bfseries Limit cycles and folds in a class of\\ odd polynomial Li\'enard systems}
+\author{Kun Feng\\[3pt]
+\small Beijing University of Chemical Technology, Beijing, China\\[-1pt]
+\small\href{mailto:kunfengphd@gmail.com}{\texttt{kunfengphd@gmail.com}}}
+\date{\small December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study Li\'enard equations with linear restoring force and damping
+$\varepsilon P(x^2)$, where $\varepsilon>0$ and $P$ is a polynomial
+of degree at least three with $P'''\geq 0$ on the positive axis.
+There are at most three limit cycles counted with multiplicity, and at
+most two if $P(0)\geq 0$. Both bounds are sharp at each prescribed
+damping strength with all terms of degree three and higher in $P$ fixed. We
+characterize the parameter domain on which varying $P(0)$ produces
+a unique positive fold. The gradient of the fold value gives moments
+that bound the amplitude of the double cycle. If $n$ is the first
+degree above two with a nonzero coefficient in $P$, the boundary
+of the fold domain has optimal regularity $C^{1,1/(n-2)}$ at the origin.
+We compute its first two expansion coefficients. For a septic primitive we prove
+that the fold surface has negative Gaussian curvature in a uniform
+weak-damping regime. A release from rest gives a one-sided quadratic
+law for access to the outer cycle. In a forced two-mode rotor model,
+interval bounds separate post-impact responses near 11 and 12 mm/s.
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+34C07, 34C23, 37G15, 70K50.\\
+\textit{Keywords.} Li\'enard equation, limit cycle, fold bifurcation, moment matrix, rotor vibration.}
+
+\section{Introduction}
+After a bearing repair, a rotor may again run with low vibration at
+its operating speed. Can an impact still trigger sustained vibration
+at a much larger amplitude? A small disturbance probes the damping
+near equilibrium. During a large excursion, the rotor may pass through
+a range of displacements in which the drive supplies energy to the
+vibrating mode. The balance of energy over the entire excursion then
+determines whether the motion grows or decays.
+
+The two-mode example in Section~\ref{sec:rotor} illustrates the
+consequence for condition monitoring. At $8{,}000$ rpm, two model
+rotors have the same linear damping and the same post-impact modal
+speed of $12\,\mathrm{mm/s}$. In every $150$ ms window starting at
+least $5$ s after impact, the peak absolute first-mode displacement
+is $42$--$44\,\um$ in one model and at most $10\,\um$ in the other.
+These are predictions for prescribed damping laws and bounded loads.
+
+To isolate the mechanism, we first study an autonomous single mode.
+Which damping laws permit a stable oscillation to coexist with a stable
+equilibrium? Which initial states reach that oscillation? A fold of
+limit cycles answers the first question. The repelling cycle inside
+the attracting one gives the basin boundary for the second.
+
+Consider
+\begin{equation}\label{eq:system}
+ \dot x=y-\eps F(x),\qquad \dot y=-x,\qquad
+ F(x)=x\bigl(R(x^2)+ax^4+bx^2+c\bigr),\qquad \eps>0 .
+\end{equation}
+In mechanical coordinates $(x,v)$, with $v=y-\eps F(x)$, this becomes
+\begin{equation}\label{eq:mech}
+ \ddot x+\eps P(x^2)\dot x+x=0,\qquad
+ P(z)=T(z)+5az^2+3bz+c,\qquad T(z)=R(z)+2zR'(z).
+\end{equation}
+Throughout the paper $a,b,c$ are real and
+\begin{equation}\label{eq:shape}
+ R(z)=\sum_{j=3}^N d_j z^j,\qquad N\ge3,\quad d_N\ne0,\qquad
+ T'''(z)\ge0 \quad (z>0).
+\end{equation}
+Thus $P'''=T'''$ and $P''$ is strictly increasing. Both the leading
+and the lowest nonzero coefficients of $R$ are positive. Individual
+intermediate coefficients can be negative. For instance,
+$R(z)=z^3-z^4+z^5$ gives $T'''(z)=42-216z+660z^2>0$.
+
+Counting cycles in \eqref{eq:system} is a restricted form of the
+second part of Hilbert's sixteenth problem. For a primitive of
+degree $2N+1$, Lins, de Melo and Pugh
+\cite{LMP} proposed $N$ as an upper bound on the number of cycles.
+Counterexamples for general polynomials include septics with five cycles
+\cite{DMD}. Gasull \cite[p.~1347]{Gasull} singled out the case of an
+odd primitive. Rychkov \cite{Rychkov} proved the two-cycle bound for
+odd quintics. The author's earlier paper \cite[Theorem~1]{T2} proved
+the bounds of three and two, with multiplicities, for the odd septic
+family considered here. We extend its comparison of half-orbits to
+arbitrary degree under \eqref{eq:shape}. The fixed-height construction
+goes back to the preprint \emph{Two limit cycles for quintic Li\'enard
+systems}, discussed in \cite[Sec.~1 and reference~7]{T2}.
+
+There is substantial prior work on the two-cycle regime. If $c>0$
+and $F$ takes negative values on the positive axis, the geometric
+bound of two also follows from Zhang's criterion \cite{Zhang}, as
+stated in \cite[Theorem~A]{CHX}. Indeed, $F'$ then has two positive
+zeros and increases beyond the larger one. Related criteria for a
+single potential well appear in \cite{CCT}. Gasull, Giacomini and
+Grau \cite[Theorem~3]{GGG} bounded the fold parameter in Rychkov's
+system. Chen, Han and Xia \cite[Sec.~5]{CHX} obtained a unique fold
+surface for a quintic primitive with a cubic restoring force.
+For the role of rotated vector fields in such bifurcations, see
+\cite{CTZ}.
+
+Here the multiplicity estimate gives a nondegenerate fold throughout
+its domain. We determine where that domain ends and how the surface
+bends. Our amplitude bounds use the moment method of \cite{Lasserre}
+after identifying a measure from derivatives of the fold. The
+weak-damping calculation starts from the averaged amplitude equation
+used, for example, in \cite{LR}. Its next correction determines the
+sign of the Gaussian curvature in the septic case.
+
+The basin question has a direct mechanical interpretation.
+S\'anchez Crespo et al.\ \cite{Crespo} observed bistability in a rotor
+with intermittent contact. Habib \cite{H25} estimated unstable cycles
+from small perturbations. Our model uses smooth nonlinear damping.
+It allows us to calculate how the threshold for a release from rest
+depends on the distance to the fold.
+
+\subsection{The global diagram}
+We count geometrically distinct periodic orbits with their orders as
+zeros of a first-return displacement on a transverse section. A
+\emph{positive fold} is a nondegenerate saddle-node of cycles at a
+value $c>0$, with $c$ as the bifurcation parameter. A positive peak
+has height $t=x_{\max}^2/2$. We suppress $R$ in the notation for the
+thresholds.
+
+\pagebreak[3]
+\begin{theorem}\label{thm:global}
+Fix $R$ satisfying \eqref{eq:shape} and $\eps>0$.
+\begin{enumerate}
+\item[(i)] System \eqref{eq:system} has at most three limit cycles
+counted with multiplicity. If $c\ge0$, the bound is two. Both
+bounds are attained by simple cycles for suitable $a,b,c$.
+\item[(ii)] For each $a$ there is a number $B_*(a;\eps)$ such that a
+positive fold exists if and only if $b<B_*(a;\eps)$. For $a\ge0$
+this number is zero. For $a<0$,
+\[
+ 0<B_*(a;\eps)<-\min_{z\ge0}\{az+R(z)/z\},
+\]
+where the quotient is zero at the origin. At $b=B_*(a;\eps)$ and
+$c=0$ with $a<0$ there is exactly one cycle, of multiplicity two.
+\item[(iii)] On $b<B_*(a;\eps)$ the fold value $c=C(a,b;\eps)$
+is unique, real analytic and satisfies
+\[
+ 0<C(a,b;\eps)<-\min_{z\ge0}\{R(z)+az^2+bz\}.
+\]
+For $0<c<C$ there are two simple cycles. The inner one repels and
+the outer one attracts. Their peak heights respectively increase and
+decrease strictly with $c$ and meet at the double cycle for $c=C$.
+There are no cycles for $c>C$, or for any $c>0$ if $b\ge B_*$.
+\item[(iv)] For $c>0$ every solution exists for all positive time.
+When cycles exist, the innermost cycle bounds the basin of the
+origin. Every trajectory outside this cycle approaches the outermost
+cycle, which at the fold is the same double cycle. In the absence of
+cycles every trajectory approaches the origin.
+\end{enumerate}
+\end{theorem}
+
+The distinction between $B_*$ and $C$ is essential. The first decides
+whether the graph of folds exists above $(a,b)$. The second is its
+height. In particular, the upper bound in (iii) tests the sign of
+$xF(x)$, whereas determining the fold requires information along an
+entire orbit.
+For $0<c<C$ the outer cycle is a hidden oscillation in the sense
+that its basin misses a neighborhood of the equilibrium.
+
+\subsection{Geometry and applications}
+Sections~\ref{sec:shooting}--\ref{sec:foldproof} prove the global
+classification. The proof allows a half-orbit to tend to the origin
+without crossing the axis. Section~\ref{sec:moments} extracts amplitude
+bounds from derivatives of $C$. In Section~\ref{sec:edge} we obtain
+the sharp regularity of $B_*$ and complete the proof of sharpness.
+Section~\ref{sec:weak} resolves a zero eigenvalue of the averaged
+Hessian in degree seven. Sections~\ref{sec:release} and~\ref{sec:rotor}
+treat a release from rest and an impact under persistent forcing,
+respectively.
+
+\section{Shooting from a positive maximum}\label{sec:shooting}
+
+We adapt the half-orbit construction of \cite[Secs.~2--3]{T2}.
+Starting at a maximum of $x$ allows us to compare parameters even
+when one end of the orbit approaches the equilibrium.
+Put
+\[
+ h=\tfrac12x^2,\qquad \phi(h)=\eps F(\sqrt{2h}),\qquad
+ k(h)=\phi'(h)=\frac{\eps P(2h)}{\sqrt{2h}} .
+\]
+On $x>0$ the coordinate $y$ decreases in physical time.
+The orbit through $(\sqrt{2t},\phi(t))$, $t>0$, is the graph $h=H(y,t)$
+determined by
+\[
+ H_y=\phi(H)-y,\qquad H(\phi(t),t)=t .
+\]
+Every stationary point at positive height satisfies $H_{yy}=-1$,
+so the graph decreases on either side as one moves away from the peak.
+It reaches height zero at finite limiting values of $y$.
+Indeed, $\phi$ is bounded on $[0,t]$, so integration of the equation
+rules out an unbounded interval of $y$, and at a positive limiting
+height the solution would extend.
+
+For $0<h<t$ let $Y_+(h,t)>\phi(h)>Y_-(h,t)$ be the inverse branches.
+Write
+\[
+ A=Y_+-\phi(h),\qquad B=\phi(h)-Y_-,
+ \qquad A_h=-1/A-k,\qquad B_h=-1/B+k .
+\]
+Both distances are asymptotic to $\sqrt{2(t-h)}$ as $h\uparrow t$.
+Set $y_+=\alpha=A(0,t)$ and $y_-=-\beta=-B(0,t)$ by continuity.
+The \emph{energy gap} is
+\begin{equation}\label{eq:energygap}
+ E(t)=\frac{\alpha^2-\beta^2}{2}
+     =\int_0^t k(h)(A+B)\,\dd h
+     =\int_{-\beta}^{\alpha}\phi(H(y,t))\,\dd y .
+\end{equation}
+The two integral forms follow by integrating $(A^2-B^2)_h/2$
+and $H_y$, respectively. We call $t$ regular if $\alpha\beta>0$.
+A zero endpoint need not be reached in finite physical time.
+
+\begin{lemma}\label{lem:shooting}
+The gap is jointly continuous in the peak height and the parameters,
+and real analytic at regular heights. All its zeros are regular.
+For $c\ge0$ the gap increases strictly in each of $a,b,c$ at fixed
+$t,\eps,R$. At any regular height, for either sign of $c$,
+\begin{equation}\label{eq:transverse}
+                    E_a>0,\qquad E_b>0,\qquad E_c>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use $s=t-h$. Each distance solves $X_s=1/X+q(s)$, $X(0)=0$,
+where $q(s)=k(t-s)$ for $A$ and $q(s)=-k(t-s)$ for $B$.
+If $\widetilde X$ corresponds to $\widetilde q$, then
+\begin{equation}\label{eq:shotcompare}
+ X(s)-\widetilde X(s)
+ =\int_0^s(q-\widetilde q)(u)
+   \exp\left(-\int_u^s\frac{\dd w}{X(w)\widetilde X(w)}\right)\dd u .
+\end{equation}
+Apply an integrating factor starting at a positive lower limit and
+let that limit decrease to zero. The initial difference tends to zero
+and the exponential is at most one. Since $k$ is locally integrable up
+to zero, the formula extends to $s=t$ with $\exp(-\infty)=0$.
+To vary $t$, rescale to $X(t\sigma)/\sqrt t$. The new forcing
+$\pm\sqrt t\,k(t(1-\sigma))$ depends continuously on the data in
+$L^1(0,1)$ by local domination by a multiple of $(1-\sigma)^{-1/2}$.
+This proves continuity.
+
+At $c=0$ the forcing is bounded, so $X_s>0$ whenever $X$ is
+sufficiently small. Both endpoints are then positive. Comparison
+gives $\alpha>0$ for $c\ge0$ and $\beta>0$ for $c\le0$.
+Thus a zero of $E$ has two positive distances.
+For $c\ge0$ an increase of $a,b$ or $c$ increases $k$ strictly on
+$h>0$. It decreases $\beta$ weakly and increases $\alpha$ strictly,
+since the exponential for the two upper branches stays positive
+for $u>0$.
+
+At regular heights the two axis crossings are transverse, with
+$\dot x=y_\pm\ne0$. The analytic flow and the implicit function
+theorem give analytic dependence of the hitting times and endpoints.
+Taking difference quotients in \eqref{eq:shotcompare} gives, for
+$p=a,b,c$,
+\[
+ E_p=\int_0^t \partial_p k(h)
+ \left[\alpha\exp\left(-\int_0^h A^{-2}\,\dd u\right)
+      +\beta\exp\left(-\int_0^h B^{-2}\,\dd u\right)\right]\dd h>0 ,
+\]
+where the distances in the inner integrals are evaluated at $(u,t)$.
+Here $\partial_p k$ is positive and integrable, and on each $[0,h]$
+with $h<t$ the distances remain bounded away from zero locally in
+the parameters. This justifies dominated convergence.
+\end{proof}
+
+\subsection{Multiplicity on the physical section}
+
+With $h$ fixed let $U=A_t$, $V=B_t$. With $y$ fixed let $\xi=H_t$.
+Differentiation gives $\xi_y=k(H)\xi$ and $\xi(\phi(t),t)=1$.
+Implicit differentiation of $H(Y_\pm,t)=h$ gives
+\begin{equation}\label{eq:variational}
+ AU=\xi(Y_+,t)>0,\qquad BV=\xi(Y_-,t)>0,\qquad
+ U_h=U/A^2,\qquad V_h=V/B^2 .
+\end{equation}
+In particular $AU,BV\to1$ at the peak. Passing to the limit $h\downarrow0$
+in the ordering of $A,B$ shows that $\alpha,\beta$ are nondecreasing
+in $t$. Hence the regular heights form an open upper interval, possibly
+empty. At a regular height the functions $Y_\pm$ are analytic in
+$(x,t)$ near $x=0$ by transversality. All their $t$-derivatives thus
+extend to the axis. Moreover $\int |k(H)|\,\dd y$ is finite near
+either endpoint since $|H_y|$ stays positive there.
+Consequently \eqref{eq:variational} gives $\alpha_t,\beta_t>0$.
+
+The half-return in unsigned axis coordinates is the increasing map
+$M(\alpha(t))=\beta(t)$ on this interval of initial ordinates.
+Every periodic orbit crosses the axis since $\dot y=-x$.
+All such crossings are transverse, and each intervening arc in
+$x>0$ has exactly one peak. By odd symmetry the same $M$ acts on
+the opposite half-plane. A periodic sequence under a strictly
+increasing map is constant. Thus the periodic images correspond
+bijectively to the zeros of $E$, and the first return on $x=0$, $y>0$,
+near a fixed point is $M\circ M$.
+The identity
+\[
+ M(M(s))-s=(M(s)-s)
+ \left[1+\int_0^1 M'\big(s+u(M(s)-s)\big)\,\dd u\right]
+\]
+has a positive analytic factor in brackets. Since
+$M(\alpha)-\alpha=-2E/(\alpha+\beta)$ and $\alpha_t>0$, the order of
+a zero of $E$ is the multiplicity on the physical section. The return
+multiplier there is $(\beta_t/\alpha_t)^2$.
+
+\section{Counting zeros with multiplicity}\label{sec:count}
+
+Define, at regular heights,
+\begin{align}
+ W_j&=\frac{U^j}{A^{j+1}}+\frac{V^j}{B^{j+1}}\qquad (j=0,1,2),\notag\\
+ L(t)&=\log\frac{\alpha\alpha_t}{\beta\beta_t}
+      =\int_0^t kW_0\,\dd h,\qquad
+ E_t=\beta\beta_t(\exp L-1).\label{eq:logratio}
+\end{align}
+The integral follows by integrating $(\log\xi)_y$ and changing
+variables on each branch. Formula \eqref{eq:energygap} confines every
+zero of $E$ to the regular heights beyond the first change of sign
+of $\phi$. We call this upper interval the candidate interval, taking
+it to be empty if $\phi$ never changes sign.
+
+\subsection{Pairing equal levels}
+
+If $0<h_1<h_2<t$ and $\phi(h_1)=\phi(h_2)$, then both $A$ and $B$
+are smaller at $h_2$, since the two inverse branches move towards
+each other. Both $U$ and $V$ are larger there by
+\eqref{eq:variational}. Hence $W_j(h_1,t)<W_j(h_2,t)$.
+In an integral of $kW_j$, change variables to $\phi(h)$ on the
+successive monotone intervals. A level crossed first upwards and
+then downwards contributes a negative difference of weights.
+The reverse order contributes a positive difference.
+Critical levels have measure zero.
+
+Since $P''$ is strictly increasing, Rolle's theorem allows at most
+three distinct zeros of $P$ on $[0,\infty)$. For $c=0$ one is already
+at zero. The sign at infinity is positive. Ignoring contacts that
+preserve sign, the possible sequences for $k$ are therefore
+\[
+ +,\qquad -+,\qquad +-+,\qquad -+-+ ,
+\]
+and the last requires $c<0$. The first gives $E>0$. In the second,
+at a candidate height $\phi(t)>0$. Each negative level is paired
+in descending then ascending order, and the remaining levels are
+crossed upwards. Thus $L>0$ and $E$ has at most one zero, necessarily
+simple.
+
+In the two remaining cases let $d$ be the height of the second
+sign change of $k$. When $t>d$ set
+\[
+ H_j(t)=\int_0^d kW_j\,\dd h\quad (j=1,2).
+\]
+Since $W_0=-(A+B)_h$ and $k(d)=0$, integration by parts on $[d,t]$
+followed by differentiation gives
+\begin{equation}\label{eq:Lprime}
+ L'(t)=-H_1(t)+\int_d^t k'(h)(U+V)\,\dd h .
+\end{equation}
+On $[0,d]$ the differentiated integrand is locally bounded by a
+multiple of $|k|$. On the upper interval one may write
+$(A+B)(h,t)=\int_h^t(U+V)(h,\sigma)\,\dd\sigma$ and exchange
+integrations. The peak estimates above give a locally uniform
+bound by a multiple of $(\sigma-h)^{-1/2}$ for $U+V$.
+
+For $+-+$ there are candidates only if $\phi(d)<0$.
+At candidate heights $t\le d$, pairing the positive levels leaves
+only descending negative levels, so $L<0$.
+The same argument on $[0,d]$ gives $H_1<0$ for $t>d$.
+Also $k'(h)>0$ for $h>d$. Indeed, $P'(2d)\ge0$, and $P'$ is negative
+somewhere between the two sign changes of $P$. Thus $P''$ is
+positive somewhere before $2d$ and stays positive thereafter.
+Consequently
+\[
+ 0<P(z)<(z-2d)P'(z)\qquad(z>2d),
+\]
+which implies $2zP'(z)-P(z)>0$. By \eqref{eq:Lprime}, $L'>0$ for
+$t>d$. This leaves at most one simple zero of $L$ and, by
+\eqref{eq:logratio} and Rolle's theorem with multiplicities,
+at most two zeros of $E$ counted with multiplicity.
+
+\subsection{Three sign changes}
+
+Suppose the changes occur at $d_1<d<e$ in the order $-+-+$.
+If $\phi(d)\le0$, every candidate has $t>e$ and $\phi(t)>0$.
+The crossings of each negative regular level alternate in pairs,
+first down and then up. Positive levels are crossed only on the
+final rise. Thus $L>0$, including when $\phi(d)=0$.
+Assume henceforth $\phi(d)>0$. Pairing now gives $L>0$ at candidate
+heights $t\le d$, and $H_1,H_2>0$ for $t>d$.
+
+We first derive the signs needed for the Schwarzian comparison of
+\cite[Sec.~4]{T2} for the present polynomial tail. Set
+\[
+ G_1=2zP'-P,\qquad G_2=4z^2P''-4zP'+3P .
+\]
+At $z=2h$ we have $k'=\eps z^{-3/2}G_1$ and
+$k''=\eps z^{-5/2}G_2$. All three sign-changing roots of $P$ are
+simple, since otherwise $P'$ would have three distinct roots.
+With $\ell=2d$, we have $G_1(\ell)<0<G_1(2e)$. Let $z_*$ be the
+first zero of $G_1$ after $\ell$. At some $y\in(\ell,z_*)$,
+$G_1'(y)=P'(y)+2yP''(y)>0$. If $P''(y)\le0$, then
+$P'(y)\le P'(\ell)<0$, a contradiction. Beyond $y$ we therefore
+have $G_1''=3P''+2zP'''>0$. In particular $G_1'(z_*)>0$.
+For $z\ge z_*$,
+\[
+ P'(z)\le P'(\ell)+(z-\ell)P''(z)<zP''(z).
+\]
+It follows that $G_2(z_*)=2z_*G_1'(z_*)>0$ and
+$G_2'=4z^2P'''+4zP''-P'>0$ there and beyond. Thus $m=z_*/2$
+lies in $(d,e)$ and
+\begin{equation}\label{eq:highsigns}
+ k'<0\ \text{on }[d,m),\qquad k'(m)=0,\qquad
+ k''>0\ \text{on }[m,\infty).
+\end{equation}
+Equation \eqref{eq:Lprime} gives $L'<0$ for $d<t\le m$.
+
+\subsection{The change of coordinates at the cut}
+
+Write $\mathcal S_t f=\partial_t(f_{tt}/f_t)-\tfrac12(f_{tt}/f_t)^2$
+and put
+\[
+ X_+=A^2/2,\qquad X_-=B^2/2,\qquad
+ J=AU^2+BV^2,\qquad Z=\mathcal S_t X_+-\mathcal S_t X_- .
+\]
+For regular $t>d$ we claim
+\begin{align}
+ Z(0,t)&=L''-\tfrac12 L'\,\partial_t\log(X_{+,t}X_{-,t})(0,t),
+ \label{eq:Schwarzaxis}\\
+ Z(0,t)&=3H_2+k'(d)J(d,t)+\int_d^t k''J\,\dd h .
+ \label{eq:Schwarzcut}
+\end{align}
+The first formula follows by expanding the logarithmic derivatives.
+For the second, if $f_h=g(h,f)$, differentiating three times in $t$
+gives $(\mathcal S_t f)_h=g_{fff}f_t^2$. Applying this identity to
+$(X_\pm)_h=-1\mp k\sqrt{2X_\pm}$ gives $Z_h=-3kW_2$ on $(0,d)$.
+The axis traces exist by the analytic dependence in $(x,t)$ proved
+above, and $k=O(h^{-1/2})$ is integrable. Thus $Z(0,t)=Z(d,t)+3H_2$.
+
+For the remaining part use the graph $H(y,t)$ through the peak.
+Writing $n=H_{tt}/\xi$, one obtains
+\[
+ (\mathcal S_t H)_y=k''(H)\xi^2,\qquad n_y=k'(H)\xi .
+\]
+At the cut $h=d$ we have $X_{\pm,t}=\xi(Y_\pm,t)$.
+The total $t$-derivative of its logarithm equals $n(Y_\pm,t)$,
+since $\xi_y/\xi=k(d)=0$ there. Differentiating once more introduces
+the velocities $\partial_tY_+=U$ and $\partial_tY_-=-V$, giving
+\[
+ \mathcal S_t X_\pm(d,t)
+ =(\mathcal S_t H)(Y_\pm,t)+k'(d)\xi(Y_\pm,t)\partial_tY_\pm .
+\]
+In the difference the two moving endpoints contribute $k'(d)J(d,t)$.
+Integrating $(\mathcal S_t H)_y$ between them and changing variables
+on both branches gives the last integral in \eqref{eq:Schwarzcut}.
+
+\subsection{A weighted Schwarzian estimate}
+
+Fix a regular $t>m$. Write $q=-k$ on $[d,e]$ and set
+\[
+ s=\min(t,e),\qquad p=q(m),\qquad \delta=q(s),\qquad v=V(m,t).
+\]
+Suppressing the fixed variable $t$, define
+\[
+ I=\int_d^m q'V\,\dd h,\qquad K=\int_m^t k'(U+V)\,\dd h,\qquad
+ T_1=\int_m^t k''J\,\dd h .
+\]
+By \eqref{eq:Lprime},
+\begin{equation}\label{eq:weightedL}
+ K-I-L'=H_1+\int_d^m q'U\,\dd h>0 .
+\end{equation}
+Integration by parts on $[d,m]$ in \eqref{eq:Schwarzcut} cancels
+the term at $d$, leaving $Z(0,t)=3H_2+T_1+\int_d^m q'J_h\,\dd h$.
+Here
+\[
+ J_h=(1/A+q)U^2+(1/B-q)V^2>-qV^2,\qquad
+ q(h)V(h)\le pv-\int_h^m q'V\,\dd u .
+\]
+The latter inequality follows from $(qV)_h\ge q'V$. Multiplying
+it by $q'V\ge0$ and integrating yields
+\begin{equation}\label{eq:weightedZ}
+ Z(0,t)>3H_2+T_1-pvI+I^2/2 .
+\end{equation}
+
+For $m<h<s$, the relations $(AU)_h=qU$, $(BV)_h=-qV$ give
+\[
+ (BV)(h)=(BV)(s)+\int_h^s qV\,\dd u,\qquad
+ (BV)(s)>\delta\int_h^s U\,\dd u .
+\]
+Indeed, if $s<t$ then $\delta=0$. If $s=t$, both products have
+limit $1$ there and $\delta\int_h^t U\,\dd u\le
+\int_h^t qU\,\dd u=1-(AU)(h)<1$.
+Using $V\ge v$ and $q\ge\delta$ gives
+\[
+ J(h)>v\delta\int_h^s(U+V)\,\dd u
+             +v^2\int_h^s(q-\delta)\,\dd u .
+\]
+Multiply by $k''>0$ and exchange integrations. Since
+$\int_m^u k''\,\dd h=k'(u)$, either $\delta=0$ or $s=t$, and
+$k'=-q'$ on $[m,s]$, we get
+\[
+ T_1>v\delta K+\tfrac12v^2(p-\delta)^2 .
+\]
+All these integrals converge because $U,V,J=O((t-h)^{-1/2})$ near
+the peak. Combining this bound with
+\eqref{eq:weightedL} and \eqref{eq:weightedZ} gives
+\[
+ Z(0,t)-v\delta L'>
+ 3H_2+v\delta\left(H_1+\int_d^m q'U\,\dd h\right)
+      +\tfrac12[I-v(p-\delta)]^2>0 .
+\]
+By \eqref{eq:Schwarzaxis}, every zero of $L'$ for $t>m$ satisfies
+$L''>0$. Each such zero crosses from negative to positive, so there
+can be at most one. Since $L'<0$ for $d<t\le m$ and $L>0$ at
+candidate heights up to $d$, Rolle's theorem gives at most two
+zeros of $L$ on the candidate interval, counted with multiplicity.
+Equation \eqref{eq:logratio} gives the same bound for $E_t$, and
+one more application of Rolle's theorem gives the bound of three
+for $E$. These arguments also exclude an interval of zeros.
+All periodic images are therefore isolated.
+
+\section{The global fold diagram}\label{sec:foldproof}
+
+We now prove parts (ii)--(iv) of Theorem~\ref{thm:global}. The
+positivity of $R$ on the positive axis follows from
+\[
+ R(z)=\int_0^1 T(zu^2)\,\dd u ,
+\]
+since $T''$ increases strictly and $T(0)=T'(0)=T''(0)=0$.
+Fix $R,\eps,a,b$ and vary $c\ge0$.
+When $c\ge\delta>0$, the gap is positive for
+all sufficiently small $t$, uniformly in $c$, by the first integral
+in \eqref{eq:energygap}. At the other end, let $k_0$ denote $k$ at
+$c=0$. Integrating the equation for $A$ and comparing $B$ with
+$\sqrt{2(t-h)}$ by \eqref{eq:shotcompare} gives
+\[
+ \alpha\ge\phi(t),\qquad
+ \beta\le\sqrt{2t}+\int_0^\infty\max(0,-k_0(h))\,\dd h .
+\]
+The integral is finite and $\phi$ at $c=0$ grows faster than
+$\sqrt t$. Thus $E$ is positive at sufficiently large heights
+uniformly for $c\ge0$. Finally, for
+\[
+ c\ge c_{\rm up}=-\min_{z\ge0}\big(R(z)+az^2+bz\big),
+\]
+we have $F\ge0$ on the positive axis. The last integral in
+\eqref{eq:energygap} is then strictly positive at every height
+since $F$ cannot vanish on an interval.
+
+\subsection{The threshold in the linear coefficient}
+
+If $E(t,0)\ge0$ for all $t$, strict comparison rules out any cycle
+for $c>0$. Otherwise, by continuity and strict comparison,
+\[
+ \{c>0:E(t,c)<0\text{ for some }t>0\}=(0,C),
+ \qquad 0<C\le c_{\rm up}.
+\]
+Choose $c_i\uparrow C$ and heights $t_i$ with $E(t_i,c_i)<0$.
+The endpoint estimates place the heights eventually in a compact
+subinterval of $(0,\infty)$. A limit point $t_*$ satisfies
+$E(t_*,C)=0$ since $E(\cdot,C)\ge0$. Thus $C<c_{\rm up}$.
+Each zero at $C$ is a minimum of order at least two.
+The multiplicity bound forces a unique double zero with
+$E_{tt}(t_*,C)>0$. Since $E_c>0$, the fold is nondegenerate.
+The Jacobian of $(E,E_t)$ with respect to $(c,t)$ has determinant
+$E_c E_{tt}>0$ there, so the critical value and its peak height
+depend analytically on the other parameters. This also provides a
+local analytic continuation of the double-zero equations when the
+tail coefficients are varied.
+
+For $c>C$ strict comparison gives no zero. For $0<c<C$ the gap
+is positive at both ends and negative somewhere in between, so it
+has exactly two simple zeros $t_-<t_+$. Since $E_t(t_-)<0<E_t(t_+)$,
+the inner cycle repels and the outer cycle attracts by the multiplier
+formula. The double cycle attracts from outside and repels from
+inside, by the sign of the return displacement.
+Differentiating at simple zeros gives $\partial_c t_\pm=-E_c/E_t$.
+Thus $t_-$ increases and $t_+$ decreases with $c$. Locally the
+zero set is an analytic graph of $c$ over $t$ with a strict quadratic
+maximum, so
+\[
+ t_\pm=t_*\pm
+ \sqrt{\frac{2E_c(t_*,C)}{E_{tt}(t_*,C)}}\,\sqrt{C-c}+O(C-c).
+\]
+
+\subsection{The threshold in the cubic coefficient}
+
+Set $c=0$. If $b<0$, or if $b=0$ and $a<0$, then $k$ starts
+negative. The gap starts negative and ends positive, so there is
+one simple attracting cycle by the multiplicity bound.
+For $a,b\ge0$, positivity of $R$ on the positive axis gives $E>0$.
+These cases give $B_*=0$ for $a\ge0$.
+
+Suppose $a<0$. Since $R(z)/z=O(z^2)$ at zero,
+\[
+ b_{\rm up}=-\min_{z\ge0}\left(az+\frac{R(z)}z\right)>0 .
+\]
+For $b\ge b_{\rm up}$, $F$ is nonnegative on the positive axis,
+so $E>0$. For $b\ge\delta>0$, the inequality
+$P(z)\ge3\delta z+5az^2$ gives uniform positivity of $E$ near
+zero. At large heights comparison with $b=0$ gives uniform
+positivity for all $b\ge0$. Thus the same supremum argument applied
+to $b$ at $c=0$ gives $0<B_*<b_{\rm up}$. The gap takes negative
+values precisely for $b<B_*$. There are two simple cycles for
+$0<b<B_*$, one double cycle at $b=B_*$ and none for $b>B_*$.
+At the boundary $E_b E_{tt}>0$, so $B_*$ is analytic for $a<0$
+and $\partial_a B_*=-E_a/E_b<0$.
+This proves the asserted criterion for a positive fold.
+
+\subsection{Forward orbits and basins}
+
+Let
+\[
+ w(x)=\int_0^x(1+u^2)^{-(N+1)}\,\dd u,\qquad
+ \mathcal V(x,y)=\tfrac12(x^2+y^2)-w(x)y .
+\]
+The function $w$ is bounded, so $\mathcal V$ is radially unbounded.
+Along solutions,
+\[
+ \dot{\mathcal V}\le
+ -\eps xF(x)+xw(x)+\tfrac12\eps^2 w'(x)F(x)^2-\tfrac12w'(x)y^2 .
+\]
+For large $|x|$ the first term dominates the other terms independent
+of $y$, since $w'F^2=O(|x|^{2N})$ and $xF$ has degree $2N+2$
+with positive leading coefficient. On bounded $x$-intervals,
+$w'$ is bounded below by a positive constant. Hence
+$\dot{\mathcal V}<0$ outside a compact set, and all forward
+solutions are bounded and exist for all positive time.
+
+For $c>0$ the unique equilibrium is a hyperbolic sink. Any orbit
+whose $\omega$-limit set contains the sink converges to it.
+Every other $\omega$-limit set is a periodic orbit by the
+Poincar\'e--Bendixson theorem. Each cycle crosses the vertical axis
+exactly twice, on opposite sides of the origin, so the cycles surround
+the origin and are nested in the order of their positive intercepts.
+By uniqueness no trajectory crosses a cycle. In the two-cycle case
+the interior of the repelling cycle is the basin of the origin,
+and every trajectory outside that cycle approaches the attracting
+one. At the fold, the interior still converges to the origin and
+the exterior converges to the double cycle. In the absence of cycles
+the origin is globally asymptotically stable.
+\section{Fold derivatives as moments}\label{sec:moments}
+
+Suppose a positive fold has been located but the double cycle is
+difficult to track. Changes in the fold under coefficient perturbations
+give information about its amplitude. The parameter in the primitive
+$F$ and the corresponding parameter in the damping $F'$ give two
+different normalizations of this information.
+
+Fix the double cycle at $(t_*,C)$ and put $M_*=2t_*$. Vary the
+primitive by $u x^{2j+1}$ and adjust $c$ to keep a double zero. Write
+$C_j(u)$ for this local value of $c$, with $C_j(0)=C$. It exists
+by $E_c E_{tt}>0$, even if a direction leaves the class
+\eqref{eq:shape}. For $j=0$ the two constant coefficients add,
+so $C_0(u)=C-u$. Define
+\begin{equation}\label{eq:moments}
+ m_j=-C_j'(0),\qquad \mu_j=\frac{m_j}{2j+1}\qquad (j\ge0).
+\end{equation}
+In particular $m_0=\mu_0=1$, $m_1=-C_b$ and $m_2=-C_a$.
+Only entries through $N$ are needed for perturbations within the given
+degree.
+
+\begin{theorem}\label{thm:moments}
+Both sequences $s=m$ and $s=\mu$ are moment sequences of probability
+measures with support $[0,M_*]$. For all integers $r,q\ge0$ let
+\[
+ H_q^{(r)}(s)=(s_{r+i+j})_{i,j=0}^q .
+\]
+Then $H_q^{(r)}(s)$ and
+$M_* H_q^{(r)}(s)-H_q^{(r+1)}(s)$ are positive definite. In particular,
+\begin{equation}\label{eq:rayleigh}
+ L_q(s)=\max_{\mathbf v\ne0}
+ \frac{\mathbf v^{\mathsf T}H_q^{(1)}(s)\mathbf v}
+      {\mathbf v^{\mathsf T}H_q^{(0)}(s)\mathbf v}
+ < M_*,\qquad
+ \frac{s_2}{s_1}<\frac{s_3}{s_2}\le L_1(s).
+\end{equation}
+The bounds $L_q(s)$ increase to $M_*$ as $q\to\infty$ if all
+monomial directions are available.
+\end{theorem}
+
+\begin{proof}
+Use physical time $\sigma$ with the peak at zero. Let
+$\sigma_-<0<\sigma_+$ be the two axis times and take the derivative of
+the trajectory with respect to $u$ at fixed $c,t$. The determinant
+\[
+ W=\dot x\,\partial_u y-\dot y\,\partial_u x
+\]
+vanishes at the peak, since the perturbation moves the initial point
+only vertically there. The variational equation gives
+\begin{equation}\label{eq:detvar}
+ \dot W=-\eps F'(x)W-\eps x^{2j+2}.
+\end{equation}
+At a crossing $W=y\,\partial_u y$ and $\dot y=0$, so this is also the
+total derivative of the crossing energy, including the moving hitting
+time. For the height derivative the same determinant has no forcing
+and starts at $1$, since $x(0)\partial_t x(0)=1$. Thus $E_t=0$
+says that the two endpoint values of its homogeneous solution coincide.
+In particular,
+\[
+ \exp\left(\int_{\sigma_-}^{\sigma_+}\eps F'(x(\sigma))\,\dd\sigma\right)=1 .
+\]
+Multiplying \eqref{eq:detvar} by the integrating factor based at
+$\sigma_-$ now yields
+\[
+ \partial_u E=\int_{\sigma_-}^{\sigma_+} w(\sigma) Z(\sigma)^j\,\dd\sigma,
+ \quad Z=x^2,\qquad
+ w(\sigma)=\eps x(\sigma)^2
+ \exp\left(\int_{\sigma_-}^{\sigma}\eps F'(x(\theta))\,\dd\theta\right).
+\]
+On the double-zero branch, $C_j'(0)=-\partial_u E/E_c$.
+The denominator is the same integral at $j=0$. Consequently $m_j$
+is the $j$th moment of $Z$ under the probability law proportional
+to $w(\sigma)\,\dd\sigma$. This law gives positive mass to every
+open subinterval of the flight. Since $Z$ takes all values from zero
+to $M_*$, the asserted support follows. If $V$ is independent and
+uniform on $[0,1]$, then $ZV^2$ has the same support and its moments
+are $\mu_j$.
+
+For either resulting measure $\nu$, the two quadratic forms are the
+integrals of $z^r f(z)^2$ and $(M_*-z)z^r f(z)^2$ against $\nu$,
+where $f(z)=\sum_{i=0}^q v_i z^i$. A nonzero polynomial cannot
+vanish on an interval, proving strict positivity. Compactness on
+the unit sphere gives the strict upper bound in \eqref{eq:rayleigh}.
+The other inequalities follow from $s_1s_3>s_2^2$ and the test
+$f(z)=z$.
+
+The spaces of test polynomials are nested. In fact, equality at two
+successive orders would make a maximizing $f$ of degree at most $q$
+stationary at order $q+1$. Testing its stationarity against
+$(z-L_q)f$ would give $\int(z-L_q)^2f^2\,\dd\nu=0$, which is
+impossible. Finally $f(z)=z^q$ gives $s_{2q+1}/s_{2q}$.
+For $0<u<v<M_*$ the probability of $[0,u]$ after weighting by
+$z^{2q}$ is at most $(u/v)^{2q}/\nu([v,M_*])$. These weighted means
+therefore tend to $M_*$.
+\end{proof}
+
+Even the first two derivatives give a test involving no unknown
+amplitude. The determinant of $H_1^{(0)}(m)$ yields
+\begin{equation}\label{eq:slope}
+ -C_a>C_b^2,\qquad C_b<0 .
+\end{equation}
+In fact $L_q(\mu)<L_q(m)$ for every $q$. To see this, take a maximizing
+polynomial $f$ for $\mu$. For each $0<v<1$ test the quotient for $m$
+with $f(v^2z)$. Then
+\[
+ \mathbb E[v^2Z f(v^2Z)^2]\le v^2 L_q(m)\mathbb E[f(v^2Z)^2].
+\]
+Integrating in $v$ yields the strict inequality because the last
+expectation is positive. With one more coefficient the lower bound
+$x_{\max}>\sqrt{L_1(m)}$ follows from a two-by-two generalized
+eigenvalue problem. This use of moment matrices to bound a support
+endpoint is classical \cite{Lasserre}. The identity
+\eqref{eq:detvar} specifies which derivatives of the dynamical
+threshold furnish the moments.
+\section{The boundary of the fold domain and sharpness}\label{sec:edge}
+
+Let $n$ be the lowest degree occurring in $R$, write $d=d_n>0$,
+and set $d_j=0$ for $j>N$. In this section $\eps>0$ is fixed.
+The small parameter comes from the shrinking amplitude of the cycle.
+
+\subsection{The zero-strength limit}
+
+In \eqref{eq:system} replace $\eps$ by $\eta$ and $F(x)$ by
+$f(x)=x\sum_{j=0}^N f_jx^{2j}$. At squared peak $z>0$ write
+$\mathcal H(z,\eta;f)=2E(z/2)/(\pi z\eta)$. At $\eta=0$ the right
+half-orbit is $x(\sigma)=\sqrt z\cos\sigma$ between times
+$-\pi/2$ and $\pi/2$. The hits are transverse and the gap vanishes.
+Joint analyticity and division of the convergent series by $\eta$
+extend $\mathcal H$ analytically to $\eta=0$. The involution
+$(\sigma,y,\eta)\mapsto(-\sigma,-y,-\eta)$ makes the quotient even
+in $\eta$. Since $\frac{\dd}{\dd\sigma}[(x^2+y^2)/2]=-\eta xf(x)$,
+integration along this half-orbit gives
+\begin{equation}\label{eq:lambda}
+ \mathcal H(z,0;f)=\sum_{j=0}^N\lambda_j f_jz^j,\qquad
+ \lambda_j=\frac{2}{\pi}\int_{-\pi/2}^{\pi/2}
+        \cos^{2j+2}\sigma\,\dd\sigma
+        =\frac{2}{4^{j+1}}\binom{2j+2}{j+1}.
+\end{equation}
+All expansions below are local at strictly positive scaled peaks.
+For $\eta>0$ the stationary zeros of $\mathcal H$ coincide with
+those of the gap, since the normalizing factor is nonzero.
+
+\subsection{A fractional power law with its next coefficient}
+
+\begin{theorem}\label{thm:edge}
+Let $k=n-2$, set $a=-d\rho^k$, and define
+\[
+ z_n=\left(\frac{\lambda_2}{(n-1)\lambda_n}\right)^{1/k},\qquad
+ \kappa_n=\frac{n-2}{n-1}\frac{\lambda_2}{\lambda_1}z_n,\qquad
+ J_n=-\frac{d_{n+1}}{d}\frac{\lambda_{n+1}}{\lambda_1}z_n^n .
+\]
+There are functions $U,V$ real analytic near zero such that for all
+sufficiently small $\rho>0$,
+\begin{align}
+ B_*(-d\rho^k;\eps)
+    &=d\rho^{k+1}\bigl(\kappa_n+J_n\rho+\rho^2 U(\rho)\bigr),
+       \label{eq:edgevalue}\\
+ \partial_a B_*(-d\rho^k;\eps)
+    &=-\frac{k+1}{k}\kappa_n\rho-\frac{k+2}{k}J_n\rho^2
+       +\rho^3 V(\rho). \label{eq:edgeder}
+\end{align}
+Across $a=0$ the boundary is locally $C^{1,1/k}$. The exponent is
+optimal for $k>1$. For $k=1$ the second derivative at zero does not exist.
+\end{theorem}
+
+\begin{proof}
+Put $b=d\rho^{n-1}\beta$, $c=0$, and scale $(x,y)=\sqrt\rho\,(u,v)$.
+The new strength and primitive are
+\[
+ \eta=\eps d\rho^n,\qquad
+ f(u)=u\left[u^{2n}-u^4+\beta u^2+
+       \sum_{j=n+1}^N (d_j/d)\rho^{j-n}u^{2j}\right].
+\]
+At $\rho=0$, \eqref{eq:lambda} reduces to
+$W(z,\beta)=\lambda_n z^n-\lambda_2z^2+\lambda_1\beta z$.
+The equations $W=W_z=0$ have the positive solution
+$(z_n,\kappa_n)$, with $W_\beta=\lambda_1 z_n$ and
+$W_{zz}=(n-2)\lambda_2$. The analytic implicit function theorem
+therefore gives $z(\rho),\beta(\rho)$ solving
+$\mathcal H=\mathcal H_z=0$. Because $W_z=0$ and
+$\eta'(0)=0$, differentiation of the first equation gives
+\[
+ \lambda_1 z_n\beta'(0)
+ + (d_{n+1}/d)\lambda_{n+1}z_n^{n+1}=0 .
+\]
+The scaling preserves both first hits and multiplies the energy
+difference by $\rho$. The stationary zero thus gives a double cycle
+at $c=0$ and $b>0$ in the original system. The classification in
+Section~\ref{sec:foldproof} identifies its $b$ with $B_*$.
+Expansion of $\beta$ and differentiation with respect to $a$ prove
+\eqref{eq:edgevalue}--\eqref{eq:edgeder}.
+
+The value for $a\ge0$ is zero, and the derivative from the left
+tends to zero. The extended derivative is an analytic function of
+$\rho=(\max\{-a,0\}/d)^{1/k}$ vanishing at $\rho=0$.
+It is locally Lipschitz as a function of $\rho$. The inequality
+$|u^{1/k}-v^{1/k}|\le|u-v|^{1/k}$ for $u,v\ge0$ gives the
+two-point H\"older bound. The nonzero linear term of
+\eqref{eq:edgeder} excludes any larger exponent when $k>1$.
+When $k=1$, the left and right second derivatives are
+$2\kappa_3/d=10/(21d)$ and zero.
+\end{proof}
+
+For example, $R(z)=z^4$ gives the global bound
+$0<B_*(-A;\eps)<2A^{3/2}/(3\sqrt3)$ for $A>0$. On the scale
+$b=\gamma A^{3/2}$ the limiting threshold is
+\[
+ \kappa_4=\frac59\sqrt{\frac{80}{189}}\in(0.36,0.37).
+\]
+For every fixed $\eps>0$ and sufficiently small $A>0$ there is a
+positive fold at $\gamma=0.36$, whereas at $\gamma=0.37$ there is
+no cycle for any $c>0$.
+
+\subsection{Two sections of the septic surface}
+When $R(z)=z^3$ the two sides of $a=0$ give different amplitude
+scales. As $s\downarrow0$ one has
+\begin{align}
+ C(0,-s;\eps)&=s^{3/2}\left(2/\sqrt{35}+O(\eps^2s^3)\right),\label{eq:sect1}\\
+ C(a,-s;\eps)&=\frac{s^2}{a}
+ \left(\frac9{40}+O(s/a^2)+O(\eps^2s^4/a^2)\right)\quad(a>0\text{ fixed}).
+ \label{eq:sect2}
+\end{align}
+Indeed, in the first case scale both coordinates by $s^{1/4}$
+and put $c=s^{3/2}G$. The strength is $\eps s^{3/2}$ and the
+averaged equation $G-3z/4+35z^3/64=0$ has a nondegenerate double
+root at $(G,z)=(2/\sqrt{35},4/\sqrt{35})$. In the second case use
+$\sqrt{s/a}$ and $c=s^2G/a$. The strength is $\eps s^2/a$ and the
+new septic coefficient is $s/a^2$. The limiting equation
+$G-3z/4+5z^2/8=0$ has a nondegenerate double root at
+$(9/40,3/5)$. Analyticity, evenness in the strength and the
+uniqueness of the positive fold give both formulas.
+
+\subsection{Attainment at any prescribed damping strength}
+
+\begin{proposition}\label{prop:sharp}
+For every fixed $R,\eps$ as in Theorem~\ref{thm:global}, one can
+choose $a<0$, $b>0$, $c<0$ arbitrarily close to zero so that all
+three cycles are simple and their amplitudes are arbitrarily small.
+\end{proposition}
+
+\begin{proof}
+Let $Q$ be the quadratic interpolant of $z^n$ at $1,2,3$, written
+$Q(z)=q_2 z^2+q_1 z+q_0$. We have
+\[
+  q_2=(3^n-2^{n+1}+1)/2>0,\quad
+  q_1=2^n-1-3q_2<0,\quad q_0=3^n-3\cdot 2^n+3>0 .
+\]
+For example $2^n-1<3q_2$ follows from
+$3(3/2)^n>8$ for $n\ge3$. Choose $(A,B,G)$ by
+$\lambda_2 A=-\lambda_n q_2$, $\lambda_1 B=-\lambda_n q_1$,
+$G=-\lambda_n q_0$, and set
+\[
+ (a,b,c)=d(\rho^{n-2}A,\rho^{n-1}B,\rho^nG).
+\]
+The same scaling by $\sqrt{\rho}$ gives the leading gap polynomial
+$\lambda_n(z^n-Q(z))$. Its three roots $1,2,3$ are simple, since
+its third derivative is positive on $(0,\infty)$ and a repeated
+root would contradict Rolle's theorem. They continue to three
+analytic simple roots $z_i(\rho)$ of the normalized gap. The original
+squared peaks are $\rho z_i(\rho)$, which tend to zero.
+The multiplicity bound in Section~\ref{sec:count} excludes any
+further cycles. To attain two cycles for $c>0$ take $b<0$ and
+$0<c<C(a,b;\eps)$. This completes Theorem~\ref{thm:global}.
+\end{proof}
+\section{Weak damping beyond the averaged equation}\label{sec:weak}
+
+First take $R(z)=z^3$. We compute the Hessian in the variables
+$(a,b)$ at fixed $\eps$. The substitution $(x,y)=\sqrt{\ell}\,(u,v)$
+gives the scaling law
+\[
+ C(\ell a,\ell^2 b;\eps)=\ell^3 C(a,b;\eps\ell^3),\qquad \ell>0.
+\]
+Thus the relevant small parameter involves both the damping strength
+and the size of the coefficients.
+
+\begin{theorem}\label{thm:saddle}
+There is an absolute constant $\delta>0$ such that, whenever
+$b<B_*(a;\eps)$ and $\eps M^3<\delta$, with
+$M=\max\{|a|,\sqrt{|b|}\}$, one has
+\[
+ C_{aa}>0,\qquad C_{ab}>0,\qquad C_{bb}>0,\qquad
+ \det D^2 C<0,\qquad C_\eps<0.
+\]
+For every fixed $\eps>0$, every neighborhood of $(0,0)$ contains
+a nonempty open subset of the fold domain on which these signs hold.
+\end{theorem}
+
+The averaged threshold has a Hessian of rank one. To determine the
+curvature of the actual surface, we compute the drift in the direction
+where the averaged curvature vanishes. Two auxiliary coefficients $p,q$
+will let us do this calculation also at the limiting quintic shape.
+
+\subsection{The first drift at a double root}
+
+Use strength $\eta$ and the polynomial
+$f(x)=px^7+Ax^5+Bx^3+Gx$ in place of $\eps$ and $F$ in
+\eqref{eq:system}. Write $z$ for the squared positive peak and set
+$H=2E/(\pi z\eta)$, where the energy difference is evaluated at
+$t=z/2$. Near $z=1$ the two crossings are transverse at $\eta=0$.
+The quotient extends analytically, with value
+\[
+ W(z)=G+\tfrac34 Bz+\tfrac58 Az^2+\tfrac{35}{64}pz^3
+\]
+by \eqref{eq:lambda}. Time reversal together with $y\mapsto-y$
+interchanges the crossings and changes $\eta$ to $-\eta$.
+Consequently $H$ is even in $\eta$.
+
+For $p>q$, set
+\begin{equation}\label{eq:septic-tilt}
+ A=-\tfrac78(2p+q),\qquad
+ B=\tfrac{35}{48}(p+2q),\qquad G_0=-\tfrac{35}{64}q.
+\end{equation}
+At $G=G_0$ we have $W(z)=35(z-1)^2(pz-q)/64$.
+Since $W_G=1$ and $W''(1)=35(p-q)/32$, the equations
+$H=H_z=0$ determine $G=\mathcal G(A,B,p,\eta)$ and $z$ locally
+as even analytic functions of $\eta$, jointly analytic in all variables.
+
+\begin{lemma}\label{lem:septic-drift}
+At the coefficients \eqref{eq:septic-tilt},
+\begin{equation}\label{eq:drift-coeff}
+ \begin{aligned}
+ \mathcal G&=G_0+D(p,q)\eta^2+O(\eta^4),\qquad
+ \kappa=\frac{343}{301989888},\\
+ D(p,q)&=\kappa(500q^3-475pq^2+205p^2q-41p^3).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $G=G_0$ and $z=1$. Introduce the operator and average
+\[
+ \mathcal L P=(1-x^2)P'-xP,\qquad
+ \langle h\rangle=\frac1\pi\int_{-1}^1
+                  \frac{h(x)}{\sqrt{1-x^2}}\,\dd x .
+\]
+On odd polynomials $\mathcal L$ has range precisely the even
+polynomials of zero average. Indeed,
+$\mathcal L P/\sqrt{1-x^2}=(P\sqrt{1-x^2})'$ and
+$\mathcal L x^{2j-1}=(2j-1)x^{2j-2}-2jx^{2j}$, so one can
+eliminate the nonconstant terms in descending order.
+
+Choose odd $P,S$ and even $Q$ by the equations
+\begin{align*}
+ \mathcal L P&=2xf, &
+ Q'&=P'(f+P), &
+ Q(1)&=-f(1)\bigl(f(1)+P(1)\bigr),\\
+ \mathcal L S&=fQ'+P'Q+D, &
+ D&=-\langle fQ'+P'Q\rangle .
+\end{align*}
+Here $\langle 2xf\rangle=W(1)=0$. For clarity, the first elimination
+gives
+\[
+ 96P=-35qx^3+28(p+q)x^5-24px^7 .
+\]
+Integrating $Q'$ with the indicated constant and using
+$\langle x^{2j}\rangle=4^{-j}\binom{2j}{j}$ gives the following
+coefficients. Multiplication by $7/\kappa$ clears the denominators.
+\[
+\begin{array}{c|rrrr}
+ &p^3&p^2q&pq^2&q^3\\ \hline
+ -(7/\kappa)\langle fQ'\rangle&-628&3140&-6380&5600\\
+ -(7/\kappa)\langle P'Q\rangle&341&-1705&3055&-2100
+\end{array}
+\]
+Their sum gives $D$ in \eqref{eq:drift-coeff}.
+
+Along the actual trajectory define
+\[
+ U=x^2+y^2-1+\eta yP(x)+\eta^2 Q(x)+\eta^3yS(x).
+\]
+Substitution of the three polynomial equations gives
+\[
+ \dot U=(\eta P'+\eta^3S')U+\eta^3D+O(\eta^4).
+\]
+The remainder is uniform along both flights, since it is $\eta^4$
+times a polynomial in $(x,y,\eta)$ and the flights stay in a fixed
+compact set for small $|\eta|$. At the peak $(1,\eta f(1))$ we have
+$U=O(\eta^4)$. Hence at time $s$ measured from the peak,
+variation of constants gives $U(s)=s\eta^3 D+O(\eta^4)$.
+The backward and forward crossing times are $-\pi/2+O(\eta)$ and
+$\pi/2+O(\eta)$, respectively. At each crossing
+$U=y^2-1+\eta^2Q(0)$. Subtraction yields
+$2E=-\pi\eta^3D+O(\eta^4)$, so the coefficient of $\eta^2$ in $H$
+is $-D$. On the fold, the change of $z$ is $O(\eta^2)$ and
+$W'(1)=0$. Since $W_G=1$, the change in $G$ at this order is
+$D\eta^2$. Even analyticity gives the stated remainder.
+\end{proof}
+
+\subsection{A uniform parametrization of the positive folds}
+
+We first locate the boundary where the constant term of the averaged
+polynomial vanishes. For $a<0$ take $\alpha_0=-4a/7$ and
+$\eta_0=\eps\alpha_0^3$. Scaling by $\sqrt{\alpha_0}$ gives $p=1$,
+$A=-7/4$ and $B=b/\alpha_0^2$. At $q=0$, Lemma~\ref{lem:septic-drift}
+gives $\mathcal G=-41\kappa\eta_0^2+O(\eta_0^4)$ at $B=35/48$.
+At zero strength $\mathcal G_B=-3/4$, by differentiating $W=0$
+at its stationary point. Solving $\mathcal G=0$ for $B$ gives a
+positive $B$ and a double cycle at $c=0$ for small $\eta_0>0$.
+Theorem~\ref{thm:global} identifies its parameter, giving
+\begin{equation}\label{eq:septic-edge}
+ \frac{B_*(a;\eps)}{\alpha_0^2}
+ =\frac{35}{48}-\frac{164}{3}\kappa\eta_0^2+O(\eta_0^4).
+\end{equation}
+
+Suppose $b<B_*(a;\eps)$ and $\eps M^3$ is sufficiently small.
+If $a<0$, \eqref{eq:septic-edge} gives $b<5a^2/21$ because
+$\alpha_0\le M$. If $a\ge0$, then $b<0$. In either case
+\[
+ g(z)=\tfrac{35}{64}z^3+\tfrac58az^2+\tfrac34bz
+\]
+takes a negative value on the positive axis, as is seen by minimizing
+$g(z)/z$. The minimum of $g$ on $[0,\infty)$ is attained at a unique
+$\alpha>0$. Indeed, $g(z)-g(\alpha)$ has a double root at $\alpha$
+and its value at zero is positive, so its third root is negative.
+Write it as
+\[
+ g(z)-g(\alpha)=\tfrac{35}{64}(z-\alpha)^2(z-\alpha\tau),
+ \qquad \tau<0 .
+\]
+Set $p=1/(1-\tau)\in(0,1)$. After scaling by $\sqrt\alpha$ we obtain
+\begin{equation}\label{eq:septic-scale}
+ \eta=\frac{\eps\alpha^3}{p},\qquad
+ A=\frac{pa}{\alpha}=-\frac78(3p-1),\qquad
+ B=\frac{pb}{\alpha^2}=\frac{35}{48}(3p-2),\qquad
+ G=\frac{pc}{\alpha^3}.
+\end{equation}
+These are the coefficients in \eqref{eq:septic-tilt} with $q=p-1$.
+The function $D_0(p)=\max\{|A|,\sqrt{p|B|}\}$ is strictly positive
+on $[0,1]$, and
+$\eta=\eps M^3p^2/D_0(p)^3$. Thus $\eps M^3$ controls $\eta$
+uniformly.
+
+On the closed parameter interval $0\le p\le1$, the unperturbed
+solutions all have $z=1$ and $W''(1)=35/32$. A finite cover by
+implicit function neighborhoods gives a common range of $|\eta|$
+and uniform Taylor bounds. In particular, after expansion to order
+two, the remainder divided by $\eta^4$ and its first two derivatives
+in $A,B$ are bounded on smaller neighborhoods, by joint analyticity
+and evenness.
+
+It remains to identify the local solutions with the positive
+threshold. Away from $p=1$, positivity follows uniformly from
+$G_0=35(1-p)/64$. Near $p=1$, we have $A<0$, $B>0$ and
+$\mathcal G_B<0$. At fixed $(A,p,\eta)$ there is a nearby positive
+$B'$ with $\mathcal G(A,B',p,\eta)=0$, by the implicit function
+theorem at $p=1$, $\eta=0$. Scaling back, this stationary zero gives
+$\alpha^2B'/p=B_*(a;\eps)$ by Theorem~\ref{thm:global}.
+Thus $B<B'$ and $\mathcal G>0$ here as well. By uniqueness, locally
+in the original parameters,
+\begin{equation}\label{eq:septic-return}
+ C(a,b;\eps)=\frac{\alpha^3}{p}\,
+ \mathcal G\left(\frac{pa}{\alpha},\frac{pb}{\alpha^2},
+                  p,\frac{\eps\alpha^3}{p}\right).
+\end{equation}
+In this identity the scaling constants $\alpha,p$ may be held fixed
+when differentiating, since the local fold stays positive.
+
+\subsection{Resolving the zero eigenvalue}
+
+\begin{proof}[Proof of Theorem~\ref{thm:saddle}]
+At the points \eqref{eq:septic-scale}, differentiation of
+$W=W'=0$ gives
+\[
+ D^2_{A,B}\mathcal G\big|_{\eta=0}
+ =\frac1{35}\begin{pmatrix}50&30\\30&18\end{pmatrix}.
+\]
+Its kernel is spanned by $d=(-7/8,35/24)$. Shifting $(A,B)$ by
+$\lambda d$ replaces $q=p-1$ by $q=p-1+\lambda$ in
+\eqref{eq:septic-tilt}, leaving the averaged peak at one.
+Lemma~\ref{lem:septic-drift} therefore yields, uniformly,
+\[
+ \mathcal G_{dd}=\kappa(2050p-3000)\eta^2+O(\eta^4),
+ \qquad \mathcal G_{dB}=O(\eta^2).
+\]
+Taking the determinant in the basis $(d,(0,1))$ introduces a factor
+$49/64$. By \eqref{eq:septic-return}, the factors taking the entries
+$\mathcal G_{AA},\mathcal G_{AB},\mathcal G_{BB}$ to the corresponding
+entries of $D^2C$ are $\alpha p,p,p/\alpha$. All three entries
+are positive for small $\eta$. Using $\mathcal G_{BB}=18/35+O(\eta^2)$
+we obtain
+\begin{equation}\label{eq:det-weak}
+ \det D^2C
+ =p^2\eta^2\left(\frac{2050p-3000}{1310720}+O(\eta^2)\right).
+\end{equation}
+The leading coefficient is uniformly negative on $[0,1]$.
+Also $D(p,p-1)<0$ on this closed interval, by inspection of
+\eqref{eq:drift-coeff}. Hence
+$\mathcal G_\eta=2\eta D(p,p-1)+O(\eta^3)<0$ for small positive
+$\eta$, and \eqref{eq:septic-return} gives $C_\eps<0$.
+A single $\delta$ now suffices for all five signs.
+
+Finally, at fixed $\eps>0$ take $a=0$ and $b<0$ tending to zero.
+Here $B_*(0;\eps)=0$ and $\eps M^3\to0$. The strict inequalities
+persist in a neighborhood of each sufficiently small such point.
+\end{proof}
+\subsection{The critical ray in degree nine}
+
+The same calculation decides the equality case left open by the
+leading term of \eqref{eq:edgevalue}. Here $R(z)=z^4$, $a=-A<0$,
+$\alpha=(80A/189)^{1/2}$ and $\eta=\eps\alpha^4$.
+
+\begin{corollary}\label{cor:nonic}
+As $\eta\to0^+$,
+\[
+ \frac{B_*(-A;\eps)}{\alpha^3}
+   =\frac{21}{16}-\frac{1230957}{1677721600}\eta^2+O(\eta^4).
+\]
+For every fixed $\eps>0$, on $b=\kappa_4 A^{3/2}$ there is no
+cycle at any $c>0$ for all sufficiently small $A>0$.
+\end{corollary}
+
+\begin{proof}
+Scale the coordinates by $\sqrt\alpha$ and write $B=b/\alpha^3$.
+At $c=0$, $B=21/16$ the normalized primitive and its average are
+\[
+ f=x^9-\frac{189}{80}x^5+\frac{21}{16}x^3,\qquad
+ W(z)=\frac{63}{128}z(z-1)^2(z+2).
+\]
+Here $W''(1)=189/64$ and $W_B(1)=3/4$. In the proof of
+Lemma~\ref{lem:septic-drift}, the construction of $U$ used only
+oddness of $f$ and $W(1)=0$. The two polynomials in that calculation
+are now
+\begin{align*}
+ 40P&=21x^5-9x^7-8x^9,\\
+ 25600Q&=-315+11025x^8-17640x^{10}-126x^{12}
+             +10536x^{14}-1368x^{16}-2048x^{18}.
+\end{align*}
+They give $D=-\langle fQ'+P'Q\rangle=-3692871/6710886400$.
+Thus the normalized gap at the old peak changes by
+$-D\eta^2+O(\eta^4)$. As $W'(1)=0$, the correction to $B$ along
+the stationary-zero branch is $4D\eta^2/3+O(\eta^4)$.
+The double cycle is at $B_*$ by Section~\ref{sec:foldproof}.
+Since $(21/16)\alpha^3=\kappa_4 A^{3/2}$, the stated ray lies
+strictly above this boundary for small $A>0$.
+\end{proof}
+\section{Access to the outer cycle after a release from rest}\label{sec:release}
+
+A positive fold tells us when a second attractor exists. A release
+test also depends on where the basin boundary crosses the line of
+zero velocity. We now quantify the difference between these two
+thresholds. The calibration is held fixed so that its curvature
+does not enter the calculation.
+
+Write $p=(a,b)$, fix $R,\eps$, and let $p$ vary near an interior
+point of the fold domain. Use a signed modal coordinate with a
+positive release displacement $Q$ and zero initial velocity.
+The initial state in mechanical coordinates is $(Q/L,0)$, where
+$L>0$ converts model amplitudes to physical units. Suppose that
+independent tests at constant shaft speed $\Omega$ in rpm share
+the affine law
+\[
+ c(\Omega)=c_{\rm ref}-\nu(\Omega-\Omega_{\rm ref}),\qquad \nu>0 .
+\]
+Take $L,\nu,c_{\rm ref},\Omega_{\rm ref}$ independent of $p$.
+On a common open interval with $c>0$ containing the fold speeds, set
+\[
+ \Omega_f(p)=\Omega_{\rm ref}+\frac{c_{\rm ref}-C(p;\eps)}{\nu},
+ \qquad r_*(p)=\sqrt{2t_*(p)},\qquad Q_*(p)=Lr_*(p).
+\]
+Let $\Omega_{\rm tr}(p,Q)$ be the infimum of speeds in this interval
+at which the release converges to the outer attracting simple cycle.
+
+\begin{theorem}\label{thm:release}
+Put $\xi=Q_*(p)-Q$ and $[u]_+=\max(u,0)$. Near $\xi=0$ the threshold
+satisfies
+\begin{equation}\label{eq:law}
+ \Omega_{\rm tr}=\Omega_f+\beta(p)[\xi]_+^2+O([\xi]_+^3),
+ \qquad
+ \beta(p)=\frac{r_*^2 E_{tt}}{2\nu L^2 E_c}>0 ,
+\end{equation}
+with derivatives evaluated at the fold. The threshold is locally
+$C^{1,1}$, and the two traces of its Hessian in $(a,b,Q)$ satisfy
+\begin{equation}\label{eq:jump}
+ H_+-H_-=2\beta\,\nabla\xi\,\nabla\xi^{\mathsf T},\qquad
+ \det H_+=\frac{2\beta}{\nu^2}\det D_p^2 C ,
+\end{equation}
+where $H_\pm$ denotes the limit from $\pm\xi>0$.
+\end{theorem}
+
+\begin{proof}
+A periodic orbit meets the positive half of the line $v=0$ only
+at its positive maximum. Thus the release reaches the outer simple
+cycle precisely when $\Omega>\Omega_f$ and $Q$ exceeds the inner
+peak in physical units, by Theorem~\ref{thm:global}. The inner
+peak decreases strictly as speed increases. For $Q\ge Q_*$ the
+infimum is $\Omega_f$. For $Q<Q_*$ close to $Q_*$, equality with
+the inner peak determines the infimum. At equality the release stays
+on the repelling cycle.
+
+Solve $E(r^2/2,p,c)=0$ near the fold for $c=\psi(p,r)$.
+Differentiating gives $\psi_r=0$ and
+$\psi_{rr}=-r_*^2 E_{tt}/E_c<0$ there. Therefore
+\[
+ \frac{C(p;\eps)-\psi(p,Q/L)}{\nu}=\xi^2 b_0(p,Q),
+ \qquad b_0(p,Q_*)=\beta(p),
+\]
+where $b_0$ is analytic and positive locally. The excess speed is
+exactly $[\xi]_+^2 b_0(p,Q)$. This proves \eqref{eq:law} and the
+claimed regularity. The $Q$-second derivative jumps by $2\beta$.
+Differentiating the factored formula on each side gives the first
+identity in \eqref{eq:jump}. The matrix
+$H_-=\operatorname{diag}(-D_p^2 C/\nu,0)$ has a zero last row and
+column. Expanding the rank-one update with $\xi_Q=-1$ gives the
+second identity even when $D_p^2 C$ is singular.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\footnotesize
+\begin{picture}(440,139)
+ \put(1,132){\makebox(0,0)[l]{\textbf{(a)}\quad Cycle amplitudes}}
+ \put(230,132){\makebox(0,0)[l]{\textbf{(b)}\quad Release threshold}}
+ \put(9,64){\vector(1,0){194}}
+ \put(35,6){\vector(0,1){111}}
+ \put(25,113){\makebox(0,0){$u$}}
+ \put(206,54){\makebox(0,0){$s$}}
+ \put(26,55){\makebox(0,0){$0$}}
+ {\color{linkblue}\linethickness{1.1pt}
+  \qbezier(35,64)(35,89)(184,114)
+  \put(122,86){\makebox(0,0){attracting}}}%
+ {\color{red!60!black}\linethickness{1.1pt}
+  \qbezier(35,64)(35,39)(184,14)
+  \put(122,42){\makebox(0,0){repelling}}}%
+ \put(35,64){\circle*{4}}
+ \put(237,17){\vector(1,0){192}}
+ \put(333,6){\vector(0,1){111}}
+ \put(324,113){\makebox(0,0){$s$}}
+ \put(433,9){\makebox(0,0){$u$}}
+ \put(324,9){\makebox(0,0){$0$}}
+ {\color{linkblue}\linethickness{1.2pt}
+  \qbezier(249,110)(291,17)(333,17)
+  \put(333,17){\line(1,0){84}}}%
+ \put(333,17){\circle*{4}}
+ \put(381,76){\makebox(0,0){access}}
+ \put(262,30){\makebox(0,0){decay}}
+\end{picture}
+\caption{Local coordinates $s=\Omega-\Omega_f$ and
+$u=(Q-Q_*)\sqrt{b_0(p,Q)}$ from the proof of Theorem~\ref{thm:release}.
+The two cycles satisfy $s=u^2$. A release reaches the outer simple
+cycle strictly above the graph $s=[-u]_+^2$ in panel (b).}
+\label{fig:fold}
+\end{figure}
+
+In the septic regime of Theorem~\ref{thm:saddle} the determinant
+on the active side $\xi>0$ has a negative limit. The inactive side
+is independent of the release displacement. Both conclusions concern
+independent fixed-speed tests. A speed ramp would change the
+differential equation during the transient.
+\section{Impact response of a forced two-mode rotor}\label{sec:rotor}
+
+The planar basin boundary gives an exact test for a release in an
+autonomous system. With sustained forcing, a measurable quantity is the
+largest displacement in a prescribed time window. We give bounds for
+this quantity in a synthetic example at a fixed speed of $8{,}000$ rpm.
+The parameters specify a test case for a future experiment.
+
+\subsection{Model and observable}
+
+Take uncoupled modal frequencies of $50$ and $175$ Hz. If $s$ denotes
+time in seconds, let $\tau=100\pi s$ and use primes for derivatives in
+$\tau$. The first modal displacement is $20x\,\um$ and its velocity
+is $2\pi v$ in $\mathrm{mm/s}$. Consider
+\begin{equation}\label{eq:forced-rotor}
+\begin{aligned}
+ x'&=v, & v'&=-x-D(x)v+\gamma h+f_1,\\
+ w'&=h, & h'&=-12.25w-0.35h-\gamma v+f_2,
+\end{aligned}
+\end{equation}
+where $\gamma=0.015$ and $D(x)=0.015(7x^6+5ax^4+3bx^2+c)$.
+The skew velocity coupling models gyroscopic terms and contributes
+zero net power. Setting $\gamma=f_1=f_2=0$ recovers the septic equation
+in the first mode. We take constant coefficients satisfying
+\[
+ |a+6.890625|\le0.01,\qquad |b-b_0|\le0.01,\qquad
+ |c-0.05|\le0.01 ,
+\]
+with $b_0=10.954931640625$ in A and $b_0=12$ in B.
+Both nominal models have the same linearization at rest.
+
+The loads are measurable with $|f_i|\le0.0025$ almost everywhere.
+For instance, the spin ratio is $8/3$, so synchronous loads of the form
+$0.0025(\cos\psi,\sin\psi)$ with $\psi=8\tau/3+\psi_0$ are allowed.
+This budget is restrictive. If the first load is due entirely to
+synchronous unbalance, the corresponding projected eccentricity is at
+most $20(0.0025)/(8/3)^2\,\um$, about $7$ nm.
+
+\begin{theorem}\label{thm:rotor}
+For initial state $(x,v,w,h)=(0,v_0,0,0)$, the system
+\eqref{eq:forced-rotor} has a unique forward Carath\'eodory solution.
+Write $J=2\pi|v_0|$ in $\mathrm{mm/s}$. For every $s\ge5$ seconds,
+the peak $M(s)=\max_{s\le t\le s+0.15}20|x(100\pi t)|$ in $\um$
+satisfies
+\[
+\begin{array}{ccc}
+\toprule
+\text{Model} & J\;(\mathrm{mm/s}) & M(s)\;(\um)\\
+\midrule
+\mathrm A &[10.95,11.05]&\le10\\
+\mathrm A &[11.95,12.05]&[42,44]\\
+\mathrm B &[10.95,12.05]&\le10\\
+\bottomrule
+\end{array}
+\]
+The bounds hold for either sign of $v_0$, throughout the indicated
+coefficient boxes and for every admissible load.
+\end{theorem}
+
+\subsection{Reduction to two scalar comparisons}
+
+The polynomial $D$ is bounded below. In the derivative of
+$x^2+v^2+12.25w^2+h^2$ the coupling cancels, so this derivative is
+bounded above by a constant times one plus the same energy. Local
+existence and uniqueness for the measurable loads and Gronwall's
+inequality thus give a unique global forward solution.
+
+While $|v|\le3$ from time zero, put
+$L=(h+0.175w)^2+12.219375w^2$. Then
+\[
+ L'=-0.35L+2(h+0.175w)(f_2-\gamma v)
+       \le-0.35L+0.095\sqrt L .
+\]
+Thus $L\le0.28^2$, giving $|h|<0.3$ by Cauchy--Schwarz. In particular,
+$|u|\le d=0.007$ for $u=\gamma h+f_1$. We will close this bound by
+excluding a first hit of $|v|=3$.
+
+Let $D_\pm$ denote the two corners obtained by adding $\pm0.01$ to
+all three nominal coefficients. Their weights in $D$ are nonnegative,
+so $D_-\le D\le D_+$. Start a reference solution of
+$x''=-x-g(x)x'+U$ from $(x,x')=(r,0)$, $r>d$, with
+$(g,U)=(D_\pm,\pm d)$. Write $-H_\pm(r)$ for the position of the first
+subsequent stop and $V_\pm(r)$ for the speed at $x=0$.
+All reference arcs below have $H_\pm(r)>d$.
+
+On descent let $\xi=-x$, $p=-v$ and let $P(\xi)$ be the reference
+speed on $[-r,H_\pm(r)]$. The identity
+\[
+ \frac{\dd P^2}{\dd \xi}=2[-\xi-g(-\xi)P-U]
+\]
+extends to the endpoints by continuity, so $P^2$ is continuously
+differentiable there from the interior. In actual time the difference
+$Z=p^2-P(\xi)^2$ satisfies almost everywhere
+\[
+ Z'+\frac{2D(x)p}{p+P}Z
+ =2p\big[(g(x)-D(x))P+U-u\big].
+\]
+Set the ratio to zero at joint rest. The coefficient is bounded on
+compact arcs. An integrating factor therefore preserves $p\le P$ for
+the minus sign and $p\ge P$ for the plus sign, given that order initially.
+
+In particular, a descent from rest at $x_0\le r$ cannot pass
+$-H_-(r)$, since $x_0\ge-d$ is necessary for departure and the upper
+speed vanishes at the endpoint. A descent starting at $x_0\ge r$
+cannot turn above $r>d$, and on reaching $r$ it dominates the plus
+profile until $-H_+(r)$. From $x=0$ the corresponding initial conditions
+are $p\le V_-(r)$ and $p\ge V_+(r)$. Reflection of $(x,v,u)$ gives
+the same conclusions for ascent.
+
+\subsection{Certified reference arcs}
+
+Figure~\ref{fig:arcs} shows the radius bounds used below. For a row
+of $m$ arcs take radii $r_0,\ldots,r_{m-1}$ as specified in
+\texttt{arc-check/arcs.csv}, with $r_m=r_{m-1}$. For each $i<m$,
+the minus rows certify $H_-(r_i)<r_{i+1}$ and the plus row certifies
+$H_+(r_i)>r_{i+1}$. The last arc therefore gives a bound that can be
+used repeatedly. The speed column refers to the first arc, in
+$\mathrm{mm/s}$.
+\[
+\begin{array}{lcccrr}
+\toprule
+\text{Row} & U & r_0\ \to\ r_m & 2\pi V_\pm(r_0) & m & \text{Steps}\\
+\midrule
+\texttt{outerA}&-d&2.200\to2.200&>12.5 &1 &203\\
+\texttt{lowerA}&+d&1.880\to2.100&<11.9 &15&3022\\
+\texttt{smallA}&-d&1.758\to0.500&>11.05&35&7061\\
+\texttt{smallB}&-d&2.200\to0.500&>12.5 &25&5051\\
+\bottomrule
+\end{array}
+\]
+Each arc has speed strictly below $3$. The radii can be read as the
+absolute values of the signed start and target integers divided by
+$10^8$. The crossing speeds and stop radii have integer bounds divided
+by $2^{160}$. For example, on the first \texttt{smallA} arc these give
+$V_->1.75996$ and $H_-<1.75685$, so $2\pi V_->11.05$ and
+$H_-<1.7569=r_1$. The smallest certified gap between a stop radius
+and its target in the table exceeds $6\cdot10^{-7}$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\footnotesize
+\begin{picture}(438,158)
+\put(4,151){\makebox(0,0)[l]{Reference radius $20r_i$ ($\um$)}}
+\put(32,19){\line(0,1){120}}
+\put(32,19){\line(1,0){332}}
+\put(196,0){\makebox(0,0){Comparison index $i$}}%
+\put(32.0,16){\line(0,1){3}}\put(32.0,10){\makebox(0,0){0}}%
+\put(79.0,16){\line(0,1){3}}\put(79.0,10){\makebox(0,0){5}}%
+\put(126.0,16){\line(0,1){3}}\put(126.0,10){\makebox(0,0){10}}%
+\put(173.0,16){\line(0,1){3}}\put(173.0,10){\makebox(0,0){15}}%
+\put(220.0,16){\line(0,1){3}}\put(220.0,10){\makebox(0,0){20}}%
+\put(267.0,16){\line(0,1){3}}\put(267.0,10){\makebox(0,0){25}}%
+\put(314.0,16){\line(0,1){3}}\put(314.0,10){\makebox(0,0){30}}%
+\put(361.0,16){\line(0,1){3}}\put(361.0,10){\makebox(0,0){35}}%
+\put(22,27.00){\makebox(0,0){10}}{\color{black!22}\put(32,27.00){\line(1,0){332}}}%
+\put(22,58.50){\makebox(0,0){20}}{\color{black!22}\put(32,58.50){\line(1,0){332}}}%
+\put(22,90.00){\makebox(0,0){30}}{\color{black!22}\put(32,90.00){\line(1,0){332}}}%
+\put(22,121.50){\makebox(0,0){40}}{\color{black!22}\put(32,121.50){\line(1,0){332}}}%
+\put(22,134.10){\makebox(0,0){44}}{\color{black!22}\put(32,134.10){\line(1,0){332}}}%
+{\color{black!70}\linethickness{0.8pt}%
+\qbezier(32.00,134.10)(36.70,134.10)(41.40,134.10)%
+\put(32.00,134.10){\circle*{2.8}}%
+\put(41.40,134.10){\circle*{2.8}}%
+\put(45,134.10){\line(1,0){2}}%
+\put(51,134.10){\line(1,0){2}}%
+\put(57,134.10){\line(1,0){2}}%
+\put(63,134.10){\line(1,0){2}}%
+\put(69,134.10){\line(1,0){2}}%
+\put(75,134.10){\line(1,0){2}}%
+\put(81,134.10){\line(1,0){2}}%
+\put(87,134.10){\line(1,0){2}}%
+\put(93,134.10){\line(1,0){2}}%
+\put(99,134.10){\line(1,0){2}}%
+\put(105,134.10){\line(1,0){2}}%
+\put(111,134.10){\line(1,0){2}}%
+\put(117,134.10){\line(1,0){2}}%
+\put(123,134.10){\line(1,0){2}}%
+\put(129,134.10){\line(1,0){2}}%
+\put(135,134.10){\line(1,0){2}}%
+\put(141,134.10){\line(1,0){2}}%
+\put(147,134.10){\line(1,0){2}}%
+\put(153,134.10){\line(1,0){2}}%
+\put(159,134.10){\line(1,0){2}}%
+\put(165,134.10){\line(1,0){2}}%
+\put(171,134.10){\line(1,0){2}}%
+\put(177,134.10){\line(1,0){2}}%
+\put(183,134.10){\line(1,0){2}}%
+\put(189,134.10){\line(1,0){2}}%
+\put(195,134.10){\line(1,0){2}}%
+\put(201,134.10){\line(1,0){2}}%
+\put(207,134.10){\line(1,0){2}}%
+\put(213,134.10){\line(1,0){2}}%
+\put(219,134.10){\line(1,0){2}}%
+\put(225,134.10){\line(1,0){2}}%
+\put(231,134.10){\line(1,0){2}}%
+\put(237,134.10){\line(1,0){2}}%
+\put(243,134.10){\line(1,0){2}}%
+\put(249,134.10){\line(1,0){2}}%
+\put(255,134.10){\line(1,0){2}}%
+\put(261,134.10){\line(1,0){2}}%
+\put(267,134.10){\line(1,0){2}}%
+\put(273,134.10){\line(1,0){2}}%
+\put(279,134.10){\line(1,0){2}}%
+\put(285,134.10){\line(1,0){2}}%
+\put(291,134.10){\line(1,0){2}}%
+\put(297,134.10){\line(1,0){2}}%
+\put(303,134.10){\line(1,0){2}}%
+\put(309,134.10){\line(1,0){2}}%
+\put(315,134.10){\line(1,0){2}}%
+\put(321,134.10){\line(1,0){2}}%
+\put(327,134.10){\line(1,0){2}}%
+\put(333,134.10){\line(1,0){2}}%
+\put(339,134.10){\line(1,0){2}}%
+\put(345,134.10){\line(1,0){2}}%
+\put(351,134.10){\line(1,0){2}}%
+\put(357,134.10){\line(1,0){2}}%
+\put(371,135){\makebox(0,0)[l]{\texttt{outerA}}}}%
+{\color{red!60!black}\linethickness{0.8pt}%
+\qbezier(32.00,113.94)(36.70,114.15)(41.40,114.36)%
+\qbezier(41.40,114.36)(46.10,114.64)(50.80,114.92)%
+\qbezier(50.80,114.92)(55.50,115.28)(60.20,115.64)%
+\qbezier(60.20,115.64)(64.90,116.10)(69.60,116.57)%
+\qbezier(69.60,116.57)(74.30,117.14)(79.00,117.72)%
+\qbezier(79.00,117.72)(83.70,118.41)(88.40,119.09)%
+\qbezier(88.40,119.09)(93.10,119.87)(97.80,120.64)%
+\qbezier(97.80,120.64)(102.50,121.46)(107.20,122.27)%
+\qbezier(107.20,122.27)(111.90,123.05)(116.60,123.84)%
+\qbezier(116.60,123.84)(121.30,124.52)(126.00,125.21)%
+\qbezier(126.00,125.21)(130.70,125.76)(135.40,126.31)%
+\qbezier(135.40,126.31)(140.10,126.71)(144.80,127.11)%
+\qbezier(144.80,127.11)(149.50,127.38)(154.20,127.66)%
+\qbezier(154.20,127.66)(158.90,127.73)(163.60,127.80)%
+\qbezier(163.60,127.80)(168.30,127.80)(173.00,127.80)%
+\put(32.00,113.94){\circle*{2.8}}%
+\put(41.40,114.36){\circle*{2.8}}%
+\put(50.80,114.92){\circle*{2.8}}%
+\put(60.20,115.64){\circle*{2.8}}%
+\put(69.60,116.57){\circle*{2.8}}%
+\put(79.00,117.72){\circle*{2.8}}%
+\put(88.40,119.09){\circle*{2.8}}%
+\put(97.80,120.64){\circle*{2.8}}%
+\put(107.20,122.27){\circle*{2.8}}%
+\put(116.60,123.84){\circle*{2.8}}%
+\put(126.00,125.21){\circle*{2.8}}%
+\put(135.40,126.31){\circle*{2.8}}%
+\put(144.80,127.11){\circle*{2.8}}%
+\put(154.20,127.66){\circle*{2.8}}%
+\put(163.60,127.80){\circle*{2.8}}%
+\put(173.00,127.80){\circle*{2.8}}%
+\put(177,127.80){\line(1,0){2}}%
+\put(183,127.80){\line(1,0){2}}%
+\put(189,127.80){\line(1,0){2}}%
+\put(195,127.80){\line(1,0){2}}%
+\put(201,127.80){\line(1,0){2}}%
+\put(207,127.80){\line(1,0){2}}%
+\put(213,127.80){\line(1,0){2}}%
+\put(219,127.80){\line(1,0){2}}%
+\put(225,127.80){\line(1,0){2}}%
+\put(231,127.80){\line(1,0){2}}%
+\put(237,127.80){\line(1,0){2}}%
+\put(243,127.80){\line(1,0){2}}%
+\put(249,127.80){\line(1,0){2}}%
+\put(255,127.80){\line(1,0){2}}%
+\put(261,127.80){\line(1,0){2}}%
+\put(267,127.80){\line(1,0){2}}%
+\put(273,127.80){\line(1,0){2}}%
+\put(279,127.80){\line(1,0){2}}%
+\put(285,127.80){\line(1,0){2}}%
+\put(291,127.80){\line(1,0){2}}%
+\put(297,127.80){\line(1,0){2}}%
+\put(303,127.80){\line(1,0){2}}%
+\put(309,127.80){\line(1,0){2}}%
+\put(315,127.80){\line(1,0){2}}%
+\put(321,127.80){\line(1,0){2}}%
+\put(327,127.80){\line(1,0){2}}%
+\put(333,127.80){\line(1,0){2}}%
+\put(339,127.80){\line(1,0){2}}%
+\put(345,127.80){\line(1,0){2}}%
+\put(351,127.80){\line(1,0){2}}%
+\put(357,127.80){\line(1,0){2}}%
+\put(371,124){\makebox(0,0)[l]{\texttt{lowerA}}}}%
+{\color{linkblue}\linethickness{0.8pt}%
+\qbezier(32.00,106.25)(36.70,106.22)(41.40,106.18)%
+\qbezier(41.40,106.18)(46.10,106.13)(50.80,106.08)%
+\qbezier(50.80,106.08)(55.50,106.01)(60.20,105.93)%
+\qbezier(60.20,105.93)(64.90,105.82)(69.60,105.71)%
+\qbezier(69.60,105.71)(74.30,105.54)(79.00,105.37)%
+\qbezier(79.00,105.37)(83.70,105.11)(88.40,104.86)%
+\qbezier(88.40,104.86)(93.10,104.49)(97.80,104.11)%
+\qbezier(97.80,104.11)(102.50,103.56)(107.20,103.00)%
+\qbezier(107.20,103.00)(111.90,102.18)(116.60,101.37)%
+\qbezier(116.60,101.37)(121.30,100.17)(126.00,98.97)%
+\qbezier(126.00,98.97)(130.70,97.26)(135.40,95.56)%
+\qbezier(135.40,95.56)(140.10,93.22)(144.80,90.88)%
+\qbezier(144.80,90.88)(149.50,87.90)(154.20,84.92)%
+\qbezier(154.20,84.92)(158.90,81.46)(163.60,78.00)%
+\qbezier(163.60,78.00)(168.30,74.38)(173.00,70.76)%
+\qbezier(173.00,70.76)(177.70,67.32)(182.40,63.87)%
+\qbezier(182.40,63.87)(187.10,60.82)(191.80,57.78)%
+\qbezier(191.80,57.78)(196.50,55.18)(201.20,52.59)%
+\qbezier(201.20,52.59)(205.90,50.43)(210.60,48.28)%
+\qbezier(210.60,48.28)(215.30,46.49)(220.00,44.70)%
+\qbezier(220.00,44.70)(224.70,43.21)(229.40,41.73)%
+\qbezier(229.40,41.73)(234.10,40.49)(238.80,39.25)%
+\qbezier(238.80,39.25)(243.50,38.20)(248.20,37.16)%
+\qbezier(248.20,37.16)(252.90,36.28)(257.60,35.39)%
+\qbezier(257.60,35.39)(262.30,34.64)(267.00,33.89)%
+\qbezier(267.00,33.89)(271.70,33.24)(276.40,32.59)%
+\qbezier(276.40,32.59)(281.10,32.03)(285.80,31.47)%
+\qbezier(285.80,31.47)(290.50,30.98)(295.20,30.49)%
+\qbezier(295.20,30.49)(299.90,30.06)(304.60,29.64)%
+\qbezier(304.60,29.64)(309.30,29.26)(314.00,28.89)%
+\qbezier(314.00,28.89)(318.70,28.56)(323.40,28.23)%
+\qbezier(323.40,28.23)(328.10,27.94)(332.80,27.64)%
+\qbezier(332.80,27.64)(337.50,27.38)(342.20,27.13)%
+\qbezier(342.20,27.13)(346.90,27.06)(351.60,27.00)%
+\qbezier(351.60,27.00)(356.30,27.00)(361.00,27.00)%
+\put(32.00,106.25){\circle*{2.8}}%
+\put(41.40,106.18){\circle*{2.8}}%
+\put(50.80,106.08){\circle*{2.8}}%
+\put(60.20,105.93){\circle*{2.8}}%
+\put(69.60,105.71){\circle*{2.8}}%
+\put(79.00,105.37){\circle*{2.8}}%
+\put(88.40,104.86){\circle*{2.8}}%
+\put(97.80,104.11){\circle*{2.8}}%
+\put(107.20,103.00){\circle*{2.8}}%
+\put(116.60,101.37){\circle*{2.8}}%
+\put(126.00,98.97){\circle*{2.8}}%
+\put(135.40,95.56){\circle*{2.8}}%
+\put(144.80,90.88){\circle*{2.8}}%
+\put(154.20,84.92){\circle*{2.8}}%
+\put(163.60,78.00){\circle*{2.8}}%
+\put(173.00,70.76){\circle*{2.8}}%
+\put(182.40,63.87){\circle*{2.8}}%
+\put(191.80,57.78){\circle*{2.8}}%
+\put(201.20,52.59){\circle*{2.8}}%
+\put(210.60,48.28){\circle*{2.8}}%
+\put(220.00,44.70){\circle*{2.8}}%
+\put(229.40,41.73){\circle*{2.8}}%
+\put(238.80,39.25){\circle*{2.8}}%
+\put(248.20,37.16){\circle*{2.8}}%
+\put(257.60,35.39){\circle*{2.8}}%
+\put(267.00,33.89){\circle*{2.8}}%
+\put(276.40,32.59){\circle*{2.8}}%
+\put(285.80,31.47){\circle*{2.8}}%
+\put(295.20,30.49){\circle*{2.8}}%
+\put(304.60,29.64){\circle*{2.8}}%
+\put(314.00,28.89){\circle*{2.8}}%
+\put(323.40,28.23){\circle*{2.8}}%
+\put(332.80,27.64){\circle*{2.8}}%
+\put(342.20,27.13){\circle*{2.8}}%
+\put(351.60,27.00){\circle*{2.8}}%
+\put(361.00,27.00){\circle*{2.8}}%
+\put(278,41){\makebox(0,0)[l]{\texttt{smallA}}}}%
+{\color{teal!75!black}\linethickness{0.8pt}%
+\qbezier(32.00,134.10)(36.70,129.41)(41.40,124.72)%
+\qbezier(41.40,124.72)(46.10,122.03)(50.80,119.35)%
+\qbezier(50.80,119.35)(55.50,116.92)(60.20,114.49)%
+\qbezier(60.20,114.49)(64.90,111.83)(69.60,109.16)%
+\qbezier(69.60,109.16)(74.30,105.94)(79.00,102.71)%
+\qbezier(79.00,102.71)(83.70,98.72)(88.40,94.72)%
+\qbezier(88.40,94.72)(93.10,90.04)(97.80,85.36)%
+\qbezier(97.80,85.36)(102.50,80.45)(107.20,75.54)%
+\qbezier(107.20,75.54)(111.90,70.98)(116.60,66.43)%
+\qbezier(116.60,66.43)(121.30,62.56)(126.00,58.70)%
+\qbezier(126.00,58.70)(130.70,55.57)(135.40,52.44)%
+\qbezier(135.40,52.44)(140.10,49.95)(144.80,47.46)%
+\qbezier(144.80,47.46)(149.50,45.48)(154.20,43.49)%
+\qbezier(154.20,43.49)(158.90,41.90)(163.60,40.30)%
+\qbezier(163.60,40.30)(168.30,39.00)(173.00,37.70)%
+\qbezier(173.00,37.70)(177.70,36.62)(182.40,35.55)%
+\qbezier(182.40,35.55)(187.10,34.65)(191.80,33.76)%
+\qbezier(191.80,33.76)(196.50,33.01)(201.20,32.25)%
+\qbezier(201.20,32.25)(205.90,31.61)(210.60,30.97)%
+\qbezier(210.60,30.97)(215.30,30.42)(220.00,29.87)%
+\qbezier(220.00,29.87)(224.70,29.40)(229.40,28.93)%
+\qbezier(229.40,28.93)(234.10,28.52)(238.80,28.10)%
+\qbezier(238.80,28.10)(243.50,27.74)(248.20,27.38)%
+\qbezier(248.20,27.38)(252.90,27.19)(257.60,27.00)%
+\qbezier(257.60,27.00)(262.30,27.00)(267.00,27.00)%
+\put(32.00,134.10){\circle*{2.8}}%
+\put(41.40,124.72){\circle*{2.8}}%
+\put(50.80,119.35){\circle*{2.8}}%
+\put(60.20,114.49){\circle*{2.8}}%
+\put(69.60,109.16){\circle*{2.8}}%
+\put(79.00,102.71){\circle*{2.8}}%
+\put(88.40,94.72){\circle*{2.8}}%
+\put(97.80,85.36){\circle*{2.8}}%
+\put(107.20,75.54){\circle*{2.8}}%
+\put(116.60,66.43){\circle*{2.8}}%
+\put(126.00,58.70){\circle*{2.8}}%
+\put(135.40,52.44){\circle*{2.8}}%
+\put(144.80,47.46){\circle*{2.8}}%
+\put(154.20,43.49){\circle*{2.8}}%
+\put(163.60,40.30){\circle*{2.8}}%
+\put(173.00,37.70){\circle*{2.8}}%
+\put(182.40,35.55){\circle*{2.8}}%
+\put(191.80,33.76){\circle*{2.8}}%
+\put(201.20,32.25){\circle*{2.8}}%
+\put(210.60,30.97){\circle*{2.8}}%
+\put(220.00,29.87){\circle*{2.8}}%
+\put(229.40,28.93){\circle*{2.8}}%
+\put(238.80,28.10){\circle*{2.8}}%
+\put(248.20,27.38){\circle*{2.8}}%
+\put(257.60,27.00){\circle*{2.8}}%
+\put(267.00,27.00){\circle*{2.8}}%
+\put(271,27.00){\line(1,0){2}}%
+\put(277,27.00){\line(1,0){2}}%
+\put(283,27.00){\line(1,0){2}}%
+\put(289,27.00){\line(1,0){2}}%
+\put(295,27.00){\line(1,0){2}}%
+\put(301,27.00){\line(1,0){2}}%
+\put(307,27.00){\line(1,0){2}}%
+\put(313,27.00){\line(1,0){2}}%
+\put(319,27.00){\line(1,0){2}}%
+\put(325,27.00){\line(1,0){2}}%
+\put(331,27.00){\line(1,0){2}}%
+\put(337,27.00){\line(1,0){2}}%
+\put(343,27.00){\line(1,0){2}}%
+\put(349,27.00){\line(1,0){2}}%
+\put(355,27.00){\line(1,0){2}}%
+\put(86,49){\makebox(0,0)[l]{\texttt{smallB}}}}%
+\end{picture}
+\caption{Radius bounds for successive comparisons. Each point is a
+prescribed bound, in physical units, for one reference excursion.
+Dotted continuations indicate bounds that can be reused. The two
+decreasing sequences end at the same radius. The index counts
+comparisons and carries no time scale.}
+\label{fig:arcs}
+\end{figure}
+
+Here are the checks behind the data. Work in $(x,v)$ with step
+$\Delta=1/64$ and outward rounding on the grid $2^{-160}\mathbb Z$.
+For a starting box $I$ and reference vector field $G$, a coarse box
+$B$ satisfies $I+[0,\Delta]G(B)\subset\operatorname{int} B$,
+excluding a first exit. Starting from $Z_0=I$, polynomial convolution
+gives interval Taylor coefficients by
+\[
+ (j+1)Z_{j+1}=[t^j]\,G\left(\sum_{k=0}^j Z_k t^k\right).
+\]
+Use orders zero through fourteen at $I$ and enclose the coefficient
+of order fifteen starting from $B$ for the Taylor remainder. Evaluation
+at $\Delta$ encloses the next initial state. Evaluation on
+$[0,\Delta]$ encloses the step and hence its acceleration.
+
+The first step has negative acceleration. On every intermediate step
+the endpoint velocities are negative and either the velocity enclosure
+is negative or the acceleration has a strict sign. On the last step
+positive acceleration and opposite endpoint velocity signs certify the
+first stop. The intervening downward crossing of $x=0$ is unique.
+At each event the two ends of a narrower time interval have opposite
+signs for the vanishing coordinate. Evaluating the other coordinate on
+that entire interval bounds the event value. The supplied integer
+record and the theorem \texttt{Rotor.Join.all\_verified} cover all
+$15{,}337$ steps of the $76$ arcs.
+
+\subsection{Confinement and the observation time}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:rotor}]
+Up to a putative first hit of $|x|=2.2$ or $|v|=3$ the bound on $u$
+holds. Use the first minus arc from $2.2$ for the relevant model.
+It dominates the initial speed at the axis since $J\le12.05$,
+and it bounds every later monotone segment starting from rest in
+the strip. This excludes a first hit of either bound. More precisely,
+at any time with $v\ne0$ the comparison starts at time zero or the
+last zero of $v$. At a position hit with $v=0$, acceleration would
+point strictly inward nearby, giving a final outward segment to which
+the same comparison applies. Thus $|x|<2.2$ and $|v|<3$ for all time.
+
+Throughout this strip $|D|\le2.6$, and $D>0$ on $|x|\le0.5$.
+Indeed, with $z=x^2\le4.84$ the coefficient bounds give
+\[
+ (z-3)^2(7z+7.495)+14.77z-67.415
+ \le D/0.015 \le -0.52z^2+36.03z+0.06 .
+\]
+For $z\le0.25$ use the lower bound $0.04+z(32.8-34.505z)$.
+
+Call $x^2+v^2\le0.23$ capture. After capture, the remainder of the
+current monotone segment cannot hit $|x|=0.5$, since
+$(x^2+v^2)'=-2Dv^2+2uv$ gives $x^2+v^2\le0.23+2d<0.25$ up to
+such a hit. From rest anywhere in $|x|\le0.5$ the final minus arc
+from $0.5$ prevents escape, by the same last-zero argument.
+This reasoning allows arbitrarily many small turns after capture.
+
+We bound the duration of each monotone segment before capture.
+Reflect coordinates if necessary to write $X'=p\ge0$,
+$p'=-X-D(X)p+U$ with $|U|\le d$. The function
+\[
+ T=5X+\frac{0.9X}{p+0.3}
+\]
+satisfies $|T|\le17.6$ and $T'\ge1$ almost everywhere.
+To check the latter, set $m=2.6p+d$. Then
+\[
+ (p+0.3)^2(T'-1)\ge (5p-1)(p+0.3)^2+
+ 0.9\big[p(p+0.3)+X^2-m|X|\big].
+\]
+For $p\le0.2$ use $|X|\le X^2+1/4$ and $X^2\ge0.23-p^2$.
+The result is at least $7.34p^3+2.0063p^2-1.0032p+0.113976>0$,
+using $p^3\ge0.03p-0.002$. For $p\ge0.2$ use
+$X^2-m|X|\ge-m^2/4$, giving
+$5p^3+1.379p^2+0.11181p-0.090011025>0$.
+Each segment thus ends in a turn or capture within $35.2$ time units.
+At rest before capture, $|x|>d$ forces departure towards the origin.
+
+For A in the lower impact band and B in the entire stated band, use
+the minus comparisons of \texttt{smallA} and \texttt{smallB}.
+Either capture occurs or successive turns have absolute positions
+bounded by the successive target radii. A first stop on descent must
+have $x\le d$ by the sign of the acceleration near rest, and the
+opposite bound follows from the reference profile. Thus the conclusion
+also holds for a stop before the axis. From the terminal radius $0.5$
+the displacement remains at most $10\,\um$.
+
+For A in the higher band use \texttt{lowerA}. Capture cannot interrupt
+a plus comparison. On $|\xi|\le0.5$ its reference profile satisfies
+\[
+ \frac{\dd}{\dd\xi}\big(\xi^2+P^2\big)=-2D_+(-\xi)P-2d<0 ,
+\]
+so $\xi^2+P^2\ge0.25$ by evaluation at $0.5$. Outside this strip the
+displacement alone precludes capture. Hence the turns alternate,
+reach $|x|\ge2.1$ and retain this bound at all subsequent turns.
+Their separation in position and the speed bound exclude finite
+accumulation.
+
+Even allowing one extra initial segment, each chain reaches its
+terminal bound in at most $36\cdot35.2/(100\pi)<5$ seconds.
+In the large response the time between turns is bounded by
+$35.2/(100\pi)<0.15$ seconds. Every stated window therefore
+contains a displacement peak of at least $42\,\um$, and the strip
+bound gives the upper limit of $44\,\um$.
+\end{proof}
+
+The role of the nonlinear coefficient is particularly clear without
+forcing. In box B one has $b>a^2/4$ and hence $xF(x)>0$ for $x\ne0$.
+Even with the gyroscopic coupling retained, put
+$Y=v+0.015 F(x)-\gamma w$ and $Z=h+0.35w+\gamma x$. Then
+\[
+ (x^2+Y^2+w^2+Z^2/12.25)'=-0.03xF(x)-0.7w^2 .
+\]
+Sublevel sets are compact and only the origin can remain in the
+zero-derivative set. Thus all unforced solutions in B decay to rest.
+
+An impact at $12\,\mathrm{mm/s}$ distinguishes the two nominal laws
+despite equal linear damping. A corresponding test would require
+an independently calibrated modal displacement, a check of the
+post-impact state in both modes and a bound on the residual loads.
+The result leaves the intermediate impact band of A open and makes
+no periodicity assumption on the response. A change in $b$ represents
+a hypothetical change in dissipation after treatment. A material
+repair mechanism would require independent evidence.
+\section*{Scope of verification and reproducibility}
+The accompanying files contain Lean sources, the integer reference
+arcs and scripts for the coefficient calculations. The formalization
+uses Lean 4.34.0-rc2 with a pinned Mathlib revision. Principal entries
+are listed below. The labels in the code follow the original working
+notes.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declaration \\
+\midrule
+Global fold diagram & \texttt{Rotor.DGlobal.global\_diagram}\\
+Forward orbits and basins & \texttt{Rotor.DGlobal.physical\_frontier}\\
+Normalized moment inequalities & \texttt{Rotor.MGrad.appendix\_D2}\\
+Boundary regularity and expansion & \texttt{Rotor.WLead.appendix\_D3}, \texttt{refined\_D3}\\
+Three simple cycles & \texttt{Rotor.WLead.analytic\_three}\\
+Weak septic saddle & \texttt{Rotor.Joint.theorem\_seven}\\
+Reference arcs and forced response & \texttt{Rotor.Join.all\_verified}\\
+\bottomrule
+\end{tabular}
+\end{center}
+These declarations cover selected mathematical statements. The
+strict comparison and convergence of the two sequences of moment
+bounds, the degree-nine correction in Corollary~\ref{cor:nonic}
+and the full release argument in Theorem~\ref{thm:release} are proved
+here on paper. The degree-nine coefficient can also be checked by
+rational arithmetic with \texttt{check\_nonics.py}. The rotor
+coefficients and loads define a synthetic model. No experimental
+measurements enter the proof.
+
+\section*{Author contributions}
+The author formulated the mathematical problem from questions about
+self-excited vibration in rotating machinery and identified its connection
+with the second part of Hilbert's sixteenth problem. The author set the
+research direction, proposed methods of analysis and posed the key
+questions at successive stages of the research. These concerned the
+uniqueness of the fold at arbitrary damping strength, the location of
+the unstable cycle and whether a return to normal vibration levels
+after repair rules out large oscillations. The author also specified
+the engineering setting and the quantities to be measured in the rotor
+example.
+
+\section*{Use of AI tools}
+AI tools assisted with developing and checking mathematical arguments,
+carrying out symbolic and interval calculations, writing and testing
+the Lean formalizations, and drafting and revising the manuscript.
+The author takes responsibility for the content of the paper.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+
+\bibitem{CCT}
+C.~Cao, H.~Chen and Y.~Tang,
+New criteria for upper bounds on the number of limit cycles in
+Li\'enard systems,
+\href{https://arxiv.org/abs/2610.30417v2}{arXiv:2610.30417v2} (2026).
+
+\bibitem{CHX}
+H.~Chen, M.~Han and Y.~Xia,
+\href{https://doi.org/10.1016/j.jmaa.2018.08.050}{Limit cycles of a
+Li\'enard system with symmetry allowing for discontinuity},
+\emph{J. Math. Anal. Appl.} \textbf{468} (2018), 799--816.
+
+\bibitem{CTZ}
+H.~Chen, Y.~Tang and W.~Zhang,
+\href{https://doi.org/10.1017/prm.2024.21}{Limit cycles in a rotated
+family of generalized Li\'enard systems allowing for finitely many
+switching lines}, \emph{Proc. Roy. Soc. Edinburgh Sect. A}
+\textbf{155} (2025), 2121--2149.
+
+\bibitem{DMD}
+P.~De Maesschalck and F.~Dumortier,
+\href{https://doi.org/10.1016/j.jde.2010.12.003}{Classical Li\'enard
+equations of degree $n\geq 6$ can have $\lfloor(n-1)/2\rfloor+2$
+limit cycles}, \emph{J. Differential Equations}
+\textbf{250} (2011), 2162--2176.
+
+\bibitem{T2}
+K.~Feng,
+A sharp bound on limit cycles of odd septic Li\'enard systems,
+\href{https://arxiv.org/abs/2612.20601v1}{arXiv:2612.20601v1} (2026).
+
+\bibitem{Gasull}
+A.~Gasull,
+\href{https://doi.org/10.1007/s40863-024-00471-2}{From Abel's
+differential equations to Hilbert's 16th problem},
+\emph{S\~ao Paulo J. Math. Sci.} \textbf{18} (2024), 1342--1379.
+
+\bibitem{GGG}
+A.~Gasull, H.~Giacomini and M.~Grau,
+Proving the existence of numerically detected planar limit cycles,
+\href{https://arxiv.org/abs/1602.00113}{arXiv:1602.00113} (2016).
+
+\bibitem{H25}
+G.~Habib,
+\href{https://doi.org/10.1007/s11071-025-10989-5}{Unstable limit cycle
+estimation from small perturbations: a minimal-data-driven approach},
+\emph{Nonlinear Dynam.} \textbf{113} (2025), 15725--15740.
+
+\bibitem{Lasserre}
+J.~B.~Lasserre,
+\href{https://doi.org/10.1090/S0002-9939-2011-10865-7}{Bounding the
+support of a measure from its marginal moments},
+\emph{Proc. Amer. Math. Soc.} \textbf{139} (2011), 3375--3382.
+
+\bibitem{LMP}
+A.~Lins, W.~de Melo and C.~C.~Pugh,
+\href{https://doi.org/10.1007/BFb0085364}{On Li\'enard's equation},
+in \emph{Geometry and Topology}, Lecture Notes in Math. \textbf{597},
+Springer, Berlin, 1977, 335--357.
+
+\bibitem{LR}
+R.~L\'opez-Ruiz and J.~L.~L\'opez,
+\href{https://doi.org/10.1142/S0218127400000694}{Bifurcation curves
+of limit cycles in some Li\'enard systems},
+\emph{Internat. J. Bifur. Chaos Appl. Sci. Engrg.}
+\textbf{10} (2000), 971--980.
+
+\bibitem{Rychkov}
+G.~S.~Rychkov,
+\href{https://www.mathnet.ru/eng/de2400}{The maximal number of limit
+cycles of the system $\dot y=-x$, $\dot x=y-\sum_{i=0}^2 a_i x^{2i+1}$
+is equal to two}, \emph{Differ. Uravn.} \textbf{11} (1975), 390--391
+(in Russian).
+
+\bibitem{Crespo}
+R.~S\'anchez Crespo, A.~D.~Shaw, M.~I.~Friswell and A.~R.~Champneys,
+\href{https://doi.org/10.1016/j.ymssp.2020.106904}{Experimental
+characterisation of asynchronous partially contacting motion in a
+multiple-degree-of-freedom rotor system},
+\emph{Mech. Syst. Signal Process.} \textbf{145} (2020), 106904.
+
+\bibitem{Zhang}
+Z.~Zhang,
+\href{https://doi.org/10.12386/A1981sxxb0074}{On the existence of
+exactly two limit cycles for the Li\'enard equation},
+\emph{Acta Math. Sinica} \textbf{24} (1981), 710--716 (in Chinese).
+
+\end{thebibliography}
+\end{document}

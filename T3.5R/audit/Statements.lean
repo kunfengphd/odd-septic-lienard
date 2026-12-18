@@ -1,0 +1,30 @@
+import T35OddAudit
+open Rotor.OddOrbit
+#check Rotor.OddOrbit.main
+#check Rotor.OddOrbit.original_orbit
+#print Rotor.OddOrbit.equation
+#print Rotor.OddOrbit.transformed
+#print Rotor.OddOrbit.Admissible
+#print Rotor.OddOrbit.Orbit
+#print Rotor.OddOrbit.IsLimitCycle
+#print Rotor.OddOrbit.multiplicity
+#print Rotor.OddOrbit.Δ
+#print Septic.ReturnMap.displacement
+#print Rotor.OddOrbit.Right
+#print Rotor.OddOrbit.FirstReturn
+#print Rotor.OddOrbit.cycleMarks
+#check Rotor.OddOrbit.physical_multiplicity
+#check Rotor.OddOrbit.global_cycles
+#check Rotor.OddOrbit.Admissible.no_cycles
+#check Rotor.OddOrbit.nonpositive_crest_cycles
+#check Rotor.OddRotate.transverse
+#check Rotor.OddRotate.max_graph
+#check Rotor.OddRotate.positive_fold
+#check Rotor.OddRoots.all_cases
+#check Rotor.OddRoots.origin_order
+#check Rotor.OddRoots.flat_crossing
+#check Rotor.OddRoots.fifth_example
+#check Rotor.OddRoots.fifth_coordinates
+#check Rotor.OddOrbit.degree_eleven
+#print axioms Rotor.OddOrbit.main
+#print axioms Rotor.OddRotate.positive_fold

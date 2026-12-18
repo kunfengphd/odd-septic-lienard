@@ -1,0 +1,32 @@
+{
+  "theory": [
+    "T35GlobalAudit",
+    "T35BasinsAudit",
+    "T35ExpansionAudit",
+    "T35ExpansionStatements"
+  ],
+  "roots": [
+    "T35GlobalAudit",
+    "T35BasinsAudit",
+    "T35EngAudit",
+    "T35NumbersAudit",
+    "T35JoinAudit",
+    "CertRecheck",
+    "JoinVerified",
+    "JoinAll",
+    "FrontierStatements",
+    "T35ExpansionAudit",
+    "T35ExpansionStatements"
+  ],
+  "scope": "T3.5R expansion, partial manuscript coverage",
+  "local_dependency_closure": 423,
+  "new_proof_files": 125,
+  "new_audit_files": 2,
+  "all_sources": 469,
+  "new_public_theorems": 638,
+  "replayed": 226,
+  "entries": 5245,
+  "arcs": 76,
+  "steps": 15337,
+  "historical_numerical_certificate": true
+}
