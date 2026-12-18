@@ -3,7 +3,15 @@
     "T35GlobalAudit",
     "T35BasinsAudit",
     "T35ExpansionAudit",
-    "T35ExpansionStatements"
+    "T35ExpansionStatements",
+    "MomentExtraAudit",
+    "NonicExtraAudit",
+    "ReleaseExtraAudit",
+    "PeakExtraAudit",
+    "JointExtra",
+    "EndExtraAudit",
+    "ReleaseExtraImpact",
+    "FoldExtraAudit"
   ],
   "roots": [
     "T35GlobalAudit",
@@ -16,17 +24,58 @@
     "JoinAll",
     "FrontierStatements",
     "T35ExpansionAudit",
-    "T35ExpansionStatements"
+    "T35ExpansionStatements",
+    "MomentExtraAudit",
+    "NonicExtraAudit",
+    "ReleaseExtraAudit",
+    "PeakExtraAudit",
+    "JointExtra",
+    "EndExtraAudit",
+    "ReleaseExtraImpact",
+    "FoldExtraAudit",
+    "SyncExampleAudit",
+    "SyncExampleFree",
+    "SkewExtraAudit",
+    "T35ClosurePathAudit"
   ],
-  "scope": "T3.5R expansion, partial manuscript coverage",
-  "local_dependency_closure": 423,
-  "new_proof_files": 125,
-  "new_audit_files": 2,
-  "all_sources": 469,
-  "new_public_theorems": 638,
-  "replayed": 226,
-  "entries": 5245,
+  "scope": "T3.5R. See the formal statements in README.md.",
+  "local_dependency_closure": 471,
+  "all_sources": 516,
+  "theory_sources": 300,
+  "new_modules": 47,
+  "new_named_axiom_checks": 224,
   "arcs": 76,
   "steps": 15337,
-  "historical_numerical_certificate": true
+  "kernel_replay": {
+    "base-analytic": {
+      "modules": 261,
+      "entries": 5483
+    },
+    "base-numbers": {
+      "modules": 13,
+      "entries": 490
+    },
+    "base-jets": {
+      "modules": 3,
+      "entries": 135
+    },
+    "base-mechanics": {
+      "modules": 71,
+      "entries": 1695
+    },
+    "closure-theory": {
+      "modules": 39,
+      "entries": 573
+    },
+    "closure-rotor": {
+      "modules": 8,
+      "entries": 98
+    }
+  },
+  "previously_compiled_with_type_and_axiom_recheck": {
+    "plan": "base-paths.plan",
+    "modules": 76,
+    "audit": "T35ClosurePathAudit"
+  },
+  "total_named_checks_in_closure_inventory": 300
 }

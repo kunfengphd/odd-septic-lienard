@@ -1,4 +1,14 @@
-# A sharp bound on limit cycles of odd septic Liénard systems
+# Limit cycles in odd polynomial Liénard systems
+
+## T3.5R · 18 December 2026
+
+The [current preprint and proof guide](T3.5R/README.md) cover arbitrary odd degree under a shape condition, fold geometry, release and impact thresholds, and a forced two-mode rotor at 8,000 rpm.
+
+[LaTeX manuscript](T3.5R/main.tex) · [Lean sources](T3.5R/lean/) · [Interval certificates](T3.5R/arc-check/) · [Verification inventory](T3.5R/audit/frontier.json)
+
+[T3.5R 论文与验证说明](T3.5R/README.md) 说明从极限环理论到转子试验的推导、两个同步载荷算例的适用条件和 Lean 核查范围。
+
+## T2 · A sharp bound on limit cycles of odd septic Liénard systems
 
 Kun Feng  
 Beijing University of Chemical Technology  

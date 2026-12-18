@@ -77,7 +77,7 @@ rotors have the same linear damping and the same post-impact modal
 speed of $12\,\mathrm{mm/s}$. In every $150$ ms window starting at
 least $5$ s after impact, the peak absolute first-mode displacement
 is $42$--$44\,\um$ in one model and at most $10\,\um$ in the other.
-These are predictions for prescribed damping laws and bounded loads.
+These predictions refer to two specified damping laws and load bounds.
 
 To isolate the mechanism, we first study an autonomous single mode.
 Which damping laws permit a stable oscillation to coexist with a stable
@@ -100,8 +100,12 @@ Throughout the paper $a,b,c$ are real and
  R(z)=\sum_{j=3}^N d_j z^j,\qquad N\ge3,\quad d_N\ne0,\qquad
  T'''(z)\ge0 \quad (z>0).
 \end{equation}
-Thus $P'''=T'''$ and $P''$ is strictly increasing. Both the leading
-and the lowest nonzero coefficients of $R$ are positive. Individual
+Thus $P'''=T'''$ and $P''$ is strictly increasing. The nonzero
+polynomial $T'''$ is nonnegative on the positive axis, so its first
+and last nonzero coefficients are positive by taking limits at zero
+and infinity after division by the corresponding powers. The same
+holds for $R$, since each $d_j$ is multiplied by
+$(2j+1)j(j-1)(j-2)>0$ in $T'''$. Individual
 intermediate coefficients can be negative. For instance,
 $R(z)=z^3-z^4+z^5$ gives $T'''(z)=42-216z+660z^2>0$.
 
@@ -201,9 +205,10 @@ without crossing the axis. Section~\ref{sec:moments} extracts amplitude
 bounds from derivatives of $C$. In Section~\ref{sec:edge} we obtain
 the sharp regularity of $B_*$ and complete the proof of sharpness.
 Section~\ref{sec:weak} resolves a zero eigenvalue of the averaged
-Hessian in degree seven. Sections~\ref{sec:release} and~\ref{sec:rotor}
-treat a release from rest and an impact under persistent forcing,
-respectively.
+Hessian in degree seven. Section~\ref{sec:release} reads two test
+thresholds from the same repelling cycle. Section~\ref{sec:rotor}
+then follows the motion after impact when a second mode and persistent
+loads affect the energy gained on each excursion.
 
 \section{Shooting from a positive maximum}\label{sec:shooting}
 
@@ -704,8 +709,9 @@ $M_* H_q^{(r)}(s)-H_q^{(r+1)}(s)$ are positive definite. In particular,
  < M_*,\qquad
  \frac{s_2}{s_1}<\frac{s_3}{s_2}\le L_1(s).
 \end{equation}
-The bounds $L_q(s)$ increase to $M_*$ as $q\to\infty$ if all
-monomial directions are available.
+For every $q\ge0$ one has $L_q(\mu)<L_q(m)$. Both bounds increase
+strictly with $q$ and converge to $M_*$ when all monomial directions
+are available.
 \end{theorem}
 
 \begin{proof}
@@ -762,6 +768,15 @@ impossible. Finally $f(z)=z^q$ gives $s_{2q+1}/s_{2q}$.
 For $0<u<v<M_*$ the probability of $[0,u]$ after weighting by
 $z^{2q}$ is at most $(u/v)^{2q}/\nu([v,M_*])$. These weighted means
 therefore tend to $M_*$.
+
+To compare the two bounds, take a maximizing polynomial $f$ for
+$\mu$. For each $0<v<1$ test the quotient for $m$
+with $f(v^2z)$. Then
+\[
+ \mathbb E[v^2Z f(v^2Z)^2]\le v^2 L_q(m)\mathbb E[f(v^2Z)^2].
+\]
+Integrating in $v$ yields $L_q(\mu)<L_q(m)$ because $v^2<1$ and
+the last expectation is positive.
 \end{proof}
 
 Even the first two derivatives give a test involving no unknown
@@ -769,14 +784,7 @@ amplitude. The determinant of $H_1^{(0)}(m)$ yields
 \begin{equation}\label{eq:slope}
  -C_a>C_b^2,\qquad C_b<0 .
 \end{equation}
-In fact $L_q(\mu)<L_q(m)$ for every $q$. To see this, take a maximizing
-polynomial $f$ for $\mu$. For each $0<v<1$ test the quotient for $m$
-with $f(v^2z)$. Then
-\[
- \mathbb E[v^2Z f(v^2Z)^2]\le v^2 L_q(m)\mathbb E[f(v^2Z)^2].
-\]
-Integrating in $v$ yields the strict inequality because the last
-expectation is positive. With one more coefficient the lower bound
+With one more coefficient the lower bound
 $x_{\max}>\sqrt{L_1(m)}$ follows from a two-by-two generalized
 eigenvalue problem. This use of moment matrices to bound a support
 endpoint is classical \cite{Lasserre}. The identity
@@ -1205,11 +1213,15 @@ strictly above this boundary for small $A>0$.
 \end{proof}
 \section{Access to the outer cycle after a release from rest}\label{sec:release}
 
-A positive fold tells us when a second attractor exists. A release
-test also depends on where the basin boundary crosses the line of
-zero velocity. We now quantify the difference between these two
-thresholds. The calibration is held fixed so that its curvature
-does not enter the calculation.
+The preceding sections describe the fold in coefficient space.
+An experimenter can vary shaft speed, prepare a displacement and
+record the ensuing motion. These operations raise two separate
+questions. At what speed does the outer attracting cycle first
+become available? At what speed can a prescribed initial state
+reach it? To relate the two speeds we first keep the single-mode
+equation \eqref{eq:mech} and hold speed constant throughout each run.
+
+\subsection{The speed threshold for a displacement release}
 
 Write $p=(a,b)$, fix $R,\eps$, and let $p$ vary near an interior
 point of the fold domain. Use a signed modal coordinate with a
@@ -1317,20 +1329,71 @@ on the active side $\xi>0$ has a negative limit. The inactive side
 is independent of the release displacement. Both conclusions concern
 independent fixed-speed tests. A speed ramp would change the
 differential equation during the transient.
+
+\subsection{Two tests of the same basin boundary}\label{sec:two-tests}
+
+In a release test the displacement is prescribed and the velocity
+vanishes. A short impact at the equilibrium position reverses these
+roles. We model the impact by the velocity immediately after it.
+The conversion between the two tests depends on the motion along
+the repelling cycle.
+
+\begin{proposition}\label{prop:two-tests}
+Fix $0<c<C$ and let $t_-$ be the peak height of the inner cycle.
+Let $\omega_1$ be the natural angular frequency and $L$ the length
+scale, so that $Lx$ and $\omega_1Lv$ are physical displacement and
+velocity. The critical magnitudes for the two tests are
+\[
+ Q_{\rm in}=L\sqrt{2t_-},\qquad
+ J_{\rm in}=\omega_1L\,\alpha(t_-).
+\]
+For a release from rest at displacement $Q>0$, compare $Q$ with
+$Q_{\rm in}$. For an impact at $x=0$ with post-impact speed $J$,
+compare $J$ with $J_{\rm in}$. In either test the trajectory tends
+to rest below the critical value, stays on the inner cycle at
+equality and tends to the outer cycle above it.
+\end{proposition}
+
+\begin{proof}
+The positive turning point gives the first threshold. At $x=0$
+one has $v=y$ since $F(0)=0$. The two crossings of the inner cycle
+have ordinates $\alpha(t_-)$ and $-\beta(t_-)$, with
+$\alpha(t_-)=\beta(t_-)>0$ by \eqref{eq:energygap}. Thus both
+directions of impact give the same critical speed. The three
+outcomes follow from Theorem~\ref{thm:global}(iv) and uniqueness.
+\end{proof}
+
+The distinction between $\alpha(t_-)$ and $\sqrt{2t_-}$ matters
+in choosing a test. Along the path from the axis to the turning
+point, the dimensionless energy $(x^2+v^2)/2$ changes at the rate
+$-\eps P(x^2)v^2$. A displacement measurement alone therefore gives
+no general conversion $J_{\rm in}=\omega_1Q_{\rm in}$. In the next
+section we bound the speed at the axis and the displacement at the
+following turn on the same excursion.
 \section{Impact response of a forced two-mode rotor}\label{sec:rotor}
 
-The planar basin boundary gives an exact test for a release in an
-autonomous system. With sustained forcing, a measurable quantity is the
-largest displacement in a prescribed time window. We give bounds for
-this quantity in a synthetic example at a fixed speed of $8{,}000$ rpm.
-The parameters specify a test case for a future experiment.
+We now fix the shaft speed at $8{,}000$ rpm and vary the post-impact
+speed. First specialize Proposition~\ref{prop:two-tests} to a single
+mode with a septic primitive. At a natural frequency of $50$ Hz
+and $L=20\,\um$, a unit of dimensionless velocity corresponds to
+$2\pi\,\mathrm{mm/s}$. Where two cycles coexist, the planar critical
+speed is therefore $2\pi\alpha(t_-)\,\mathrm{mm/s}$.
+
+A second mode can exchange energy with the first, and a continuing
+load can do work between successive turns. The first-mode state
+$(x,v)$ then gives only part of the data needed to predict the next
+turn. We keep the impact protocol and ask which displacement peaks
+must occur for every allowed load. The argument first bounds the
+coupling force through the second-mode velocity, then compares successive
+turns with scalar reference arcs. The parameters below define a
+synthetic test case.
 
 \subsection{Model and observable}
 
 Take uncoupled modal frequencies of $50$ and $175$ Hz. If $s$ denotes
 time in seconds, let $\tau=100\pi s$ and use primes for derivatives in
-$\tau$. The first modal displacement is $20x\,\um$ and its velocity
-is $2\pi v$ in $\mathrm{mm/s}$. Consider
+$\tau$. The two modal displacements are $20x\,\um$ and $20w\,\um$.
+The first modal velocity is $2\pi v$ in $\mathrm{mm/s}$. Consider
 \begin{equation}\label{eq:forced-rotor}
 \begin{aligned}
  x'&=v, & v'&=-x-D(x)v+\gamma h+f_1,\\
@@ -1347,6 +1410,12 @@ in the first mode. We take constant coefficients satisfying
 \]
 with $b_0=10.954931640625$ in A and $b_0=12$ in B.
 Both nominal models have the same linearization at rest.
+The nominal difference in damping is
+$D_{\mathrm B}(x)-D_{\mathrm A}(x)=0.045(12-10.954931640625)x^2$.
+At a displacement of $30\,\um$ ($x=1.5$), both damping coefficients
+are negative. The first mode can thus gain energy locally in either
+model. The signs at this displacement alone cannot predict the net
+change over a complete excursion.
 
 The loads are measurable with $|f_i|\le0.0025$ almost everywhere.
 For instance, the spin ratio is $8/3$, so synchronous loads of the form
@@ -1354,6 +1423,13 @@ $0.0025(\cos\psi,\sin\psi)$ with $\psi=8\tau/3+\psi_0$ are allowed.
 This budget is restrictive. If the first load is due entirely to
 synchronous unbalance, the corresponding projected eccentricity is at
 most $20(0.0025)/(8/3)^2\,\um$, about $7$ nm.
+Section~\ref{sec:synchronous} treats a known synchronous component
+separately.
+
+We use $J$ for the modal speed measured just after impact. At
+$8{,}000$ rpm a $150$ ms observation window spans $20$ shaft revolutions.
+The waiting time of $5$ s below follows from the bound on the
+number and duration of excursions.
 
 \begin{theorem}\label{thm:rotor}
 For initial state $(x,v,w,h)=(0,v_0,0,0)$, the system
@@ -1376,6 +1452,10 @@ The bounds hold for either sign of $v_0$, throughout the indicated
 coefficient boxes and for every admissible load.
 \end{theorem}
 
+The two bands for A give a testable separation of responses.
+The proof leaves the intervening speeds open. A single critical speed
+for arbitrary time-dependent forcing would require a further argument.
+
 \subsection{Reduction to two scalar comparisons}
 
 The polynomial $D$ is bounded below. In the derivative of
@@ -1385,12 +1465,12 @@ existence and uniqueness for the measurable loads and Gronwall's
 inequality thus give a unique global forward solution.
 
 While $|v|\le3$ from time zero, put
-$L=(h+0.175w)^2+12.219375w^2$. Then
+$L_2=(h+0.175w)^2+12.219375w^2$. Then
 \[
- L'=-0.35L+2(h+0.175w)(f_2-\gamma v)
-       \le-0.35L+0.095\sqrt L .
+ L_2'=-0.35L_2+2(h+0.175w)(f_2-\gamma v)
+       \le-0.35L_2+0.095\sqrt{L_2} .
 \]
-Thus $L\le0.28^2$, giving $|h|<0.3$ by Cauchy--Schwarz. In particular,
+Thus $L_2\le0.28^2$, giving $|h|<0.3$ by Cauchy--Schwarz. In particular,
 $|u|\le d=0.007$ for $u=\gamma h+f_1$. We will close this bound by
 excluding a first hit of $|v|=3$.
 
@@ -1401,6 +1481,10 @@ $x''=-x-g(x)x'+U$ from $(x,x')=(r,0)$, $r>d$, with
 $(g,U)=(D_\pm,\pm d)$. Write $-H_\pm(r)$ for the position of the first
 subsequent stop and $V_\pm(r)$ for the speed at $x=0$.
 All reference arcs below have $H_\pm(r)>d$.
+The speeds $V_\pm$ play the role of the axis intercept in
+Proposition~\ref{prop:two-tests}. They give sufficient bounds on
+the initial speed for a specified turn. Once the first turn has
+occurred, the radii $H_\pm$ control the next one.
 
 On descent let $\xi=-x$, $p=-v$ and let $P(\xi)$ be the reference
 speed on $[-r,H_\pm(r)]$. The identity
@@ -1850,54 +1934,136 @@ contains a displacement peak of at least $42\,\um$, and the strip
 bound gives the upper limit of $44\,\um$.
 \end{proof}
 
-The role of the nonlinear coefficient is particularly clear without
-forcing. In box B one has $b>a^2/4$ and hence $xF(x)>0$ for $x\ne0$.
-Even with the gyroscopic coupling retained, put
-$Y=v+0.015 F(x)-\gamma w$ and $Z=h+0.35w+\gamma x$. Then
-\[
- (x^2+Y^2+w^2+Z^2/12.25)'=-0.03xF(x)-0.7w^2 .
-\]
-Sublevel sets are compact and only the origin can remain in the
-zero-derivative set. Thus all unforced solutions in B decay to rest.
+\subsection{Decay after removal of the load}
 
-An impact at $12\,\mathrm{mm/s}$ distinguishes the two nominal laws
-despite equal linear damping. A corresponding test would require
-an independently calibrated modal displacement, a check of the
-post-impact state in both modes and a bound on the residual loads.
-The result leaves the intermediate impact band of A open and makes
-no periodicity assumption on the response. A change in $b$ represents
-a hypothetical change in dissipation after treatment. A material
-repair mechanism would require independent evidence.
+In box B the unforced system returns to rest from every initial
+state. To see this, put $k=12.25$, $\lambda=0.35$ and
+$q(x)=0.015(x^6+ax^4+bx^2+c)$. Since $b>a^2/4$, completing the
+square gives $q(x)\ge0.0006$. The coordinates
+$Y=v+q(x)x-\gamma w$ and $Z=h+\lambda w+\gamma x$ satisfy
+$Y'=-x$ and $Z'=-kw$. Thus
+\[
+ V=x^2+Y^2+w^2+Z^2/k,\qquad V'=-2q(x)x^2-2\lambda w^2 .
+\]
+For a quantitative estimate take an upper bound $K$ for $q$ on
+$|x|\le\sqrt{V(0)}$. Set $N=10^4(K+1)$ and
+$\mathcal L=NV-2xY-2wZ\ge0$. By $2uv\le u^2+v^2$ and $q^2\le Kq$,
+\[
+\begin{aligned}
+ \mathcal L'+V
+ &\le [3+2\gamma^2-2(N-K)q]x^2-(1-1/k)Z^2\\
+ &\quad+[2k+1+2\lambda^2+2\gamma^2-2N\lambda]w^2\le0 .
+\end{aligned}
+\]
+Consequently $(\mathcal L+\tau V)'\le0$ and $\tau V(\tau)\le
+\mathcal L(0)$. The inverse coordinate change now gives decay in
+all four physical variables.
+
+An impact at $12\,\mathrm{mm/s}$ distinguishes the two laws despite
+equal linear damping. A test requires calibrated modal displacements,
+post-impact states and residual loads. A change in $b$ models a hypothetical change in
+dissipation after treatment. Establishing a repair mechanism requires
+independent evidence.
+
+\subsection{An impact on a synchronous orbit}\label{sec:synchronous}
+
+The $7$ nm estimate bounds first-mode unbalance in the original
+coordinates. A known synchronous motion allows a much larger
+projection on the second mode.
+
+\begin{corollary}\label{cor:sync}
+Let $r=8/3$, $\theta=r\tau+\phi$ and $S=A\sin\theta$. Suppose
+\begin{equation}\label{eq:sync}
+ f_1=-\gamma S'+\delta_1,\qquad
+ f_2=A\left(\frac{185}{36}\sin\theta+\frac{14}{15}\cos\theta\right)
+       +\delta_2 ,
+\end{equation}
+where the residuals are measurable and $|\delta_i|\le0.0025$ almost
+everywhere. Start the system at $(0,v_0,S(0),S'(0))$.
+For every phase $\phi$ and amplitude $A$ the solution is unique and
+global in forward time, and all the first-mode peak bounds in
+Theorem~\ref{thm:rotor} hold in the same time windows.
+\end{corollary}
+
+\begin{proof}
+The prescribed harmonic part of $f_2$ is $S''+0.35S'+12.25S$.
+Replacing $(w,h)$ by $(w-S,h-S')$ leaves
+\eqref{eq:forced-rotor} with loads $(\delta_1,\delta_2)$ and initial
+state $(0,v_0,0,0)$. Indeed, $\gamma S'$ cancels the prescribed
+first-mode force. The translation is invertible and preserves $x$.
+Theorem~\ref{thm:rotor} now applies.
+\end{proof}
+
+For $A=3/40$ the synchronous amplitude is $1.5\,\um$. Equating the
+second-mode synchronous load amplitude to $r^2 e_2/(20\,\um)$ gives
+\[
+ e_2=\frac{20\,\um}{r^2}\,\frac{3}{40}
+ \sqrt{\left(\frac{185}{36}\right)^2+\left(\frac{14}{15}\right)^2},
+ \qquad 1.10\,\um<e_2<1.11\,\um .
+\]
+Here $e_2$ is the second-mode equivalent eccentricity. The prescribed
+first-mode harmonic has amplitude $0.003$. Shaft eccentricity alone
+does not determine the modal amplitudes, relative phase or initial state.
+
+One can also dispense with phase matching in the first mode.
+Take $A=3/50$ and keep the prescribed $f_2$ and initial state for
+this $A$. Any measurable $f_1$ with $|f_1|\le0.0001$ almost everywhere
+works, including $f_1=0$, since $|\delta_1|\le |f_1|+\gamma r A
+\le0.0025$. The reference amplitude is $1.2\,\um$ and
+$0.88\,\um<e_2<0.89\,\um$. In this case $S$ serves as a reference
+for comparison and need not describe the motion before impact.
+
+\begin{remark}[Translation along a forced synchronous orbit]
+The comparison in Theorem~\ref{thm:rotor} uses no periodicity.
+For a general synchronous solution with first coordinate $X$,
+subtracting the reference equations cancels the prescribed forcing.
+With $u=x-X$, the damping term becomes
+\[
+ D(X+u)u'+[D(X+u)-D(X)]X'.
+\]
+Its linear part is $D(X)u'+D'(X)X'u$. An approximate reference
+also leaves a residual force. Extending the peak bounds to a large
+first-mode synchronous response would require new bounds on these
+terms. In Corollary~\ref{cor:sync}, $X=0$ and the original comparison
+arcs apply without modification.
+\end{remark}
 \section*{Scope of verification and reproducibility}
 The accompanying files contain Lean sources, the integer reference
 arcs and scripts for the coefficient calculations. The formalization
-uses Lean 4.34.0-rc2 with a pinned Mathlib revision. Principal entries
-are listed below. The labels in the code follow the original working
-notes.
+uses Lean 4.34.0-rc2 with a pinned Mathlib revision. The following
+entries share the namespace \texttt{Rotor}.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
 \toprule
 Result & Lean declaration \\
 \midrule
-Global fold diagram & \texttt{Rotor.DGlobal.global\_diagram}\\
-Forward orbits and basins & \texttt{Rotor.DGlobal.physical\_frontier}\\
-Normalized moment inequalities & \texttt{Rotor.MGrad.appendix\_D2}\\
-Boundary regularity and expansion & \texttt{Rotor.WLead.appendix\_D3}, \texttt{refined\_D3}\\
-Three simple cycles & \texttt{Rotor.WLead.analytic\_three}\\
-Weak septic saddle & \texttt{Rotor.Joint.theorem\_seven}\\
-Reference arcs and forced response & \texttt{Rotor.Join.all\_verified}\\
+Global fold diagram & \texttt{DGlobal.global\_diagram}\\
+Half-orbits and axis crossings & \texttt{EndTrace.shooting}\\
+Forward orbits and basins & \texttt{DGlobal.physical\_frontier}\\
+Peak branches and coalescence & \texttt{DGlobal.peak\_theorem}\\
+Joint analyticity & \texttt{FoldChart.positive}, \texttt{FoldChart.negative}\\
+Both moment bounds and their limits & \texttt{MGrad.section\_five\_complete}\\
+Boundary regularity and expansion & \texttt{WLead.section\_six}\\
+Three simple cycles & \texttt{WLead.analytic\_three}\\
+Weak septic saddle & \texttt{Joint.theorem\_seven}, \texttt{Joint.open\_saddle}\\
+Degree-nine boundary and rays & \texttt{Ninth.critical\_ray}, \texttt{Ninth.classified\_rays}\\
+Release test and threshold & \texttt{Release.physical\_test}, \texttt{Release.theorem\_eight}\\
+Displacement and speed thresholds & \texttt{Release.two\_tests}\\
+Reference arcs and forced response & \texttt{Join.all\_verified}\\
+Unforced decay in B & \texttt{Skew.arbitrary\_initial}\\
+Synchronous loads & \texttt{Sync.example\_8000}, \texttt{Sync.independent}\\
 \bottomrule
 \end{tabular}
 \end{center}
-These declarations cover selected mathematical statements. The
-strict comparison and convergence of the two sequences of moment
-bounds, the degree-nine correction in Corollary~\ref{cor:nonic}
-and the full release argument in Theorem~\ref{thm:release} are proved
-here on paper. The degree-nine coefficient can also be checked by
-rational arithmetic with \texttt{check\_nonics.py}. The rotor
-coefficients and loads define a synthetic model. No experimental
-measurements enter the proof.
+The Lean declarations give the precise hypotheses and conclusions.
+For example, the proof of Lemma~\ref{lem:shooting} in Lean estimates
+each endpoint separately when a half-orbit fails to cross the axis.
+The ancillary files include the module lists for kernel replay and
+an independent rational check of Corollary~\ref{cor:nonic} in
+\texttt{check\_nonics.py}. The physical interpretation of the synthetic
+model requires independent calibration. No experimental measurements
+enter the proof.
 
 \section*{Author contributions}
 The author formulated the mathematical problem from questions about
