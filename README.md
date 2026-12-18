@@ -8,6 +8,10 @@ The [current preprint and proof guide](T3.5R/README.md) cover arbitrary odd degr
 
 [T3.5R 论文与验证说明](T3.5R/README.md) 说明从极限环理论到转子试验的推导、两个同步载荷算例的适用条件和 Lean 核查范围。
 
+The [clean build](T3.5R/audit/build.csv) and [kernel replay](T3.5R/audit/frontier.json) cover all 471 modules in the T3.5R verification graph, including [76 Taylor paths](T3.5R/audit/base-paths.log).
+
+T3.5R 主验证链的 471 个项目模块均已从空目录编译通过并完成 Lean 内核重放。核查结果包含全部 76 条逐弧 Taylor 证明。
+
 ## T2 · A sharp bound on limit cycles of odd septic Liénard systems
 
 Kun Feng  

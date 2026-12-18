@@ -38,14 +38,22 @@
     "SkewExtraAudit",
     "T35ClosurePathAudit"
   ],
-  "scope": "T3.5R. See the formal statements in README.md.",
+  "scope": "All 471 local modules in the dependency closure of the listed formal results",
   "local_dependency_closure": 471,
   "all_sources": 516,
   "theory_sources": 300,
-  "new_modules": 47,
-  "new_named_axiom_checks": 224,
   "arcs": 76,
   "steps": 15337,
+  "fresh_build": {
+    "modules": 471,
+    "built": 471,
+    "cached": 0,
+    "root_axiom_checks": 5997,
+    "distinct_root_declarations": 5633,
+    "paper_declarations": 20,
+    "toolchain": "Lean (version 4.34.0-rc2, x86_64-w64-windows-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+    "mathlib": "44ac711a0bebe1a2ea9d4ffa84264fd9134ed4d7"
+  },
   "kernel_replay": {
     "base-analytic": {
       "modules": 261,
@@ -59,6 +67,10 @@
       "modules": 3,
       "entries": 135
     },
+    "base-paths": {
+      "modules": 76,
+      "entries": 8116
+    },
     "base-mechanics": {
       "modules": 71,
       "entries": 1695
@@ -71,11 +83,5 @@
       "modules": 8,
       "entries": 98
     }
-  },
-  "previously_compiled_with_type_and_axiom_recheck": {
-    "plan": "base-paths.plan",
-    "modules": 76,
-    "audit": "T35ClosurePathAudit"
-  },
-  "total_named_checks_in_closure_inventory": 300
+  }
 }

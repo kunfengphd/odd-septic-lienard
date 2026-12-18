@@ -3,7 +3,7 @@
 **Kun Feng** · Beijing University of Chemical Technology  
 kunfengphd@gmail.com · T3.5R · 18 December 2026
 
-[LaTeX manuscript](main.tex) · [Lean sources](lean/) · [Reference arcs](arc-check/arcs.csv) · [New axiom checks](audit/closure-axioms.csv) · [Checksums](SHA256SUMS)
+[LaTeX manuscript](main.tex) · [Lean sources](lean/) · [Reference arcs](arc-check/arcs.csv) · [Axiom inventory](audit/axioms.csv) · [Checksums](SHA256SUMS)
 
 After a bearing repair, can an impact still trigger sustained vibration at large amplitude? The mathematical analysis distinguishes a fold of limit cycles from the basin boundary that determines access to the outer cycle. For a class of odd polynomial Liénard systems it gives a sharp count at arbitrary positive damping strength, a global fold criterion, moment bounds and boundary asymptotics.
 
@@ -13,7 +13,11 @@ The rotor example uses a synthetic two-mode model at 8,000 rpm. With identical l
 
 本稿从旋转机械轴承修复后的振动风险出发，区分大幅振荡何时存在和哪些初始状态会触发振荡。数学结论针对满足文中三阶导数条件的奇多项式 Liénard 系统。受迫两模态算例给出规定参数与载荷条件下的预测，未使用真实设备试验数据。
 
-本目录含 516 个 Lean 模块及三份审计用 Lean 文件。主核查程序覆盖 471 个模块，其中理论部分涉及 300 个。本次新增 47 个模块，核查了 224 条不同声明的公理依赖。本轮对 395 个模块执行了 Lean 内核重放，共 8474 个内核条目。另 76 个逐弧 Taylor 证明沿用之前已编译的同版模块，核对了源码，并逐一复核定理类型和公理依赖。下方提供包括这 76 个模块在内的完整重放命令。验证范围以表中定理及其参数条件为准。
+论文表中 20 个主要声明已在同一 Lean 环境中核查。由它们及配套核查入口引入的 471 个项目模块，均在空目录中从源码编译通过，未复用旧项目编译产物。本次使用指定的 Lean 工具链和 Mathlib 依赖缓存。471 个模块均已完成 Lean 内核重放，覆盖 76 条参考弧的 15,337 个积分步。
+
+[编译顺序与摘要](audit/build.csv) · [逐弧重放记录](audit/base-paths.log) · [对象比对](audit/path-objects.csv) · [公理清单](audit/axioms.csv) · [主声明核查](audit/Paper.log)
+
+全库保留 516 个 Lean 模块及三份独立审计源码。其余 45 个模块用于其他推导和独立检查，不计入本次 471 个模块。形式化范围由下表所引定理的具体假设与结论确定。工程预测仍需独立试验验证。
 
 - 第 5 节证明了归一化矩界严格低于原始矩界。两者随阶数严格递增，都趋于双重极限环的峰值平方。
 - 第 7 节证明了九次临界射线的负修正项。在任意固定正阻尼强度下，若 A 充分小，临界射线上所有正 c 均无环。
@@ -56,7 +60,21 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 | Synchronous translation and matched forces | [SyncExampleResult](lean/SyncExampleResult.lean) | `Rotor.Sync.verified`, `Rotor.Sync.example_8000` |
 | Independent first-mode disturbance | [SyncExampleFree](lean/SyncExampleFree.lean) | `Rotor.Sync.independent` |
 
-The full project contains 516 Lean modules and three additional audit sources. The primary build uses 471 modules. The remaining files retain earlier arguments and independent checks. This revision adds 47 modules. The [axiom inventory](audit/closure-axioms.csv) covers 224 new theorems and 76 existing path certificates. The [analytical](audit/closure-theory.log) and [rotor](audit/closure-rotor.log) logs report kernel replay of the additions against previously compiled dependencies. The base logs cover [analysis](audit/base-analytic.log), [integer records](audit/base-numbers.log), [Taylor arithmetic](audit/base-jets.log) and [mechanics](audit/base-mechanics.log). This run replayed 395 modules and 8474 kernel entries. For the other 76 modules, we matched the unchanged sources to the earlier build and rechecked the exact theorem types and axiom dependencies of every [Taylor path](audit/base-paths.plan). The full replay command below includes a fresh kernel replay of those paths. The source statements specify the scope. The paper and the formalization sometimes use different arguments.
+All 471 local modules in the primary dependency graph were built from source in an initially empty directory. We reused the pinned Mathlib dependencies. The [build log](audit/build.log) records 471 builds and zero project cache hits. The [inventory](audit/build.csv) lists each module, its replay group and the SHA-256 digests of the source, compiled object and build log. Compiled digests document this run and can depend on the platform.
+
+The Lean kernel replay covered all 471 modules and 16,590 declaration entries. The 76 Taylor paths were replayed in parallel with compilation. The [object comparison](audit/path-objects.csv) shows matching SHA-256 digests for the replay inputs and fresh outputs for all 76 paths and their 16 local dependencies. The other six groups used the new build directly. The path driver flushed each result to the log as it finished.
+
+| Group | Modules | Kernel entries |
+| --- | ---: | ---: |
+| [Base analysis](audit/base-analytic.log) | 261 | 5,483 |
+| [Integer records](audit/base-numbers.log) | 13 | 490 |
+| [Taylor arithmetic](audit/base-jets.log) | 3 | 135 |
+| [Taylor paths](audit/base-paths.log) | 76 | 8,116 |
+| [Mechanics](audit/base-mechanics.log) | 71 | 1,695 |
+| [Additional analysis](audit/closure-theory.log) | 39 | 573 |
+| [Additional rotor results](audit/closure-rotor.log) | 8 | 98 |
+
+The [axiom inventory](audit/axioms.csv) covers 5,633 distinct declarations checked by the audit roots. We loaded the 20 principal declarations together and checked their dependencies on propositional extensionality, classical choice and quotient soundness. The source statements specify the hypotheses and conclusions. The repository retains 45 further Lean modules for earlier arguments and independent checks, outside the primary graph.
 
 The release result concerns separate constant-speed tests. The rotor examples use a prescribed second-mode state at impact and a bound on each residual force. The equivalent eccentricities of about 1.102 and 0.881 μm refer to the second mode. The former requires matched modal forces within the residual budget. The latter permits an independent first-mode load of absolute value at most 0.0001. Neither value is a shaft tolerance. The approximately 7 nm budget for a first-mode synchronous force in the original coordinates remains unchanged.
 
@@ -65,6 +83,7 @@ The release result concerns separate constant-speed tests. The rotor examples us
 Run from this directory with Python 3.11 or later. Preserve the original line endings for the hash checks.
 
 ```
+python -B audit/check_run.py
 python -B check_nonics.py
 python -B check_arcs.py
 cd lean
@@ -72,7 +91,7 @@ python -B check_frontier.py --manifest-only
 python -B replay_expansion.py --generators-only
 ```
 
-These commands check rational arithmetic, event summaries against the integer records, file hashes, the dependency plan and polynomial generation. The first two radius columns in the [arc table](arc-check/arcs.csv) are scaled by 10^8. Event enclosures are scaled by 2^160. The packed steps are embedded in the CertBlock modules.
+The first command compares the recorded build and replay inventories with the dependency graph and source digests. It performs no compilation. The remaining commands check rational arithmetic, event summaries against the integer records, file hashes, the dependency plan and polynomial generation. The first two radius columns in the [arc table](arc-check/arcs.csv) are scaled by 10^8. Event enclosures are scaled by 2^160. The packed steps are embedded in the CertBlock modules.
 
 ## Lean build
 
@@ -81,13 +100,11 @@ Use Lean 4.34.0-rc2 as pinned in [lean-toolchain](lean/lean-toolchain) and the M
 ```
 lake update
 lake exe cache get
-lake env python -B check_frontier.py --theory
-lake env python -B replay_expansion.py
-lake env python -B check_frontier.py
-lake env python -B replay_expansion.py --all
+lake env python -B check_frontier.py --build ../fresh-build
+lake env python -B replay_expansion.py --all --build ../fresh-build
 ```
 
-The first Python command builds the selected analytical modules. The second replays both groups of analytical modules using Lean's kernel. The third includes the packed integer certificates and the forced rotor theorem. The fourth replays the entire primary build in seven groups. These checks take substantial time and disk space. For a fresh run select the same empty build directory with `--build` for the four Python commands. The three additional audit sources are in [audit](audit/).
+Use a new empty directory for `../fresh-build`. The first command after cache setup compiles all 471 modules and audits the named declarations. The second replays the seven groups, including each Taylor path. The first run can take several hours. Reusing a completed directory enables incremental builds. The three independent audit sources are in [audit](audit/).
 
 ## Contributions
 
