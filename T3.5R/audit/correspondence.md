@@ -1,6 +1,6 @@
 # From the paper to the Lean statements
 
-The paper has twelve numbered theorems, lemmas, propositions and corollaries. The last remark separates a general algebraic identity from the special synchronous motion used in Corollary 9.2. The [index](claims.csv) binds each block to its text digest and to the Lean names that express or support its conclusions. [Claims.lean](Claims.lean) prints the 86 selected types and their axiom dependencies together. See the [output](Claims.log) for the full quantifiers and the definitions of the principal predicates.
+The paper has twelve numbered theorems, lemmas, propositions and corollaries. The last remark separates a general algebraic identity from the special synchronous motion used in Corollary 9.2. The [index](claims.csv) binds each block to its text digest and to the Lean names that express or support its conclusions. [Claims.lean](Claims.lean) prints the 97 selected types and their axiom dependencies together. See the [output](Claims.log) for the full quantifiers and the definitions of the principal predicates.
 
 The correspondence below is a mathematical reading of the two texts. Lean checks the stated formal propositions. It does not interpret English, test a physical rotor or prove that a typeset argument follows the same intermediate steps. A hash detects a changed statement. It cannot check equivalence of meaning. The table includes local identifications and points out where the formal proof takes a different route.
 
@@ -15,12 +15,18 @@ The correspondence below is a mathematical reading of the two texts. Lean checks
 | Lemma 7.2 | Second-order drift for every $p>q$ | `PaperAnalysis.septic_drift` |
 | Corollary 7.3 | Degree-nine correction and equality ray | `Ninth.uniform_correction`, `Ninth.critical_ray` |
 | Theorem 8.1 | Speed infimum, one-sided quadratic law, Hessian jump | `Release.theorem_eight` |
-| Proposition 8.2 | Both tests and their strict comparison | `Release.impact_gt_release` |
-| Theorem 9.1 | Arbitrary-speed well-posedness, certified responses in the stated bands | `Supplement.forward`, `Join.all_verified` |
+| Proposition 8.2 | Three equivalent outcomes for both mechanical tests and the strict bound | `Release.mechanical_tests` |
+| Theorem 9.1 | Arbitrary-speed well-posedness, certified responses and sampling bounds in the stated bands | `Supplement.forward`, `Join.all_verified` |
 | Corollary 9.2 | General translation, uniqueness and the two projected load examples | `Supplement.forward_sync`, `Sync.verified`, `Sync.example_8000`, `Sync.independent` |
 | Remark 9.3 | Damping identity and its linearization | `Supplement.translated`, `Supplement.first_variation` |
 
 The notation in the detailed tables uses module names and source line numbers. The five files `PaperGlobal`, `PaperAnalysis`, `PaperImpact`, `PaperRelease` and `RotorAdd` are in this directory. Find the other proof modules under [lean](../lean/).
+
+## Reading the precise hypotheses
+
+The [review record](paper.sha256) binds the full paper, including assumptions outside theorem environments, to the proof inputs and recorded checks. The entries use LF line endings and logical names, with the same convention for the submission archive. The consistency check is separate from the Lean build. After editing the article, review the affected translations before updating the record.
+
+The shape condition is part of the model. A positive critical zero in DGlobal.Fold is combined with the transition in Diagram and the section multiplicity result. The factors in the two fixed-section derivatives in Section 2 follow by the chain rule applied to the displayed analytic change of variable. They are written out in the paper and are not separate entries in the index. A zero endpoint in EndTrace denotes a missing finite crossing. Transversality and uniqueness explain this convention at the start of Section 2.
 
 ## Sections 1 through 4. Global orbit theory
 
@@ -135,6 +141,14 @@ The shape list for the septic has just $(3,1)$. The Hessian in Theorem 7.1 varie
 
 The comparisons concern a constant speed during each run. The schematic fold diagram, interpretation of physical units, literature attributions and experimental relevance are outside these mathematical declarations. The descriptions of proof routes above distinguish the proved claims from the particular intermediate formulas chosen for exposition. In particular the two integral representations in `eq:energygap`, the explicit peak asymptotics and the printed integrating-factor argument are not separate hypotheses of the counting or release theorems.
 
+### Proposition 8.2 in mechanical coordinates
+
+Use the dimensionless time variable in [PaperImpact.lean](PaperImpact.lean#L154). The pointwise equivalence at L162 uses the shear $y=v+\varepsilon F(x)$, and the global initial-value statement at L180 gives existence and uniqueness. The equations admit a local extension through the initial time. Only nonnegative times enter the conclusions. The limit of the distance to a compact periodic image is preserved under either coordinate map.
+
+[ThreeOutcomes](PaperImpact.lean#L237) consists of three biconditionals. Below threshold the trajectory tends to the origin. At equality it stays on the inner cycle at every nonnegative time. Above threshold it tends to the outer orbit as a set. [MechanicalTests](PaperImpact.lean#L282) quantifies the pair of orbits before the two test protocols. Both therefore use the same pair. The release has $Q>0$, $x(0)=Q/L$, $v(0)=0$. The impact has $x(0)=0$, with reading $\omega L|v(0)|$ of either sign of the initial velocity. Units must be consistent. The final entry is [mechanical_tests](PaperImpact.lean#L327). The strict bound supplies a direction of comparison, with no specified experimental resolution.
+
+The optional [shooting probe](impact_probe.py) integrates the uncoupled first equation for the nominal coefficients of A. The grid comparisons are floating-point diagnostics. They do not furnish certified values for a threshold or identify one in the forced system.
+
 ## The rotor example in the introduction and Section 9
 
 Each source reference gives a module, the local declaration name and its first line. A repeated module name is omitted within a cell. For example, `JoinAll.all_verified` (110) locates `Rotor.Join.all_verified` in line 110 of `JoinAll.lean`. The principal namespaces are `Rotor.Trap` for the physical system and scalar comparisons, `Rotor.Cert` for the step data, `Rotor.Join` for the passage from the data to the response theorem, `Rotor.Skew` for decay, and `Rotor.Sync` for synchronous translation. Additional consequences in `RotorAdd` use `Rotor.Supplement`.
@@ -217,3 +231,12 @@ The mechanical state in the paper is $(x,v,w,h)$. Most Lean statements write $(x
 | Remark on translating a general synchronous reference | `RotorAdd.translated` (98), `first_variation` (103) | Subtraction cancels the common prescribed forcing in the first acceleration, leaving the force difference and the two displayed damping terms. For every reference position and velocity and every perturbation direction the derivative at zero is $D(X)u'+D'(X)X'u$. This identity supplies no interval bounds for a large synchronous first-mode displacement. |
 
 The operating speed, unbalance projection, choice of modal coordinates and hypothetical change after treatment specify how to read the model. The algebra checks the conversions under these choices. An actual bearing's condition, the relation between shaft eccentricity and modal projections, and the quality of a repair require independent evidence. The verified statements make no claims about parameter identification, speed ramps or measurements before impact.
+
+
+### Sampled peaks and units
+
+The finite set in [Sampling](RotorAdd.lean#L301) lies in one closed window. Every time in that window must lie within $\Delta/2$ seconds of some sample. The pointwise error bound is on signed, reconstructed first-mode displacement in micrometres. A sampling frequency alone does not fix coverage at the two endpoints. For a window of length 0.15 seconds, a grid of 151 equally spaced points including both endpoints has $\Delta=0.001$.
+
+[sample_bounds](RotorAdd.lean#L343) combines attainment on the finite set and the continuous window with the speed estimate from the solution. [sample_rows](RotorAdd.lean#L397) takes the velocity bound from the certified responses. At the stated resolution the two small rows give at most 16 and the large row gives strictly more than 26. The general synchronous bound follows by applying Sync.remove_sync, the base response speed bound and sample_bounds to the unchanged first coordinate. [sample_sync](RotorAdd.lean#L407) transfers the specified discrete readout at $\Delta=0.001$ and $\eta=6$. The [two conversions](RotorAdd.lean#L413) are for the prescribed first harmonic in the matched example and a pure harmonic at the maximum allowed amplitude in the independent one.
+
+The uncertainty in the impact speed must stay inside its certified band. Reconstruction error covers no additional initial conditions, unmeasured forcing or model discrepancy.

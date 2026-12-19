@@ -10,7 +10,7 @@ The [current preprint and proof guide](T3.5R/README.md) cover arbitrary odd degr
 
 All 516 modules in the T3.5R Lean library have been built from source and replayed by the kernel. The [statement guide](T3.5R/audit/correspondence.md) covers twelve numbered results and the final remark, with [five additional proofs](T3.5R/audit/paper-replay.log) checked separately. The [Taylor certificates](T3.5R/audit/base-paths.log) cover 15,337 integration steps.
 
-T3.5R 的 516 个项目模块及另列的 5 份补充证明已编译并通过 Lean 内核重放。论文的 12 个编号结果和注记 9.3 均有[逐项说明](T3.5R/audit/verification-zh.md)。命题 8.2 增加临界冲击速度与释放位移的严格比较。
+T3.5R 的 516 个项目模块及另列的 5 份补充证明已编译并通过 Lean 内核重放。论文的 12 个编号结果和注记 9.3 均有[逐项说明](T3.5R/audit/verification-zh.md)。命题 8.2 已给出机械坐标下的双向分类。第 9 节增加了离散采样和第一模态重构误差的严格界。
 
 ## T2 · A sharp bound on limit cycles of odd septic Liénard systems
 

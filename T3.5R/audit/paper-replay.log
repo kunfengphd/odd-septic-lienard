@@ -1,6 +1,6 @@
 kernel replay PaperGlobal 11
 kernel replay PaperAnalysis 10
-kernel replay PaperImpact 11
+kernel replay PaperImpact 37
 kernel replay PaperRelease 8
-kernel replay RotorAdd 43
-done 5 modules, 83 entries
+kernel replay RotorAdd 65
+done 5 modules, 131 entries

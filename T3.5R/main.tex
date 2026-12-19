@@ -41,24 +41,23 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study Li\'enard equations with linear restoring force and damping
-$\varepsilon P(x^2)$, where $\varepsilon>0$ and $P$ is a polynomial
-of degree at least three with $P'''\geq 0$ on the positive axis.
-There are at most three limit cycles counted with multiplicity, and at
-most two if $P(0)\geq 0$. Both bounds are sharp at each prescribed
-damping strength with all terms of degree three and higher in $P$ fixed. We
-characterize the parameter domain on which varying $P(0)$ produces
-a unique positive fold. The gradient of the fold value gives moments
-that bound the amplitude of the double cycle. If $n$ is the first
-degree above two with a nonzero coefficient in $P$, the boundary
-of the fold domain has optimal regularity $C^{1,1/(n-2)}$ at the origin.
-We compute its first two expansion coefficients. For a septic primitive we prove
-that the fold surface has negative Gaussian curvature in a uniform
-weak-damping regime. A release from rest gives a one-sided quadratic
-law for access to the outer cycle. For the same repelling cycle, the critical impact speed at equilibrium
-strictly exceeds the natural angular frequency times the critical
-release displacement. In a forced two-mode rotor model,
-interval bounds separate post-impact responses near 11 and 12 mm/s.
+For a Li\'enard oscillator with linear restoring force and damping
+$\eps P(x^2)$, suppose $\eps>0$ and $P$ is a polynomial of degree at
+least three with $P'''\ge0$ on the positive axis. We prove that there
+are at most three limit cycles counted with multiplicity, and at most
+two if $P(0)\ge0$. Both bounds are sharp for each fixed strength and
+fixed terms of degree three and higher. We characterize the domain of
+the unique positive fold obtained by varying $P(0)$. Its derivatives
+give moment bounds on the amplitude of the double cycle. If $n$ is
+the first degree above two occurring in $P$, the domain boundary
+has optimal regularity $C^{1,1/(n-2)}$ at the origin. For a septic
+primitive we prove negative Gaussian curvature in a uniform
+weak-damping regime. Access to the outer cycle after release from
+rest obeys a one-sided quadratic law. The critical impact speed
+exceeds the undamped natural angular frequency times the critical
+release displacement. In a synthetic forced two-mode rotor, interval
+bounds distinguish responses near 11 and 12 mm/s even with discrete
+sampling and bounded modal reconstruction error.
 \end{abstract}
 \noindent{\small\textit{2020 Mathematics Subject Classification.}
 34C07, 34C23, 37G15, 70K50.\\
@@ -79,11 +78,13 @@ models have the same linear damping and the same post-impact modal
 speed of $12\,\mathrm{mm/s}$. In every $150$ ms window starting at
 least $5$ s after impact, the peak absolute first-mode displacement
 is $42$--$44\,\um$ in one model and at most $10\,\um$ in the other.
-These predictions refer to two specified damping laws and load bounds.
+These are predictions for a synthetic model. To compare them with
+measurements we also bound the loss incurred by sampling the motion
+and reconstructing its first modal component.
 
 To isolate the mechanism, we first study an autonomous single mode.
 Which damping laws permit a stable oscillation to coexist with a stable
-equilibrium? Which initial states reach that oscillation? A fold of
+equilibrium? Which initial states converge to that oscillation? A fold of
 limit cycles answers the first question. The repelling cycle inside
 the attracting one gives the basin boundary for the second.
 
@@ -253,7 +254,10 @@ The \emph{energy gap} is
 \end{equation}
 The two integral forms follow by integrating $(A^2-B^2)_h/2$
 and $H_y$, respectively. We call $t$ regular if $\alpha\beta>0$.
-A zero endpoint need not be reached in finite physical time.
+A nonzero limiting ordinate gives a finite transverse crossing,
+since $\dot x\to y_\pm\ne0$ there. A zero ordinate cannot be attained
+in finite time by uniqueness at the equilibrium. Thus one can
+equivalently assign ordinate zero whenever there is no finite hit.
 
 \begin{lemma}\label{lem:shooting}
 For fixed $R$, the gap is jointly continuous in $(t,\eps,a,b,c)$
@@ -344,6 +348,21 @@ has a positive analytic factor in brackets. Since
 $M(\alpha)-\alpha=-2E/(\alpha+\beta)$ and $\alpha_t>0$, the order of
 a zero of $E$ is the multiplicity on the physical section. The return
 multiplier there is $(\beta_t/\alpha_t)^2$.
+
+For later use, let $\Delta(y,c)$ be this return displacement on the
+fixed section, with the other coefficients held constant. The map
+$M$ and the positive factor in brackets depend analytically on $c$
+near a regular zero, because $\alpha_t>0$. At a double zero we have
+$\alpha=\beta$ and $\alpha_t=\beta_t$, so the factor is $2$.
+Differentiating $\Delta(\alpha(t,c),c)$ first in $t$ gives
+$\Delta_y=0$. Since $E=E_t=0$ there, the parameter derivative and
+the second section derivative are
+\[
+ \Delta_c=-\frac{2 E_c}{\alpha},\qquad
+ \Delta_{yy}=-\frac{2 E_{tt}}{\alpha\,\alpha_t^2}.
+\]
+Thus motion of the starting ordinate with $c$ does not affect the
+transversality test on the fixed section.
 
 \section{Counting zeros with multiplicity}\label{sec:count}
 
@@ -599,7 +618,9 @@ subinterval of $(0,\infty)$. A limit point $t_*$ satisfies
 $E(t_*,C)=0$ since $E(\cdot,C)\ge0$. Thus $C<c_{\rm up}$.
 Each zero at $C$ is a minimum of order at least two.
 The multiplicity bound forces a unique double zero with
-$E_{tt}(t_*,C)>0$. Since $E_c>0$, the fold is nondegenerate.
+$E_{tt}(t_*,C)>0$. As $E_c>0$, both fixed-section derivatives $\Delta_c$ and
+$\Delta_{yy}$ computed in Section~\ref{sec:shooting} are nonzero.
+This proves nondegeneracy of the fold.
 The Jacobian of $(E,E_t)$ with respect to $(c,t)$ has determinant
 $E_c E_{tt}>0$ there, so the critical value and its peak height
 depend analytically on the other parameters. This also provides a
@@ -783,7 +804,7 @@ Integrating in $v$ yields $L_q(\mu)<L_q(m)$ because $v^2<1$ and
 the last expectation is positive.
 \end{proof}
 
-Even the first two derivatives give a test involving no unknown
+Even the two first-order slopes give a test involving no unknown
 amplitude. The determinant of $H_1^{(0)}(m)$ yields
 \begin{equation}\label{eq:slope}
  -C_a>C_b^2,\qquad C_b<0 .
@@ -1046,7 +1067,8 @@ coefficients. Multiplication by $7/\kappa$ clears the denominators.
  -(7/\kappa)\langle P'Q\rangle&341&-1705&3055&-2100
 \end{array}
 \]
-Their sum gives $D$ in \eqref{eq:drift-coeff}.
+Multiplying the column sums by $\kappa/7$ gives $D$ in
+\eqref{eq:drift-coeff}.
 
 Along the actual trajectory define
 \[
@@ -1224,7 +1246,7 @@ An experimenter can vary shaft speed, prepare a displacement and
 record the ensuing motion. These operations raise two separate
 questions. At what speed does the outer attracting cycle first
 become available? At what speed can a prescribed initial state
-reach it? To relate the two speeds we first keep the single-mode
+converge to it? To relate the two speeds we first keep the single-mode
 equation \eqref{eq:mech} and hold speed constant throughout each run.
 
 \subsection{The speed threshold for a displacement release}
@@ -1247,6 +1269,9 @@ On a common open interval with $c>0$ containing the fold speeds, set
 \]
 Let $\Omega_{\rm tr}(p,Q)$ be the infimum of speeds in this interval
 at which the release converges to the outer attracting simple cycle.
+Convergence means that the distance to the periodic orbit tends to
+zero as time tends to infinity. A trajectory starting off the orbit
+cannot meet it in finite time, by uniqueness.
 
 \begin{theorem}\label{thm:release}
 Put $\xi=Q_*(p)-Q$ and $[u]_+=\max(u,0)$. Near $\xi=0$ the threshold
@@ -1267,11 +1292,13 @@ where $H_\pm$ denotes the limit from $\pm\xi>0$.
 
 \begin{proof}
 A periodic orbit meets the positive half of the line $v=0$ only
-at its positive maximum. Thus the release reaches the outer simple
+at its positive maximum. Thus the release converges to the outer simple
 cycle precisely when $\Omega>\Omega_f$ and $Q$ exceeds the inner
 peak in physical units, by Theorem~\ref{thm:global}. The inner
 peak decreases strictly as speed increases. For $Q\ge Q_*$ the
-infimum is $\Omega_f$. For $Q<Q_*$ close to $Q_*$, equality with
+infimum is $\Omega_f$. At that speed the cycle is double. The
+release lies on it for $Q=Q_*$ and tends to it from outside for
+$Q>Q_*$. For $Q<Q_*$ close to $Q_*$, equality with
 the inner peak determines the infimum. At equality the release stays
 on the repelling cycle.
 
@@ -1325,7 +1352,7 @@ second identity even when $D_p^2 C$ is singular.
 \end{picture}
 \caption{Local coordinates $s=\Omega-\Omega_f$ and
 $u=(Q-Q_*)\sqrt{b_0(p,Q)}$ from the proof of Theorem~\ref{thm:release}.
-The two cycles satisfy $s=u^2$. A release reaches the outer simple
+The two cycles satisfy $s=u^2$. A release converges to the outer simple
 cycle strictly above the graph $s=[-u]_+^2$ in panel (b).}
 \label{fig:fold}
 \end{figure}
@@ -1345,35 +1372,47 @@ The conversion between the two tests depends on the motion along
 the repelling cycle.
 
 \begin{proposition}\label{prop:two-tests}
-Fix $0<c<C$ and let $t_-$ be the peak height of the inner cycle.
-Let $\omega_1>0$ be the natural angular frequency and $L>0$ the length
-scale, so that $Lx$ and $\omega_1Lv$ are physical displacement and
-velocity. The critical magnitudes for the two tests satisfy
+In the autonomous system \eqref{eq:mech} fix $b<B_*(a;\eps)$
+and $0<c<C(a,b;\eps)$. Let $t_-$ be the peak height of the inner
+cycle. Take length scale $L>0$ and dimensionless time
+$\tau=\omega_1 s$, where $s$ is physical time and $\omega_1>0$
+is the undamped natural angular frequency. Then $Lx$ and
+$\omega_1Lv$ are physical displacement and velocity. The critical magnitudes for the two tests satisfy
 \[
  Q_{\rm in}=L\sqrt{2t_-},\qquad
  J_{\rm in}=\omega_1L\,\alpha(t_-)>\omega_1 Q_{\rm in}.
 \]
 For a release from rest at displacement $Q>0$, compare $Q$ with
-$Q_{\rm in}$. For an impact at $x=0$ with post-impact speed $J$,
+$Q_{\rm in}$. For an impact at $x=0$ with speed $J=\omega_1L|v(0)|$ immediately afterwards,
 compare $J$ with $J_{\rm in}$. In either test the trajectory tends
 to rest below the critical value, stays on the inner cycle at
 equality and tends to the outer cycle above it.
 \end{proposition}
 
 \begin{proof}
-The positive turning point gives the first threshold. At $x=0$
-one has $v=y$ since $F(0)=0$. The two crossings of the inner cycle
+The change $v=y-\eps F(x)$ has inverse $y=v+\eps F(x)$.
+Indeed, a solution of \eqref{eq:mech} gives $\dot y=\dot v+
+\eps P(x^2)v=-x$. The change and its inverse preserve convergence
+to the corresponding compact periodic orbit by continuity.
+The inner cycle meets the positive ray $v=0$, $x>0$ once, at
+$x=\sqrt{2t_-}$. The intersection is transverse because $\dot v=-x$.
+At $x=0$ one has $v=y$ since $F(0)=0$. The two crossings of the inner cycle
 have ordinates $\alpha(t_-)$ and $-\beta(t_-)$, with
 $\alpha(t_-)=\beta(t_-)>0$ by \eqref{eq:energygap}. Thus both
-directions of impact give the same critical speed. The three
-outcomes follow from Theorem~\ref{thm:global}(iv) and uniqueness.
+directions of impact give the same critical speed. Each crossing
+is transverse since $\dot x=v\ne0$. Along each of the three rays
+the origin is inside the cycle and the single intersection separates
+the interior from the exterior. The three outcomes now follow from
+Theorem~\ref{thm:global}(iv) and uniqueness.
 
 For the strict comparison, consider any regular height $t$ and put
 $S(h)=(A(h,t)+B(h,t))^2+8h$. The inverse branch equations give
 \begin{equation}\label{eq:threshold-comparison}
  S'(h)=-\frac{2(A-B)^2}{AB}\le0,\qquad 0<h<t .
 \end{equation}
-By continuity $S(t)=8t$. If $S(0)=8t$, the function $S$ would be
+On each closed subinterval of $(0,t)$ this makes $S$ nonincreasing.
+The endpoint limits extend this order to $[0,t]$, with $S(t)=8t$.
+If $S(0)=8t$, the function $S$ would be
 constant and $A=B$ throughout $(0,t)$. Subtracting the branch
 equations would give $k=0$ there, impossible for the nonzero
 polynomial $P$. Hence $(\alpha+\beta)^2>8t$. On a cycle $\alpha=\beta$,
@@ -1383,7 +1422,10 @@ so $\alpha(t)>\sqrt{2t}$. Apply this inequality at $t=t_-$.
 The undamped linear oscillator converts a turning displacement $Q$ into
 an axis speed $\omega_1 Q$. For the repelling cycle this conversion
 underestimates the impact threshold. The comparison uses both
-branches of the same autonomous orbit. We next ask what can be
+branches of the same autonomous orbit. It gives no prescribed
+margin of separation for a measuring instrument. Here $J$ is a
+modal speed. Inferring an applied impulse would additionally require
+a modal mass and the projection of the impulse. We next ask what can be
 inferred from an impact when the observed mode also exchanges energy
 with a second mode.
 
@@ -1409,7 +1451,10 @@ synthetic test case.
 
 Take uncoupled modal frequencies of $50$ and $175$ Hz. If $s$ denotes
 time in seconds, let $\tau=100\pi s$ and use primes for derivatives in
-$\tau$. The two modal displacements are $20x\,\um$ and $20w\,\um$.
+$\tau$. Use a common effective mass normalization
+for the two modes. Their signed modal displacements are $20x\,\um$
+and $20w\,\um$. A probe measuring their superposition would require
+a calibrated modal reconstruction.
 The first modal velocity is $2\pi v$ in $\mathrm{mm/s}$. Consider
 \begin{equation}\label{eq:forced-rotor}
 \begin{aligned}
@@ -1418,8 +1463,11 @@ The first modal velocity is $2\pi v$ in $\mathrm{mm/s}$. Consider
 \end{aligned}
 \end{equation}
 where $\gamma=0.015$ and $D(x)=0.015(7x^6+5ax^4+3bx^2+c)$.
-The skew velocity coupling models gyroscopic terms and contributes
-zero net power. Setting $\gamma=f_1=f_2=0$ recovers the septic equation
+Each $f_i$ denotes an applied modal acceleration divided by
+$L\omega_1^2$, with $L=20\,\um$ and $\omega_1=100\pi\,\mathrm{rad/s}$.
+The skew velocity coupling represents a gyroscopic term at the fixed
+spin speed. Its contributions $\gamma vh$ and $-\gamma hv$ to the
+scaled energy rate cancel. Setting $\gamma=f_1=f_2=0$ recovers the septic equation
 in the first mode. We take constant coefficients satisfying
 \[
  |a+6.890625|\le0.01,\qquad |b-b_0|\le0.01,\qquad
@@ -1431,7 +1479,9 @@ The nominal difference in damping is
 $D_{\mathrm B}(x)-D_{\mathrm A}(x)=0.045(12-10.954931640625)x^2$.
 At a displacement of $30\,\um$ ($x=1.5$), both damping coefficients
 are negative. The first mode can thus gain energy locally in either
-model. The signs at this displacement alone cannot predict the net
+model. This negative damping represents energy supplied by the
+driven system. The model does not attribute that energy to a passive
+bearing. The signs at this displacement alone cannot predict the net
 change over a complete excursion.
 
 We take loads and residuals to be Borel measurable on $\R$.
@@ -1449,6 +1499,15 @@ We use $J$ for the modal speed measured just after impact. At
 $8{,}000$ rpm a $150$ ms observation window spans $20$ shaft revolutions.
 The waiting time of $5$ s below follows from the bound on the
 number and duration of excursions.
+
+We distinguish the continuous peak from the recorded peak. Write
+$X(t)=20x(100\pi t)$ in $\um$ and $I_s=[s,s+0.15]$ in seconds.
+For a finite set of sample times $G\subset I_s$, suppose every
+$t\in I_s$ is within $\Delta/2$ seconds of some $u\in G$.
+This holds, for example, if the grid includes both endpoints and
+the gaps are at most $\Delta$. Let $m(u)$ be the reconstructed
+first-mode displacement, with $|m(u)-X(u)|\le\eta$ in $\um$.
+Set $\widehat M(s)=\max_{u\in G}|m(u)|$.
 
 \begin{theorem}\label{thm:rotor}
 For initial state $(x,v,w,h)=(0,v_0,0,0)$, the system
@@ -1469,6 +1528,13 @@ satisfies
 \]
 The bounds hold for either sign of $v_0$, throughout the indicated
 coefficient boxes and for every admissible load.
+In these three cases the sampled peak satisfies
+\begin{equation}\label{eq:sample}
+ M(s)-\eta-3000\pi\Delta\ \le\ \widehat M(s)\ \le\ M(s)+\eta .
+\end{equation}
+In particular, for $\Delta=0.001$ s and $\eta=6\,\um$ the first
+and third rows give $\widehat M(s)\le16\,\um$, and the second
+gives $\widehat M(s)>26\,\um$.
 \end{theorem}
 
 The two bands for A give a testable separation of responses.
@@ -1951,7 +2017,25 @@ In the large response the time between turns is bounded by
 $35.2/(100\pi)<0.15$ seconds. Every stated window therefore
 contains a displacement peak of at least $42\,\um$, and the strip
 bound gives the upper limit of $44\,\um$.
+
+Finally $|v|<3$ implies that $X$ is Lipschitz with constant
+$6000\pi$ in $\um/\mathrm{s}$. At a time maximizing $|X|$ in $I_s$,
+a sample within $\Delta/2$ loses at most $3000\pi\Delta$ in amplitude.
+The reconstruction adds at most $\eta$ to the loss. Every sample
+belongs to the window, giving the upper bound in \eqref{eq:sample}
+without any sampling penalty. At the stated resolution
+$42-6-3\pi>26$ and $10+6=16$.
 \end{proof}
+
+This separation gives a way to test the predicted contrast. Prepare
+the specified modal initial state, measure the residual loads, and
+compare the reconstructed peaks in a common window. The error budget
+must include leakage from the second mode. The uncertainty interval
+for the initial modal speed must lie inside the tested band. The
+sampling estimate gives no tolerance for errors in the other initial
+coordinates. The value $26\,\um$
+distinguishes the two response ranges under these assumptions.
+It has no independent status as a machine alarm threshold.
 
 \subsection{Decay after removal of the load}
 
@@ -2001,7 +2085,8 @@ where the residuals satisfy $|\delta_i|\le0.0025$ almost
 everywhere. Start the system at $(0,v_0,S(0),S'(0))$.
 For every phase $\phi$ and amplitude $A$ the solution is unique and
 global in forward time, and all the first-mode peak bounds in
-Theorem~\ref{thm:rotor} hold in the same time windows.
+Theorem~\ref{thm:rotor} hold in the same time windows, including
+\eqref{eq:sample} under the same sampling and error assumptions.
 \end{corollary}
 
 \begin{proof}
@@ -2009,8 +2094,8 @@ The prescribed harmonic part of $f_2$ is $S''+0.35S'+12.25S$.
 Replacing $(w,h)$ by $(w-S,h-S')$ leaves
 \eqref{eq:forced-rotor} with loads $(\delta_1,\delta_2)$ and initial
 state $(0,v_0,0,0)$. Indeed, $\gamma S'$ cancels the prescribed
-first-mode force. The translation is invertible and preserves $x$.
-Theorem~\ref{thm:rotor} now applies.
+first-mode force. The translation is invertible and preserves $x$, hence also $X$
+and the sampling assumptions. Theorem~\ref{thm:rotor} now applies.
 \end{proof}
 
 For $A=3/40$ the synchronous amplitude is $1.5\,\um$. Equating the
@@ -2021,7 +2106,9 @@ second-mode synchronous load amplitude to $r^2 e_2/(20\,\um)$ gives
  \qquad 1.10\,\um<e_2<1.11\,\um .
 \]
 Here $e_2$ is the second-mode equivalent eccentricity. The prescribed
-first-mode harmonic has amplitude $0.003$. Shaft eccentricity alone
+first-mode harmonic has amplitude $0.003$, equivalent to
+$8.4375$ nm under the same conversion, before adding the residual.
+Shaft eccentricity alone
 does not determine the modal amplitudes, relative phase or initial state.
 
 One can also dispense with phase matching in the first mode.
@@ -2029,7 +2116,10 @@ Take $A=3/50$ and keep the prescribed $f_2$ and initial state for
 this $A$. Any Borel measurable $f_1$ with $|f_1|\le0.0001$ almost everywhere
 works, including $f_1=0$, since $|\delta_1|\le |f_1|+\gamma r A
 \le0.0025$. The reference amplitude is $1.2\,\um$ and
-$0.88\,\um<e_2<0.89\,\um$. In this case $S$ serves as a reference
+$0.88\,\um<e_2<0.89\,\um$. If $f_1$ is itself a pure synchronous
+harmonic, the bound $0.0001$ here corresponds to at most $0.28125$ nm.
+In both examples only the second projection is of micrometre scale.
+In this last case $S$ serves as a reference
 for comparison and need not describe the motion before impact.
 
 \begin{remark}[Translation along a forced synchronous orbit]\label{rem:sync}
@@ -2050,7 +2140,7 @@ arcs apply without modification.
 The twelve numbered results are indexed by their \LaTeX{} labels
 in \texttt{audit/claims.csv}. The
 \href{https://github.com/kunfengphd/odd-septic-lienard/tree/main/T3.5R/audit}{verification files}
-give the types and axiom dependencies of 86 declarations, including
+give the types and axiom dependencies of 97 declarations, including
 those for the final remark. The table lists selected entry points in
 the \texttt{Rotor} namespace.
 \begin{center}
@@ -2072,9 +2162,10 @@ Drift at a double root & \texttt{PaperAnalysis.septic\_drift}\\
 Weak septic saddle & \texttt{Joint.theorem\_seven}, \texttt{Joint.open\_saddle}\\
 Degree-nine boundary and rays & \texttt{Ninth.critical\_ray}, \texttt{Ninth.classified\_rays}\\
 Release test and threshold & \texttt{Release.physical\_test}, \texttt{Release.theorem\_eight}\\
-Displacement and speed thresholds & \texttt{Release.impact\_gt\_release}\\
+Displacement and speed thresholds & \texttt{Release.mechanical\_tests}\\
 Forward well-posedness & \texttt{Supplement.forward}, \texttt{Supplement.forward\_sync}\\
 Reference arcs and forced response & \texttt{Join.all\_verified}\\
+Sampling and reconstruction & \texttt{Supplement.sample\_bounds}, \texttt{Supplement.sample\_rows}\\
 Unforced decay in B & \texttt{Skew.arbitrary\_initial}\\
 Synchronous loads & \texttt{Sync.example\_8000}, \texttt{Sync.independent}\\
 \bottomrule
@@ -2094,7 +2185,12 @@ propositional extensionality, classical choice and quotient soundness.
 
 The guide compares the hypotheses and conclusions in Lean and in
 the text. This comparison is separate from kernel verification. Some
-proofs use different intermediate estimates. The rotor calculations concern
+proofs use different intermediate estimates. For example, in
+Section~\ref{sec:shooting} the order of the physical displacement
+follows by a positive analytic factor. The printed fixed-section
+derivatives explain this identification. The two intermediate rows
+of the drift calculation have an additional rational arithmetic check.
+The rotor calculations concern
 a specified model with synthetic data. Application to a machine
 requires independent calibration and experimental tests.
 
@@ -2111,9 +2207,14 @@ the engineering setting and the quantities to be measured in the rotor
 example.
 
 \section*{Use of AI tools}
-AI tools assisted with developing and checking mathematical arguments,
-carrying out symbolic and interval calculations, writing and testing
-the Lean formalizations, and drafting and revising the manuscript.
+AI tools assisted with the half-orbit and fold arguments in
+Sections~2--4, the moment estimates and asymptotic calculations in
+Sections~5--7, and the threshold and comparison proofs in Sections~8--9.
+This work included the branch-sum argument in
+Proposition~\ref{prop:two-tests} and the sampling estimate
+\eqref{eq:sample}. AI tools also assisted with the symbolic and
+interval calculations, the Lean formalizations and their tests, and
+the drafting and revision of the manuscript.
 The author takes responsibility for the content of the paper.
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt plus 1pt minus 1pt}

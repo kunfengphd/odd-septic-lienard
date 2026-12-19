@@ -287,3 +287,141 @@ end
 #print axioms Rotor.Supplement.clock_large
 #print axioms Rotor.Supplement.B_strict
 #print axioms Rotor.Supplement.decay_estimate
+
+/-! Sampling the reconstructed first modal displacement. All sample times and the
+parameter Δ are in seconds. Measurements and their error η are in micrometres. -/
+noncomputable section
+namespace Rotor.Supplement
+open Trap
+
+variable {a b c v s Δ η : ℝ} {x p w y f g m : ℝ → ℝ} {G : Set ℝ}
+
+/-- G is a finite set in the window. Every time in the window has a sample
+within Δ/2. The pointwise error concerns signed modal displacement. -/
+structure Sampling (x : ℝ → ℝ) (s Δ η : ℝ) (G : Set ℝ) (m : ℝ → ℝ) : Prop where
+  finite : G.Finite
+  inside : G ⊆ Icc s (s+0.15)
+  near : ∀ t ∈ Icc s (s+0.15), ∃ u ∈ G, |t-u| ≤ Δ/2
+  error : ∀ u ∈ G, |m u - 20*x (u*(100*π))| ≤ η
+
+def sampledPeak (G : Set ℝ) (m : ℝ → ℝ) : ℝ := sSup ((fun t => |m t|) '' G)
+
+theorem sample_attained (h : Sampling x s Δ η G m) :
+    ∃ t ∈ G, sampledPeak G m = |m t| ∧ ∀ u ∈ G, |m u| ≤ |m t| := by
+  obtain ⟨z,hz,_⟩ := h.near s ⟨le_rfl,by linarith⟩
+  have hc := (h.finite.image (fun u => |m u|)).isCompact
+  obtain ⟨r,hr,hi⟩ := hc.exists_isMaxOn ⟨|m z|,mem_image_of_mem _ hz⟩
+    (continuousOn_id : ContinuousOn (fun u : ℝ => u) _)
+  have hm : IsGreatest ((fun u => |m u|) '' G) r := ⟨hr,fun _ hu => hi hu⟩
+  obtain ⟨t,ht,rfl⟩ := hr
+  exact ⟨t,ht,hm.csSup_eq,fun u hu => hi (mem_image_of_mem _ hu)⟩
+
+theorem modal_travel (h : Physical a b c f g v x p w y)
+    (hv : ∀ z ≥ 0, |p z| < 3) {u t : ℝ} (hu : 0 ≤ u) (ht : 0 ≤ t) :
+    |x t - x u| ≤ 3*|t-u| := by
+  have up (l r : ℝ) (hl : 0 ≤ l) (hr : l ≤ r) : |x r - x l| ≤ 3*|r-l| := by
+    have k := (h.sol r (hl.trans hr)).restrict hl hr le_rfl
+    have dx : ∀ᵐ z, z ∈ Icc l r → HasDerivAt x (p z) z := by
+      filter_upwards [k.dyn] with z hz hzt
+      exact (hz hzt).1
+    have dx' : ∀ᵐ z, z ∈ Icc l r → HasDerivAt (-x) (-p z) z := by
+      filter_upwards [dx] with z hz hzt
+      exact (hz hzt).neg
+    have one := travel hr k.acX dx (fun z hz => (abs_le.mp (hv z (hl.trans hz.1)).le).2)
+    have two := travel (v := fun z => -p z) hr k.acX.neg dx'
+      (fun z hz => by linarith [(abs_le.mp (hv z (hl.trans hz.1)).le).1])
+    simp only [Pi.neg_apply] at two
+    rw [abs_of_nonneg (sub_nonneg.mpr hr)]
+    exact abs_le.mpr ⟨by linarith,one⟩
+  rcases le_total u t with r | r
+  · exact up u t hu r
+  · rw [abs_sub_comm,abs_sub_comm t u]
+    exact up t u ht r
+
+/-- The lower bound accounts for sampling loss. Only the measurement
+error enters the upper bound since all sample times belong to the window. -/
+theorem sample_bounds (h : Physical a b c f g v x p w y)
+    (hv : ∀ z ≥ 0, |p z| < 3) (hs : 5 ≤ s) (k : Sampling x s Δ η G m) :
+    peak150 x s - (η+3000*π*Δ) ≤ sampledPeak G m ∧
+      sampledPeak G m ≤ peak150 x s + η := by
+  have hw : 0 < 100*π := by positivity
+  obtain ⟨t,ht,he,hm⟩ := peak150_attained
+    (h.sol ((s+0.15)*(100*π)) (mul_nonneg (by linarith) hw.le))
+    (s := s) (by linarith) le_rfl
+  obtain ⟨u,hu,hu'⟩ := k.near t ht
+  obtain ⟨z,hz,hz',hzmax⟩ := sample_attained k
+  have scale (q : ℝ) (hq : q ∈ Icc s (s+0.15)) : 0 ≤ q*(100*π) :=
+    mul_nonneg (by linarith [hq.1]) hw.le
+  have speed := modal_travel h hv (scale u (k.inside hu)) (scale t ht)
+  rw [← sub_mul,abs_mul,abs_of_pos hw] at speed
+  have dist := mul_le_mul_of_nonneg_right hu' hw.le
+  have tri (r z : ℝ) : abs (|r| - |z|) ≤ |r-z| := by
+    have lt := abs_add_le (r-z) z
+    have rt := abs_add_le (z-r) r
+    rw [sub_add_cancel] at lt
+    rw [sub_add_cancel,abs_sub_comm z r] at rt
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+  have err (q : ℝ) (hq : q ∈ G) : abs (|m q| - amplitude x q) ≤ η :=
+    (tri (m q) (20*x (q*(100*π)))).trans (k.error q hq)
+  have time : |amplitude x t - amplitude x u| ≤ 3000*π*Δ := by
+    unfold amplitude
+    apply (tri _ _).trans
+    rw [← mul_sub,abs_mul,abs_of_pos (by norm_num : (0:ℝ) < 20)]
+    linarith only [speed,dist]
+  rw [he,hz']
+  constructor
+  · linarith only [(abs_le.mp time).2,(abs_le.mp (err u hu)).1,hzmax u hu]
+  · linarith only [hm z (k.inside hz),(abs_le.mp (err z hz)).2]
+
+def Readout (a b c : ℝ) (f g : ℝ → ℝ) (v : ℝ) (Q : ℝ → Prop) : Prop :=
+  ∀ x p w y, Physical a b c f g v x p w y → ∀ s ≥ 5,
+    ∀ G m, Sampling x s 0.001 6 G m → Q (sampledPeak G m)
+
+theorem sample_low (r : Response a b c f g v (fun z => z ≤ 10)) :
+    Readout a b c f g v (fun z => z ≤ 16) := by
+  intro x p w y h s hs G m k
+  obtain ⟨vlim,limit⟩ := r.2 x p w y h
+  have le := (sample_bounds h (fun i hi => (vlim i hi).2.1) hs k).2
+  have small : peak150 x s ≤ 10 := limit s hs
+  linarith
+
+theorem sample_high (r : Response a b c f g v (fun z => 42 ≤ z ∧ z ≤ 44)) :
+    Readout a b c f g v (fun z => 26 < z) := by
+  intro x p w y h s hs G m k
+  obtain ⟨vlim,limit⟩ := r.2 x p w y h
+  have le := (sample_bounds h (fun i hi => (vlim i hi).2.1) hs k).1
+  have large : 42 ≤ peak150 x s := (limit s hs).1
+  linarith [Real.pi_lt_d2]
+
+/-- The three response rows imply separated finite-sample readouts. -/
+theorem sample_rows (a b c v : ℝ) (f g : ℝ → ℝ) (hf : Load f) (hg : Load g) :
+    (Calibration a b c 10.954931640625 →
+      (Shock v 11 → Readout a b c f g v (fun z => z ≤ 16)) ∧
+      (Shock v 12 → Readout a b c f g v (fun z => 26 < z))) ∧
+    (Calibration a b c 12 → 2*π*|v| ∈ Icc 10.95 12.05 →
+      Readout a b c f g v (fun z => z ≤ 16)) := by
+  obtain ⟨ha,hb⟩ := Rotor.Join.verified a b c f g v hf hg
+  exact ⟨fun ca => ⟨fun u => sample_low ((ha ca).1 u),fun u => sample_high ((ha ca).2 u)⟩,
+    fun cb u => sample_low (hb cb u)⟩
+
+theorem sample_sync (A φ : ℝ) {Q : ℝ → Prop} (hf : Load f) (hg : Load g)
+    (r : Readout a b c f g v Q)
+    (h : Sync.Physical A φ a b c (Sync.first A φ f) (Sync.second A φ g) v x p w y)
+    (hs : 5 ≤ s) (k : Sampling x s 0.001 6 G m) : Q (sampledPeak G m) :=
+  r _ _ _ _ (Sync.remove_sync hf hg h) _ hs _ _ k
+
+theorem first_projection_nm :
+    1000*20*(0.003:ℝ)/(8/3)^2 = 8.4375 ∧
+    1000*20*(0.0001:ℝ)/(8/3)^2 = 0.28125 := by norm_num
+
+end Rotor.Supplement
+end
+
+#print axioms Rotor.Supplement.sample_attained
+#print axioms Rotor.Supplement.modal_travel
+#print axioms Rotor.Supplement.sample_bounds
+#print axioms Rotor.Supplement.sample_low
+#print axioms Rotor.Supplement.sample_high
+#print axioms Rotor.Supplement.sample_rows
+#print axioms Rotor.Supplement.sample_sync
+#print axioms Rotor.Supplement.first_projection_nm

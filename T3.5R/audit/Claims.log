@@ -451,6 +451,21 @@ Rotor.Release.impact_gt_release {μ : Rotor.OddOrbit.Model} {C c L ω : ℝ} (h 
       Rotor.Release.ImpactTest (Rotor.OddRotate.vary μ c) t ∧
         ω * Rotor.Release.peakQ L t < ω * L * Rotor.OddOrbit.α (Rotor.OddRotate.vary μ c) t
 'Rotor.Release.impact_gt_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.mechanical_iff {μ : Rotor.OddOrbit.Model} {x v : ℝ → ℝ} {s : ℝ} :
+  Rotor.Release.MechanicalAt μ x v s ↔ Rotor.OddOrbit.SolvesAt μ x (Rotor.Release.ordinate μ x v) s
+'Rotor.Release.mechanical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.mechanical_evolution {μ : Rotor.OddOrbit.Model} (h : Rotor.DGlobal.coeff μ) (a b : ℝ) :
+  ∃ x v,
+    x 0 = a ∧
+      v 0 = b ∧
+        (∀ s ≥ 0, Rotor.Release.MechanicalAt μ x v s) ∧
+          ∀ (X V : ℝ → ℝ),
+            X 0 = a → V 0 = b → (∀ s ≥ 0, Rotor.Release.MechanicalAt μ X V s) → ∀ s ≥ 0, (x s, v s) = (X s, V s)
+'Rotor.Release.mechanical_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.mechanical_tests {μ : Rotor.OddOrbit.Model} {C c L ω : ℝ} (h : Rotor.DGlobal.coeff μ)
+  (hf : Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) C) (hc : c ∈ Set.Ioo 0 C) (hL : 0 < L) (hω : 0 < ω) :
+  ∃ t, Rotor.Release.MechanicalTests (Rotor.OddRotate.vary μ c) L ω t
+'Rotor.Release.mechanical_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
 Rotor.Supplement.forward {a b c B : ℝ} {f g : ℝ → ℝ} (par : Rotor.Trap.Calibration a b c B) (hf : Rotor.Trap.Load f)
   (hg : Rotor.Trap.Load g) (v : ℝ) :
   ∃ x p w y,
@@ -545,6 +560,31 @@ Rotor.Supplement.decay_estimate {q K : ℝ} (hq : 6e-4 ≤ q) (hu : q ≤ K) (x 
       (2 * 12.25 + 1 + 2 * 0.35 ^ 2 + 2 * 15e-3 ^ 2 - 2 * N * 0.35) * w ^ 2;
   Rotor.Skew.R K q x y w z + Rotor.Skew.V x y w z ≤ bound ∧ bound ≤ 0
 'Rotor.Supplement.decay_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.sample_attained {s Δ η : ℝ} {x m : ℝ → ℝ} {G : Set ℝ} (h : Rotor.Supplement.Sampling x s Δ η G m) :
+  ∃ t ∈ G, Rotor.Supplement.sampledPeak G m = |m t| ∧ ∀ u ∈ G, |m u| ≤ |m t|
+'Rotor.Supplement.sample_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.modal_travel {a b c v : ℝ} {x p w y f g : ℝ → ℝ} (h : Rotor.Trap.Physical a b c f g v x p w y)
+  (hv : ∀ z ≥ 0, |p z| < 3) {u t : ℝ} (hu : 0 ≤ u) (ht : 0 ≤ t) : |x t - x u| ≤ 3 * |t - u|
+'Rotor.Supplement.modal_travel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.sample_bounds {a b c v s Δ η : ℝ} {x p w y f g m : ℝ → ℝ} {G : Set ℝ}
+  (h : Rotor.Trap.Physical a b c f g v x p w y) (hv : ∀ z ≥ 0, |p z| < 3) (hs : 5 ≤ s)
+  (k : Rotor.Supplement.Sampling x s Δ η G m) :
+  Rotor.Trap.peak150 x s - (η + 3000 * Real.pi * Δ) ≤ Rotor.Supplement.sampledPeak G m ∧
+    Rotor.Supplement.sampledPeak G m ≤ Rotor.Trap.peak150 x s + η
+'Rotor.Supplement.sample_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.sample_low {a b c v : ℝ} {f g : ℝ → ℝ} (r : Rotor.Trap.Response a b c f g v fun z => z ≤ 10) :
+  Rotor.Supplement.Readout a b c f g v fun z => z ≤ 16
+'Rotor.Supplement.sample_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.sample_high {a b c v : ℝ} {f g : ℝ → ℝ}
+  (r : Rotor.Trap.Response a b c f g v fun z => 42 ≤ z ∧ z ≤ 44) : Rotor.Supplement.Readout a b c f g v fun z => 26 < z
+'Rotor.Supplement.sample_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.sample_rows (a b c v : ℝ) (f g : ℝ → ℝ) (hf : Rotor.Trap.Load f) (hg : Rotor.Trap.Load g) :
+  (Rotor.Trap.Calibration a b c 10.954931640625 →
+      (Rotor.Trap.Shock v 11 → Rotor.Supplement.Readout a b c f g v fun z => z ≤ 16) ∧
+        (Rotor.Trap.Shock v 12 → Rotor.Supplement.Readout a b c f g v fun z => 26 < z)) ∧
+    (Rotor.Trap.Calibration a b c 12 →
+      2 * Real.pi * |v| ∈ Set.Icc 10.95 12.05 → Rotor.Supplement.Readout a b c f g v fun z => z ≤ 16)
+'Rotor.Supplement.sample_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 Rotor.Supplement.forward_sync {a b c B : ℝ} {f g : ℝ → ℝ} (par : Rotor.Trap.Calibration a b c B)
   (hf : Rotor.Trap.Load f) (hg : Rotor.Trap.Load g) (A φ v : ℝ) :
   ∃ x p w y,
@@ -601,6 +641,14 @@ Rotor.Supplement.scales :
           1000 * 20 * 25e-4 / (8 / 3) ^ 2 = 7.03125 ∧
             15e-3 * (8 / 3) * (3 / 40) = 3e-3 ∧ 36 * 35.2 / (100 * Real.pi) < 5 ∧ 35.2 / (100 * Real.pi) < 0.15
 'Rotor.Supplement.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.sample_sync {a b c v s : ℝ} {x p w y f g m : ℝ → ℝ} {G : Set ℝ} (A φ : ℝ) {Q : ℝ → Prop}
+  (hf : Rotor.Trap.Load f) (hg : Rotor.Trap.Load g) (r : Rotor.Supplement.Readout a b c f g v Q)
+  (h : Rotor.Sync.Physical A φ a b c (Rotor.Sync.first A φ f) (Rotor.Sync.second A φ g) v x p w y) (hs : 5 ≤ s)
+  (k : Rotor.Supplement.Sampling x s 1e-3 6 G m) : Q (Rotor.Supplement.sampledPeak G m)
+'Rotor.Supplement.sample_sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.first_projection_nm :
+  1000 * 20 * 3e-3 / (8 / 3) ^ 2 = 8.4375 ∧ 1000 * 20 * 1e-4 / (8 / 3) ^ 2 = 0.28125
+'Rotor.Supplement.first_projection_nm' depends on axioms: [propext, Classical.choice, Quot.sound]
 Rotor.Supplement.translated (D : ℝ → ℝ) (X V H F u p y δ : ℝ) :
   -(X + u) - D (X + u) * (V + p) + 15e-3 * (H + y) + (F + δ) - (-X - D X * V + 15e-3 * H + F) =
     -u - (D (X + u) * p + (D (X + u) - D X) * V) + 15e-3 * y + δ
@@ -1060,6 +1108,60 @@ constructor:
                                   (Rotor.DGlobal.ToCycle μ (Rotor.OddOrbit.α μ r) x y ↔
                                     scale * Rotor.OddOrbit.α μ t < scale * |y 0|)) :
     Rotor.Release.ImpactTest μ t
+def Rotor.Release.MechanicalAt : Rotor.OddOrbit.Model → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop :=
+fun μ x v s => HasDerivAt x (v s) s ∧ HasDerivAt v (-x s - μ.ε * Rotor.OddOrbit.polynomial μ (x s ^ 2) * v s) s
+def Rotor.Release.ordinate : Rotor.OddOrbit.Model → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun μ x v s => v s + Rotor.OddOrbit.force μ (x s)
+def Rotor.Release.toMechanical : Rotor.OddOrbit.Model → ℝ × ℝ → ℝ × ℝ :=
+fun μ z => (z.1, z.2 - Rotor.OddOrbit.force μ z.1)
+def Rotor.Release.ThreeOutcomes : Rotor.OddOrbit.Model → Set (ℝ × ℝ) → Set (ℝ × ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun μ Γ Λ x v m d =>
+  (Rotor.DGlobal.ToOrigin x v ↔ m < d) ∧
+    ((∀ s ≥ 0, (x s, v s) ∈ Rotor.Release.toMechanical μ '' Γ) ↔ m = d) ∧
+      (Rotor.DGlobal.NearOrbit (Rotor.Release.toMechanical μ '' Λ) x v ↔ d < m)
+structure Rotor.Release.MechanicalTests (μ : Rotor.OddOrbit.Model) (L ω t : ℝ) : Prop
+number of parameters: 4
+fields:
+  Rotor.Release.MechanicalTests.release : Rotor.Release.ReleaseTest μ L t
+  Rotor.Release.MechanicalTests.impact : Rotor.Release.ImpactTest μ t
+  Rotor.Release.MechanicalTests.strict : ω * Rotor.Release.peakQ L t < ω * L * Rotor.OddOrbit.α μ t
+  Rotor.Release.MechanicalTests.tests : ∃ r Γ Λ,
+      t < r ∧
+        Rotor.OddOrbit.live μ r ∧
+          Rotor.OddOrbit.E μ r = 0 ∧
+            Rotor.OddOrbit.Attracting μ (Rotor.OddOrbit.α μ r) ∧
+              Rotor.OddOrbit.Orbit μ Γ ∧
+                (0, Rotor.OddOrbit.α μ t) ∈ Γ ∧
+                  Rotor.OddOrbit.Orbit μ Λ ∧
+                    (0, Rotor.OddOrbit.α μ r) ∈ Λ ∧
+                      ∀ (x v : ℝ → ℝ),
+                        (∀ s ≥ 0, Rotor.Release.MechanicalAt μ x v s) →
+                          (∀ Q > 0,
+                              x 0 = Q / L →
+                                v 0 = 0 → Rotor.Release.ThreeOutcomes μ Γ Λ x v Q (Rotor.Release.peakQ L t)) ∧
+                            (x 0 = 0 →
+                              Rotor.Release.ThreeOutcomes μ Γ Λ x v (ω * L * |v 0|) (ω * L * Rotor.OddOrbit.α μ t))
+constructor:
+  Rotor.Release.MechanicalTests.mk {μ : Rotor.OddOrbit.Model} {L ω t : ℝ} (release : Rotor.Release.ReleaseTest μ L t)
+    (impact : Rotor.Release.ImpactTest μ t) (strict : ω * Rotor.Release.peakQ L t < ω * L * Rotor.OddOrbit.α μ t)
+    (tests :
+      ∃ r Γ Λ,
+        t < r ∧
+          Rotor.OddOrbit.live μ r ∧
+            Rotor.OddOrbit.E μ r = 0 ∧
+              Rotor.OddOrbit.Attracting μ (Rotor.OddOrbit.α μ r) ∧
+                Rotor.OddOrbit.Orbit μ Γ ∧
+                  (0, Rotor.OddOrbit.α μ t) ∈ Γ ∧
+                    Rotor.OddOrbit.Orbit μ Λ ∧
+                      (0, Rotor.OddOrbit.α μ r) ∈ Λ ∧
+                        ∀ (x v : ℝ → ℝ),
+                          (∀ s ≥ 0, Rotor.Release.MechanicalAt μ x v s) →
+                            (∀ Q > 0,
+                                x 0 = Q / L →
+                                  v 0 = 0 → Rotor.Release.ThreeOutcomes μ Γ Λ x v Q (Rotor.Release.peakQ L t)) ∧
+                              (x 0 = 0 →
+                                Rotor.Release.ThreeOutcomes μ Γ Λ x v (ω * L * |v 0|) (ω * L * Rotor.OddOrbit.α μ t))) :
+    Rotor.Release.MechanicalTests μ L ω t
 structure Rotor.Trap.Load (f : ℝ → ℝ) : Prop
 number of parameters: 1
 fields:
@@ -1092,6 +1194,52 @@ fun A φ a b c F G v Q =>
               |x t| < 2.2 ∧
                 |p t| < 3 ∧ Rotor.Trap.auxE (w t - Rotor.Sync.S A φ t) (y t - Rotor.Sync.H A φ t) ≤ 784e-4) ∧
             ∀ s ≥ 5, Q (Rotor.Trap.peak150 x s)
+structure Rotor.Trap.Calibration (a b c B : ℝ) : Prop
+number of parameters: 4
+fields:
+  Rotor.Trap.Calibration.ha : |a + 6.890625| ≤ 1e-2
+  Rotor.Trap.Calibration.hb : |b - B| ≤ 1e-2
+  Rotor.Trap.Calibration.hc : |c - 5e-2| ≤ 1e-2
+  Rotor.Trap.Calibration.nom : B = 10.954931640625 ∨ B = 12
+constructor:
+  Rotor.Trap.Calibration.mk {a b c B : ℝ} (ha : |a + 6.890625| ≤ 1e-2) (hb : |b - B| ≤ 1e-2) (hc : |c - 5e-2| ≤ 1e-2)
+    (nom : B = 10.954931640625 ∨ B = 12) : Rotor.Trap.Calibration a b c B
+def Rotor.Trap.Shock : ℝ → ℝ → Prop :=
+fun v d => |2 * Real.pi * |v| - d| ≤ 5e-2
+def Rotor.Trap.Response : ℝ → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → (ℝ → Prop) → Prop :=
+fun a b c f g v Q =>
+  (∃ x p w y, Rotor.Trap.Physical a b c f g v x p w y) ∧
+    ∀ (x p w y : ℝ → ℝ),
+      Rotor.Trap.Physical a b c f g v x p w y →
+        (∀ t ≥ 0, |x t| < 2.2 ∧ |p t| < 3 ∧ Rotor.Trap.auxE (w t) (y t) ≤ 784e-4) ∧ ∀ s ≥ 5, Q (Rotor.Trap.peak150 x s)
+def Rotor.Join.Mechanical : Prop :=
+∀ (a b c : ℝ) (f g : ℝ → ℝ) (v : ℝ),
+  Rotor.Trap.Load f →
+    Rotor.Trap.Load g →
+      (Rotor.Trap.Calibration a b c 10.954931640625 →
+          (Rotor.Trap.Shock v 11 → Rotor.Trap.Response a b c f g v fun m => m ≤ 10) ∧
+            (Rotor.Trap.Shock v 12 → Rotor.Trap.Response a b c f g v fun m => 42 ≤ m ∧ m ≤ 44)) ∧
+        (Rotor.Trap.Calibration a b c 12 →
+          2 * Real.pi * |v| ∈ Set.Icc 10.95 12.05 → Rotor.Trap.Response a b c f g v fun m => m ≤ 10)
+structure Rotor.Supplement.Sampling (x : ℝ → ℝ) (s Δ η : ℝ) (G : Set ℝ) (m : ℝ → ℝ) : Prop
+number of parameters: 6
+fields:
+  Rotor.Supplement.Sampling.finite : G.Finite
+  Rotor.Supplement.Sampling.inside : G ⊆ Set.Icc s (s + 0.15)
+  Rotor.Supplement.Sampling.near : ∀ t ∈ Set.Icc s (s + 0.15), ∃ u ∈ G, |t - u| ≤ Δ / 2
+  Rotor.Supplement.Sampling.error : ∀ u ∈ G, |m u - 20 * x (u * (100 * Real.pi))| ≤ η
+constructor:
+  Rotor.Supplement.Sampling.mk {x : ℝ → ℝ} {s Δ η : ℝ} {G : Set ℝ} {m : ℝ → ℝ} (finite : G.Finite)
+    (inside : G ⊆ Set.Icc s (s + 0.15)) (near : ∀ t ∈ Set.Icc s (s + 0.15), ∃ u ∈ G, |t - u| ≤ Δ / 2)
+    (error : ∀ u ∈ G, |m u - 20 * x (u * (100 * Real.pi))| ≤ η) : Rotor.Supplement.Sampling x s Δ η G m
+def Rotor.Supplement.sampledPeak : Set ℝ → (ℝ → ℝ) → ℝ :=
+fun G m => sSup ((fun t => |m t|) '' G)
+def Rotor.Supplement.Readout : ℝ → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → (ℝ → Prop) → Prop :=
+fun a b c f g v Q =>
+  ∀ (x p w y : ℝ → ℝ),
+    Rotor.Trap.Physical a b c f g v x p w y →
+      ∀ s ≥ 5,
+        ∀ (G : Set ℝ) (m : ℝ → ℝ), Rotor.Supplement.Sampling x s 1e-3 6 G m → Q (Rotor.Supplement.sampledPeak G m)
 module PaperGlobal 11
 constant	PaperGlobal	definition	Rotor.DGlobal.StableRest	propext,Classical.choice,Quot.sound	safe
 constant	PaperGlobal	theorem	_private.PaperGlobal.0.Rotor.DGlobal.zero_prefix	propext,Classical.choice,Quot.sound	safe
@@ -1115,18 +1263,44 @@ constant	PaperAnalysis	definition	Rotor.PaperAnalysis.mixed	propext,Classical.ch
 constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.septic_scaling	propext,Classical.choice,Quot.sound	safe
 constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.constant_shift	propext,Classical.choice,Quot.sound	safe
 constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.identify_direction	propext,Classical.choice,Quot.sound	safe
-module PaperImpact 11
+module PaperImpact 37
 constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.OddOrbit.live.sum_lower	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	theorem	Rotor.Release.impact_gt_release	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	definition	Rotor.Release.ordinate	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	definition	Rotor.Release.MechanicalAt	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.Release.classify	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.MechanicalTests.strict	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	theorem	Rotor.Release.peakQ.eq_1	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.ordinate.eq_1	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	theorem	Rotor.OddOrbit.branchSum._proof_1	propext	safe
+constant	PaperImpact	definition	Rotor.Release.MechanicalTests.recOn	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.MechanicalTests.tests	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	theorem	Rotor.OddOrbit.live.strict_sum	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	theorem	Rotor.OddOrbit.branchSum.eq_1	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	theorem	Rotor.OddOrbit.live.branchSum_deriv	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.mechanical_iff	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.OddOrbit.live.sum_decreases	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.Release.rest_iff	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.MechanicalAt._proof_1	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.toMechanical.eq_1	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.MechanicalTests.release	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	inductive	Rotor.Release.MechanicalTests	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	constructor	Rotor.Release.MechanicalTests.mk	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.mechanical_evolution	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.Release.in_mechanical_coordinates	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.ThreeOutcomes.eq_1	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.OddOrbit.nonflat	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	definition	Rotor.Release.ThreeOutcomes	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	definition	Rotor.Release.MechanicalTests.mk._flat_ctor	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.Release.near_iff	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.Release.carry_near	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	definition	Rotor.OddOrbit.branchSum	propext,Classical.choice,Quot.sound	safe
 constant	PaperImpact	theorem	Rotor.OddOrbit.live.axis_gt_turn	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	definition	Rotor.Release.MechanicalTests.casesOn	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.mechanical_tests	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	definition	Rotor.Release.toMechanical	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.MechanicalTests.impact	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	recursor	Rotor.Release.MechanicalTests.rec	propext,Classical.choice,Quot.sound	safe
 module PaperRelease 8
 constant	PaperRelease	theorem	Rotor.OddOrbit.SolvesAt.mechanical	propext,Classical.choice,Quot.sound	safe
 constant	PaperRelease	theorem	Rotor.Release.high_release	propext,Classical.choice,Quot.sound	safe
@@ -1136,17 +1310,23 @@ constant	PaperRelease	theorem	Rotor.Release.threshold.eq_1	propext,Classical.cho
 constant	PaperRelease	theorem	_private.PaperRelease.0.Rotor.Release.slice_second	propext,Classical.choice,Quot.sound	safe
 constant	PaperRelease	theorem	Rotor.ReleaseJet.det3_limit	propext,Classical.choice,Quot.sound	safe
 constant	PaperRelease	theorem	Rotor.Release.fixed_strength_det	propext,Classical.choice,Quot.sound	safe
-module RotorAdd 43
+module RotorAdd 65
 constant	RotorAdd	theorem	Rotor.Supplement.nominal_contrast._simp_1_2	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.sample_low	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.forward	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	definition	Rotor.Supplement.linked._unsafe_rec		partial
+constant	RotorAdd	theorem	Rotor.Supplement.sample_attained	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.first_projection_nm	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.translated	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.smallA_example	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.modal_travel	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	definition	Rotor.Supplement.linked.match_1		safe
 constant	RotorAdd	theorem	Rotor.Supplement.smallA_example._proof_1_1		safe
 constant	RotorAdd	theorem	Rotor.Trap.Shock.eq_1	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.forward_sync	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.row_totals	propext	safe
+constant	RotorAdd	definition	Rotor.Supplement.Sampling.recOn	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.sample_rows	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.harmonic_loads	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.first_variation	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.clock_small	propext,Classical.choice,Quot.sound	safe
@@ -1154,30 +1334,46 @@ constant	RotorAdd	definition	Rotor.Supplement.linked._f		safe
 constant	RotorAdd	theorem	Rotor.Supplement.clock_large	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.positive_strip	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	definition	Rotor.Supplement.nominal	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.sample_bounds	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	definition	Rotor.Supplement.linked		safe
+constant	RotorAdd	theorem	Rotor.Supplement.Sampling.finite	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_3	propext	safe
 constant	RotorAdd	theorem	Rotor.Supplement.strip_polynomials	propext,Classical.choice,Quot.sound	safe
-constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_5	propext	safe
-constant	RotorAdd	theorem	Rotor.Supplement.B_strict	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.Sampling.near	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.decay_estimate	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.B_strict	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.Readout._proof_2	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_5	propext	safe
 constant	RotorAdd	theorem	Rotor.Supplement.aux_bound	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.Readout._proof_1	propext	safe
+constant	RotorAdd	definition	Rotor.Supplement.sampledPeak	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.Sampling.mk._flat_ctor	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.sample_sync	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	definition	Rotor.Supplement.linked._sunfold		safe
 constant	RotorAdd	theorem	Rotor.Supplement.smallA_example._proof_1_2		safe
 constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_1	propext	safe
 constant	RotorAdd	theorem	Rotor.Supplement.scales	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.difference_law	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.Sampling.error	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	definition	Rotor.Supplement.summaries		safe
 constant	RotorAdd	theorem	Rotor.Supplement.stop_margin._proof_1_1		safe
 constant	RotorAdd	theorem	Rotor.Supplement.stop_margin	propext,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.nominal_contrast	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.Sampling.inside	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.Readout	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.damping_data	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.rest_friction	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	recursor	Rotor.Supplement.Sampling.rec	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.sample_high	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.second_speed	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.first_energy	propext,Classical.choice,Quot.sound	safe
-constant	RotorAdd	definition	Rotor.Supplement.rowData	propext	safe
 constant	RotorAdd	theorem	Rotor.Supplement.row_totals._proof_1_1	propext	safe
+constant	RotorAdd	inductive	Rotor.Supplement.Sampling	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.rowData	propext	safe
+constant	RotorAdd	constructor	Rotor.Supplement.Sampling.mk	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_6	propext,Classical.choice,Quot.sound	safe
 constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_2	propext	safe
 constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_7	propext	safe
 constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_4	propext	safe
+constant	RotorAdd	definition	Rotor.Supplement.Sampling.casesOn	propext,Classical.choice,Quot.sound	safe
 all 5 modules loaded

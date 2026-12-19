@@ -147,6 +147,12 @@ import JoinAll
 #print axioms Rotor.OddOrbit.live.axis_gt_turn
 #check Rotor.Release.impact_gt_release
 #print axioms Rotor.Release.impact_gt_release
+#check Rotor.Release.mechanical_iff
+#print axioms Rotor.Release.mechanical_iff
+#check Rotor.Release.mechanical_evolution
+#print axioms Rotor.Release.mechanical_evolution
+#check Rotor.Release.mechanical_tests
+#print axioms Rotor.Release.mechanical_tests
 #check Rotor.Supplement.forward
 #print axioms Rotor.Supplement.forward
 #check Rotor.Join.all_verified
@@ -187,6 +193,18 @@ import JoinAll
 #print axioms Rotor.Supplement.B_strict
 #check Rotor.Supplement.decay_estimate
 #print axioms Rotor.Supplement.decay_estimate
+#check Rotor.Supplement.sample_attained
+#print axioms Rotor.Supplement.sample_attained
+#check Rotor.Supplement.modal_travel
+#print axioms Rotor.Supplement.modal_travel
+#check Rotor.Supplement.sample_bounds
+#print axioms Rotor.Supplement.sample_bounds
+#check Rotor.Supplement.sample_low
+#print axioms Rotor.Supplement.sample_low
+#check Rotor.Supplement.sample_high
+#print axioms Rotor.Supplement.sample_high
+#check Rotor.Supplement.sample_rows
+#print axioms Rotor.Supplement.sample_rows
 #check Rotor.Supplement.forward_sync
 #print axioms Rotor.Supplement.forward_sync
 #check Rotor.Sync.verified
@@ -197,6 +215,10 @@ import JoinAll
 #print axioms Rotor.Sync.independent
 #check Rotor.Supplement.scales
 #print axioms Rotor.Supplement.scales
+#check Rotor.Supplement.sample_sync
+#print axioms Rotor.Supplement.sample_sync
+#check Rotor.Supplement.first_projection_nm
+#print axioms Rotor.Supplement.first_projection_nm
 #check Rotor.Supplement.translated
 #print axioms Rotor.Supplement.translated
 #check Rotor.Supplement.first_variation
@@ -223,9 +245,21 @@ import JoinAll
 #print Rotor.ReleaseJet.Regular
 #print Rotor.Release.ReleaseTest
 #print Rotor.Release.ImpactTest
+#print Rotor.Release.MechanicalAt
+#print Rotor.Release.ordinate
+#print Rotor.Release.toMechanical
+#print Rotor.Release.ThreeOutcomes
+#print Rotor.Release.MechanicalTests
 #print Rotor.Trap.Load
 #print Rotor.Trap.Physical
 #print Rotor.Sync.Outcome
+#print Rotor.Trap.Calibration
+#print Rotor.Trap.Shock
+#print Rotor.Trap.Response
+#print Rotor.Join.Mechanical
+#print Rotor.Supplement.Sampling
+#print Rotor.Supplement.sampledPeak
+#print Rotor.Supplement.Readout
 
 /-! Inventory the five paper modules separately. -/
 open Lean

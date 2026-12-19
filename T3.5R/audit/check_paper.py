@@ -2,7 +2,7 @@
 
 Use lake env python -B ../audit/check_paper.py --base ../fresh-build --out ../paper-build
 after the primary build. Use a new output directory. In the absence of these
-arguments, verify recorded evidence and the LaTeX statement inventory only.
+arguments, verify the complete reviewed text, statement inventory and recorded evidence.
 """
 from pathlib import Path
 import argparse, csv, hashlib, json, os, re, shutil, subprocess, sys
@@ -14,6 +14,39 @@ import check_frontier as cf
 PROOFS = ['PaperGlobal', 'PaperAnalysis', 'PaperImpact', 'PaperRelease', 'RotorAdd']
 D = cf.digest
 require = cf.ensure
+
+
+# The arXiv archive keeps the paper above anc/ and renames logs to .txt.
+# Logical paths refer to the source tree. Only fixed paths are read.
+PAPER_INPUTS = (
+    '../main.tex', 'claims.csv', 'Claims.lean', 'Claims.log', 'paper-build.csv',
+    'paper-replay.log', 'paper-replay.plan', 'ReplayExpansion.lean', 'check_paper.py',
+    '../lean/SHA256SUMS',
+) + tuple(m + '.lean' for m in PROOFS)
+
+
+def review_record(here, paper):
+    """Bind the reviewed text, including hypotheses outside result environments,
+    to its statement index, proof sources and stored evidence. Normalize LF only.
+    """
+    lines = []
+    for name in PAPER_INPUTS:
+        p = paper if name == '../main.tex' else here / name
+        if p.suffix == '.log' and not p.is_file():
+            p = p.with_suffix('.txt')
+        data = p.read_text('utf-8').encode('utf-8')
+        lines.append(hashlib.sha256(data).hexdigest() + '  ' + name)
+    return '\n'.join(lines) + '\n'
+
+
+def verify_review(here, paper):
+    reviewed = (here / 'paper.sha256').read_text('utf-8')
+    current = review_record(here, paper)
+    if current != reviewed:
+        old = set(reviewed.splitlines())
+        changed = [line[66:] for line in current.splitlines() if line not in old]
+        require(False, 'Reviewed paper or evidence changed. Recheck the correspondence: '
+                + ', '.join(changed or ['paper.sha256']))
 
 
 def inventory(paper):
@@ -28,6 +61,7 @@ def inventory(paper):
 
 
 def targets(here, paper):
+    verify_review(here, paper)
     with (here / 'claims.csv').open(encoding='utf-8', newline='') as fp:
         rows = list(csv.DictReader(fp))
     expected = inventory(paper)
@@ -95,7 +129,8 @@ def build(here, root, base, out, names):
                 D(base/(m+'.olean')) == state[m][1], m + ' base')
     def run(cmd, name):
         print('Checking', name, flush=True)
-        r = subprocess.run(['lean','-s65536','-j1',*cmd], cwd=out, env=env,
+        stack = '-s65536' if name in PROOFS else '-s16384'
+        r = subprocess.run(['lean', stack, '-j1',*cmd], cwd=out, env=env,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         (out/(name+'.log')).write_bytes(r.stdout)
         require(r.returncode == 0 and all(x not in r.stdout for x in
@@ -123,7 +158,10 @@ def main():
     cf.verify_manifest()
     require(bool(a.base) == bool(a.out), 'pass both --base and --out')
     paper = ROOT/'main.tex'
-    if not paper.is_file():
+    if ROOT.name == 'anc' and (ROOT.parent/'main.tex').is_file():
+        require(not paper.is_file(), 'Ambiguous paper location in ancillary directory')
+        paper = ROOT.parent/'main.tex'
+    elif not paper.is_file():
         paper = ROOT.parent/'main.tex'
     names = targets(HERE, paper)
     require(plan(HERE) == (HERE/'paper-replay.plan').read_text('utf8').splitlines(), 'plan')
