@@ -37,7 +37,7 @@
 \author{Kun Feng\\[3pt]
 \small Beijing University of Chemical Technology, Beijing, China\\[-1pt]
 \small\href{mailto:kunfengphd@gmail.com}{\texttt{kunfengphd@gmail.com}}}
-\date{\small December 18, 2026}
+\date{\small December 19, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,7 +55,9 @@ of the fold domain has optimal regularity $C^{1,1/(n-2)}$ at the origin.
 We compute its first two expansion coefficients. For a septic primitive we prove
 that the fold surface has negative Gaussian curvature in a uniform
 weak-damping regime. A release from rest gives a one-sided quadratic
-law for access to the outer cycle. In a forced two-mode rotor model,
+law for access to the outer cycle. For the same repelling cycle, the critical impact speed at equilibrium
+strictly exceeds the natural angular frequency times the critical
+release displacement. In a forced two-mode rotor model,
 interval bounds separate post-impact responses near 11 and 12 mm/s.
 \end{abstract}
 \noindent{\small\textit{2020 Mathematics Subject Classification.}
@@ -72,8 +74,8 @@ vibrating mode. The balance of energy over the entire excursion then
 determines whether the motion grows or decays.
 
 The two-mode example in Section~\ref{sec:rotor} illustrates the
-consequence for condition monitoring. At $8{,}000$ rpm, two model
-rotors have the same linear damping and the same post-impact modal
+consequence for condition monitoring. At $8{,}000$ rpm, the two nominal
+models have the same linear damping and the same post-impact modal
 speed of $12\,\mathrm{mm/s}$. In every $150$ ms window starting at
 least $5$ s after impact, the peak absolute first-mode displacement
 is $42$--$44\,\um$ in one model and at most $10\,\um$ in the other.
@@ -108,6 +110,8 @@ holds for $R$, since each $d_j$ is multiplied by
 $(2j+1)j(j-1)(j-2)>0$ in $T'''$. Individual
 intermediate coefficients can be negative. For instance,
 $R(z)=z^3-z^4+z^5$ gives $T'''(z)=42-216z+660z^2>0$.
+An interior zero is also possible. For
+$R(z)=10z^3/7-5z^4/9+z^5/11$ one has $T'''(z)=60(z-1)^2$.
 
 Counting cycles in \eqref{eq:system} is a restricted form of the
 second part of Hilbert's sixteenth problem. For a primitive of
@@ -252,8 +256,8 @@ and $H_y$, respectively. We call $t$ regular if $\alpha\beta>0$.
 A zero endpoint need not be reached in finite physical time.
 
 \begin{lemma}\label{lem:shooting}
-The gap is jointly continuous in the peak height and the parameters,
-and real analytic at regular heights. All its zeros are regular.
+For fixed $R$, the gap is jointly continuous in $(t,\eps,a,b,c)$
+for $t,\eps>0$ and real analytic at regular heights. All its zeros are regular.
 For $c\ge0$ the gap increases strictly in each of $a,b,c$ at fixed
 $t,\eps,R$. At any regular height, for either sign of $c$,
 \begin{equation}\label{eq:transverse}
@@ -507,43 +511,43 @@ Integration by parts on $[d,m]$ in \eqref{eq:Schwarzcut} cancels
 the term at $d$, leaving $Z(0,t)=3H_2+T_1+\int_d^m q'J_h\,\dd h$.
 Here
 \[
- J_h=(1/A+q)U^2+(1/B-q)V^2>-qV^2,\qquad
+ J_h=(1/A+q)U^2+(1/B-q)V^2\ge-qV^2,\qquad
  q(h)V(h)\le pv-\int_h^m q'V\,\dd u .
 \]
 The latter inequality follows from $(qV)_h\ge q'V$. Multiplying
 it by $q'V\ge0$ and integrating yields
 \begin{equation}\label{eq:weightedZ}
- Z(0,t)>3H_2+T_1-pvI+I^2/2 .
+ Z(0,t)\ge 3H_2+T_1-pvI+I^2/2 .
 \end{equation}
 
 For $m<h<s$, the relations $(AU)_h=qU$, $(BV)_h=-qV$ give
 \[
  (BV)(h)=(BV)(s)+\int_h^s qV\,\dd u,\qquad
- (BV)(s)>\delta\int_h^s U\,\dd u .
+ (BV)(s)\ge\delta\int_h^s U\,\dd u .
 \]
 Indeed, if $s<t$ then $\delta=0$. If $s=t$, both products have
 limit $1$ there and $\delta\int_h^t U\,\dd u\le
 \int_h^t qU\,\dd u=1-(AU)(h)<1$.
 Using $V\ge v$ and $q\ge\delta$ gives
 \[
- J(h)>v\delta\int_h^s(U+V)\,\dd u
+ J(h)\ge v\delta\int_h^s(U+V)\,\dd u
              +v^2\int_h^s(q-\delta)\,\dd u .
 \]
 Multiply by $k''>0$ and exchange integrations. Since
 $\int_m^u k''\,\dd h=k'(u)$, either $\delta=0$ or $s=t$, and
 $k'=-q'$ on $[m,s]$, we get
 \[
- T_1>v\delta K+\tfrac12v^2(p-\delta)^2 .
+ T_1\ge v\delta K+\tfrac12v^2(p-\delta)^2 .
 \]
 All these integrals converge because $U,V,J=O((t-h)^{-1/2})$ near
 the peak. Combining this bound with
 \eqref{eq:weightedL} and \eqref{eq:weightedZ} gives
 \[
- Z(0,t)-v\delta L'>
+ Z(0,t)-v\delta L'\ge
  3H_2+v\delta\left(H_1+\int_d^m q'U\,\dd h\right)
       +\tfrac12[I-v(p-\delta)]^2>0 .
 \]
-By \eqref{eq:Schwarzaxis}, every zero of $L'$ for $t>m$ satisfies
+The last inequality uses $H_2>0$. By \eqref{eq:Schwarzaxis}, every zero of $L'$ for $t>m$ satisfies
 $L''>0$. Each such zero crosses from negative to positive, so there
 can be at most one. Since $L'<0$ for $d<t\le m$ and $L>0$ at
 candidate heights up to $d$, Rolle's theorem gives at most two
@@ -599,8 +603,8 @@ $E_{tt}(t_*,C)>0$. Since $E_c>0$, the fold is nondegenerate.
 The Jacobian of $(E,E_t)$ with respect to $(c,t)$ has determinant
 $E_c E_{tt}>0$ there, so the critical value and its peak height
 depend analytically on the other parameters. This also provides a
-local analytic continuation of the double-zero equations when the
-tail coefficients are varied.
+local analytic continuation of the double-zero equations when any
+one tail coefficient is varied.
 
 For $c>C$ strict comparison gives no zero. For $0<c<C$ the gap
 is positive at both ends and negative somewhere in between, so it
@@ -643,7 +647,7 @@ This proves the asserted criterion for a positive fold.
 
 \subsection{Forward orbits and basins}
 
-Let
+Fix $c>0$. Let
 \[
  w(x)=\int_0^x(1+u^2)^{-(N+1)}\,\dd u,\qquad
  \mathcal V(x,y)=\tfrac12(x^2+y^2)-w(x)y .
@@ -661,7 +665,7 @@ $w'$ is bounded below by a positive constant. Hence
 $\dot{\mathcal V}<0$ outside a compact set, and all forward
 solutions are bounded and exist for all positive time.
 
-For $c>0$ the unique equilibrium is a hyperbolic sink. Any orbit
+The unique equilibrium is a hyperbolic sink. Any orbit
 whose $\omega$-limit set contains the sink converges to it.
 Every other $\omega$-limit set is a periodic orbit by the
 Poincar\'e--Bendixson theorem. Each cycle crosses the vertical axis
@@ -803,8 +807,10 @@ $f(x)=x\sum_{j=0}^N f_jx^{2j}$. At squared peak $z>0$ write
 $\mathcal H(z,\eta;f)=2E(z/2)/(\pi z\eta)$. At $\eta=0$ the right
 half-orbit is $x(\sigma)=\sqrt z\cos\sigma$ between times
 $-\pi/2$ and $\pi/2$. The hits are transverse and the gap vanishes.
-Joint analyticity and division of the convergent series by $\eta$
-extend $\mathcal H$ analytically to $\eta=0$. The involution
+Analyticity in the strength and peak, followed by division by $\eta$,
+extends $\mathcal H$ analytically to $\eta=0$. The same argument
+applies jointly to the low coefficients and the polynomial
+scalings of the tail used below. The involution
 $(\sigma,y,\eta)\mapsto(-\sigma,-y,-\eta)$ makes the quotient even
 in $\eta$. Since $\frac{\dd}{\dd\sigma}[(x^2+y^2)/2]=-\eta xf(x)$,
 integration along this half-orbit gives
@@ -890,13 +896,13 @@ positive fold at $\gamma=0.36$, whereas at $\gamma=0.37$ there is
 no cycle for any $c>0$.
 
 \subsection{Two sections of the septic surface}
-When $R(z)=z^3$ the two sides of $a=0$ give different amplitude
-scales. As $s\downarrow0$ one has
+For $R(z)=z^3$, fix $\eps>0$ and compare $a=0$ with a fixed $a>0$.
+There are functions $U$ and $V_{a,\eps}$ analytic near zero such that
+for all sufficiently small $s>0$,
 \begin{align}
- C(0,-s;\eps)&=s^{3/2}\left(2/\sqrt{35}+O(\eps^2s^3)\right),\label{eq:sect1}\\
+ C(0,-s;\eps)&=s^{3/2}\left(2/\sqrt{35}+\eps^2s^3 U(\eps s^{3/2})\right),\label{eq:sect1}\\
  C(a,-s;\eps)&=\frac{s^2}{a}
- \left(\frac9{40}+O(s/a^2)+O(\eps^2s^4/a^2)\right)\quad(a>0\text{ fixed}).
- \label{eq:sect2}
+ \left(\frac9{40}+s V_{a,\eps}(s)\right).\label{eq:sect2}
 \end{align}
 Indeed, in the first case scale both coordinates by $s^{1/4}$
 and put $c=s^{3/2}G$. The strength is $\eps s^{3/2}$ and the
@@ -1340,12 +1346,12 @@ the repelling cycle.
 
 \begin{proposition}\label{prop:two-tests}
 Fix $0<c<C$ and let $t_-$ be the peak height of the inner cycle.
-Let $\omega_1$ be the natural angular frequency and $L$ the length
+Let $\omega_1>0$ be the natural angular frequency and $L>0$ the length
 scale, so that $Lx$ and $\omega_1Lv$ are physical displacement and
-velocity. The critical magnitudes for the two tests are
+velocity. The critical magnitudes for the two tests satisfy
 \[
  Q_{\rm in}=L\sqrt{2t_-},\qquad
- J_{\rm in}=\omega_1L\,\alpha(t_-).
+ J_{\rm in}=\omega_1L\,\alpha(t_-)>\omega_1 Q_{\rm in}.
 \]
 For a release from rest at displacement $Q>0$, compare $Q$ with
 $Q_{\rm in}$. For an impact at $x=0$ with post-impact speed $J$,
@@ -1361,15 +1367,26 @@ have ordinates $\alpha(t_-)$ and $-\beta(t_-)$, with
 $\alpha(t_-)=\beta(t_-)>0$ by \eqref{eq:energygap}. Thus both
 directions of impact give the same critical speed. The three
 outcomes follow from Theorem~\ref{thm:global}(iv) and uniqueness.
+
+For the strict comparison, consider any regular height $t$ and put
+$S(h)=(A(h,t)+B(h,t))^2+8h$. The inverse branch equations give
+\begin{equation}\label{eq:threshold-comparison}
+ S'(h)=-\frac{2(A-B)^2}{AB}\le0,\qquad 0<h<t .
+\end{equation}
+By continuity $S(t)=8t$. If $S(0)=8t$, the function $S$ would be
+constant and $A=B$ throughout $(0,t)$. Subtracting the branch
+equations would give $k=0$ there, impossible for the nonzero
+polynomial $P$. Hence $(\alpha+\beta)^2>8t$. On a cycle $\alpha=\beta$,
+so $\alpha(t)>\sqrt{2t}$. Apply this inequality at $t=t_-$.
 \end{proof}
 
-The distinction between $\alpha(t_-)$ and $\sqrt{2t_-}$ matters
-in choosing a test. Along the path from the axis to the turning
-point, the dimensionless energy $(x^2+v^2)/2$ changes at the rate
-$-\eps P(x^2)v^2$. A displacement measurement alone therefore gives
-no general conversion $J_{\rm in}=\omega_1Q_{\rm in}$. In the next
-section we bound the speed at the axis and the displacement at the
-following turn on the same excursion.
+The undamped linear oscillator converts a turning displacement $Q$ into
+an axis speed $\omega_1 Q$. For the repelling cycle this conversion
+underestimates the impact threshold. The comparison uses both
+branches of the same autonomous orbit. We next ask what can be
+inferred from an impact when the observed mode also exchanges energy
+with a second mode.
+
 \section{Impact response of a forced two-mode rotor}\label{sec:rotor}
 
 We now fix the shaft speed at $8{,}000$ rpm and vary the post-impact
@@ -1417,7 +1434,9 @@ are negative. The first mode can thus gain energy locally in either
 model. The signs at this displacement alone cannot predict the net
 change over a complete excursion.
 
-The loads are measurable with $|f_i|\le0.0025$ almost everywhere.
+We take loads and residuals to be Borel measurable on $\R$.
+Only their restrictions to nonnegative times enter the solutions.
+Here $|f_i|\le0.0025$ almost everywhere.
 For instance, the spin ratio is $8/3$, so synchronous loads of the form
 $0.0025(\cos\psi,\sin\psi)$ with $\psi=8\tau/3+\psi_0$ are allowed.
 This budget is restrictive. If the first load is due entirely to
@@ -1464,7 +1483,7 @@ bounded above by a constant times one plus the same energy. Local
 existence and uniqueness for the measurable loads and Gronwall's
 inequality thus give a unique global forward solution.
 
-While $|v|\le3$ from time zero, put
+On any interval $[0,T]$ where $|v|\le3$, put
 $L_2=(h+0.175w)^2+12.219375w^2$. Then
 \[
  L_2'=-0.35L_2+2(h+0.175w)(f_2-\gamma v)
@@ -1476,11 +1495,11 @@ excluding a first hit of $|v|=3$.
 
 Let $D_\pm$ denote the two corners obtained by adding $\pm0.01$ to
 all three nominal coefficients. Their weights in $D$ are nonnegative,
-so $D_-\le D\le D_+$. Start a reference solution of
-$x''=-x-g(x)x'+U$ from $(x,x')=(r,0)$, $r>d$, with
-$(g,U)=(D_\pm,\pm d)$. Write $-H_\pm(r)$ for the position of the first
-subsequent stop and $V_\pm(r)$ for the speed at $x=0$.
-All reference arcs below have $H_\pm(r)>d$.
+so $D_-\le D\le D_+$. For each radius and sign listed below, start
+$x''=-x-g(x)x'+U$ at $(x,x')=(r,0)$ with $r>d$ and
+$(g,U)=(D_\pm,\pm d)$. The interval enclosures certify an axis
+crossing of speed $V_\pm(r)$ followed by a first stop at
+$-H_\pm(r)<-d$ for each of these arcs.
 The speeds $V_\pm$ play the role of the axis intercept in
 Proposition~\ref{prop:two-tests}. They give sufficient bounds on
 the initial speed for a specified turn. Once the first turn has
@@ -1978,7 +1997,7 @@ Let $r=8/3$, $\theta=r\tau+\phi$ and $S=A\sin\theta$. Suppose
  f_2=A\left(\frac{185}{36}\sin\theta+\frac{14}{15}\cos\theta\right)
        +\delta_2 ,
 \end{equation}
-where the residuals are measurable and $|\delta_i|\le0.0025$ almost
+where the residuals satisfy $|\delta_i|\le0.0025$ almost
 everywhere. Start the system at $(0,v_0,S(0),S'(0))$.
 For every phase $\phi$ and amplitude $A$ the solution is unique and
 global in forward time, and all the first-mode peak bounds in
@@ -2007,13 +2026,13 @@ does not determine the modal amplitudes, relative phase or initial state.
 
 One can also dispense with phase matching in the first mode.
 Take $A=3/50$ and keep the prescribed $f_2$ and initial state for
-this $A$. Any measurable $f_1$ with $|f_1|\le0.0001$ almost everywhere
+this $A$. Any Borel measurable $f_1$ with $|f_1|\le0.0001$ almost everywhere
 works, including $f_1=0$, since $|\delta_1|\le |f_1|+\gamma r A
 \le0.0025$. The reference amplitude is $1.2\,\um$ and
 $0.88\,\um<e_2<0.89\,\um$. In this case $S$ serves as a reference
 for comparison and need not describe the motion before impact.
 
-\begin{remark}[Translation along a forced synchronous orbit]
+\begin{remark}[Translation along a forced synchronous orbit]\label{rem:sync}
 The comparison in Theorem~\ref{thm:rotor} uses no periodicity.
 For a general synchronous solution with first coordinate $X$,
 subtracting the reference equations cancels the prescribed forcing.
@@ -2028,14 +2047,12 @@ terms. In Corollary~\ref{cor:sync}, $X=0$ and the original comparison
 arcs apply without modification.
 \end{remark}
 \section*{Scope of verification and reproducibility}
-We rebuilt all 471 project modules required by the results below
-in an empty build directory with Lean 4.34.0-rc2 and the pinned
-Mathlib cache. Lean's kernel replayed the declarations of all 471
-modules, including the 76 Taylor path certificates covering
-$15{,}337$ integration steps. The 20 declarations in the table were
-also checked together. Their only axiom dependencies are propositional
-extensionality, classical choice and quotient soundness. Each name
-below has the prefix \texttt{Rotor}.
+The twelve numbered results are indexed by their \LaTeX{} labels
+in \texttt{audit/claims.csv}. The
+\href{https://github.com/kunfengphd/odd-septic-lienard/tree/main/T3.5R/audit}{verification files}
+give the types and axiom dependencies of 86 declarations, including
+those for the final remark. The table lists selected entry points in
+the \texttt{Rotor} namespace.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
@@ -2048,24 +2065,38 @@ Forward orbits and basins & \texttt{DGlobal.physical\_frontier}\\
 Peak branches and coalescence & \texttt{DGlobal.peak\_theorem}\\
 Joint analyticity & \texttt{FoldChart.positive}, \texttt{FoldChart.negative}\\
 Both moment bounds and their limits & \texttt{MGrad.section\_five\_complete}\\
+Physical slope inequalities & \texttt{PaperAnalysis.fold\_slopes}\\
 Boundary regularity and expansion & \texttt{WLead.section\_six}\\
 Three simple cycles & \texttt{WLead.analytic\_three}\\
+Drift at a double root & \texttt{PaperAnalysis.septic\_drift}\\
 Weak septic saddle & \texttt{Joint.theorem\_seven}, \texttt{Joint.open\_saddle}\\
 Degree-nine boundary and rays & \texttt{Ninth.critical\_ray}, \texttt{Ninth.classified\_rays}\\
 Release test and threshold & \texttt{Release.physical\_test}, \texttt{Release.theorem\_eight}\\
-Displacement and speed thresholds & \texttt{Release.two\_tests}\\
+Displacement and speed thresholds & \texttt{Release.impact\_gt\_release}\\
+Forward well-posedness & \texttt{Supplement.forward}, \texttt{Supplement.forward\_sync}\\
 Reference arcs and forced response & \texttt{Join.all\_verified}\\
 Unforced decay in B & \texttt{Skew.arbitrary\_initial}\\
 Synchronous loads & \texttt{Sync.example\_8000}, \texttt{Sync.independent}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The formal statements specify the hypotheses and conclusions.
-The ancillary files contain the build inventory and replay plans.
-The script \texttt{check\_nonics.py} checks the coefficient in
-Corollary~\ref{cor:nonic} independently by rational arithmetic.
-The rotor example uses synthetic data. Applying its predictions to
-a machine requires independent calibration and experimental tests.
+All 516 modules in \texttt{lean/} were compiled from source and
+replayed by the Lean kernel in two stages, using Lean 4.34.0-rc2 and
+the pinned Mathlib cache. The first stage covered the 471 modules
+in the main dependency graph, including 76 Taylor certificates for
+$15{,}337$ integration steps. The second covered the remaining 45
+modules. Five additional proof files in \texttt{audit/} were compiled
+and replayed separately. The inventories include 31 compiler-generated
+recursion helpers in the library and one in the five files. Lean
+omits these helpers from replay. All theorems are marked safe.
+The declarations in the index use only
+propositional extensionality, classical choice and quotient soundness.
+
+The guide compares the hypotheses and conclusions in Lean and in
+the text. This comparison is separate from kernel verification. Some
+proofs use different intermediate estimates. The rotor calculations concern
+a specified model with synthetic data. Application to a machine
+requires independent calibration and experimental tests.
 
 \section*{Author contributions}
 The author formulated the mathematical problem from questions about

@@ -1,0 +1,959 @@
+module,kind,declaration,axioms,safety
+Access,constructor,Septic.Access.Trace.mk,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.accel,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.casesOn,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.noConfusion,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.recOn,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.slope,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.Trace.val,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.detSym,"Classical.choice, Quot.sound, propext",safe
+Access,definition,Septic.Access.inside,"Classical.choice, Quot.sound, propext",safe
+Access,inductive,Septic.Access.Trace,"Classical.choice, Quot.sound, propext",safe
+Access,recursor,Septic.Access.Trace.rec,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.Trace.d,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.Trace.dd,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.Trace.mk.inj,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.Trace.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.Trace.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.access_infimum,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.first_match,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.fixed_calibration,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.fixed_calibration._simp_1_1,propext,safe
+Access,theorem,Septic.Access.fixed_calibration._simp_1_2,propext,safe
+Access,theorem,Septic.Access.fixed_calibration._simp_1_3,propext,safe
+Access,theorem,Septic.Access.fixed_calibration._simp_1_4,propext,safe
+Access,theorem,Septic.Access.fixed_calibration._simp_1_5,propext,safe
+Access,theorem,Septic.Access.fixed_calibration._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.fixed_calibration._simp_1_7,propext,safe
+Access,theorem,Septic.Access.jump_line,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.not_twice,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.rank_one,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.recalibration,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.reversal,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.root_second,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.saddle_from_box,"Classical.choice, Quot.sound, propext",safe
+Access,theorem,Septic.Access.trace_first,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,definition,Rotor.AnalyticFlow.Seventh.difference,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,definition,Rotor.AnalyticFlow.Seventh.heightDomain,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,definition,Rotor.AnalyticFlow.Seventh.tail,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.difference_analytic,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.displacement_eq,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.domain_iff,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.friction_eq,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.from_realized,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.heightDomain_eq,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.heightDomain_open,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.tail.eq_1,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.to_realized,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.to_realized._simp_1_1,propext,safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.Seventh.unpack,"Classical.choice, Quot.sound, propext",safe
+AnalyticSeptic,theorem,Rotor.AnalyticFlow.peak.eq_1,"Classical.choice, Quot.sound, propext",safe
+ArcLink,constructor,Septic.ArcLink.Data.mk,"Classical.choice, Quot.sound, propext",safe
+ArcLink,definition,Septic.ArcLink.Data.casesOn,"Classical.choice, Quot.sound, propext",safe
+ArcLink,definition,Septic.ArcLink.Data.late,"Classical.choice, Quot.sound, propext",safe
+ArcLink,definition,Septic.ArcLink.Data.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+ArcLink,definition,Septic.ArcLink.Data.recOn,"Classical.choice, Quot.sound, propext",safe
+ArcLink,definition,Septic.ArcLink.trace,"Classical.choice, Quot.sound, propext",safe
+ArcLink,inductive,Septic.ArcLink.Data,"Classical.choice, Quot.sound, propext",safe
+ArcLink,recursor,Septic.ArcLink.Data.rec,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.base,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.branchA,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.branchB,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.cutoff,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.early,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.few,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.hp,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.late._proof_1,propext,safe
+ArcLink,theorem,Septic.ArcLink.Data.late._proof_2,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.late._proof_3,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.late._proof_4,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.late._proof_5,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.late._proof_6,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.levels,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.lower,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.peakAt,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.pt,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.sectionAt,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.sides,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.two_turn,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.Data.variation,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.early_estimate,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.extend_trace,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.ArcLink.trace.eq_1,"Classical.choice, Quot.sound, propext",safe
+ArcLink,theorem,Septic.Transport.C₁.eq_1,"Classical.choice, Quot.sound, propext",safe
+ArcSource,theorem,Septic.ArcLink.Data.of_levels,"Classical.choice, Quot.sound, propext",safe
+ArcSource,theorem,Septic.ArcLink.Data.of_zero,"Classical.choice, Quot.sound, propext",safe
+ArcSource,theorem,Septic.Physical.F.eq_1,"Classical.choice, Quot.sound, propext",safe
+ArcSource,theorem,Septic.Physical.phi.eq_1,"Classical.choice, Quot.sound, propext",safe
+Attainment,theorem,Septic.Energy.mean.eq_1,"Classical.choice, Quot.sound, propext",safe
+Attainment,theorem,Septic.attain_three,"Classical.choice, Quot.sound, propext",safe
+Attainment,theorem,Septic.attain_two,"Classical.choice, Quot.sound, propext",safe
+Attainment,theorem,Septic.main_theorem,"Classical.choice, Quot.sound, propext",safe
+Attainment,theorem,Septic.test_sign,"Classical.choice, Quot.sound, propext",safe
+Attainment,theorem,Septic.weak_three,"Classical.choice, Quot.sound, propext",safe
+Attainment,theorem,Septic.weak_two,"Classical.choice, Quot.sound, propext",safe
+Boundary,theorem,Septic.Boundary.flat,"Classical.choice, Quot.sound, propext",safe
+Boundary,theorem,Septic.Boundary.flat_quadratic,"Classical.choice, Quot.sound, propext",safe
+Budget,theorem,Septic.Budget.ambiguous_damping,"Classical.choice, Quot.sound, propext",safe
+Budget,theorem,Septic.Budget.envelope,"Classical.choice, Quot.sound, propext",safe
+Budget,theorem,Septic.Budget.times,"Classical.choice, Quot.sound, propext",safe
+Budget,theorem,Septic.Budget.transient,"Classical.choice, Quot.sound, propext",safe
+Corrected,definition,Septic.Energy.H,"Classical.choice, Quot.sound, propext",safe
+Corrected,definition,Septic.Energy.Hx,"Classical.choice, Quot.sound, propext",safe
+Corrected,definition,Septic.Energy.Hy,"Classical.choice, Quot.sound, propext",safe
+Corrected,definition,Septic.Energy.energy,"Classical.choice, Quot.sound, propext",safe
+Corrected,definition,Septic.Energy.mean,"Classical.choice, Quot.sound, propext",safe
+Corrected,theorem,Septic.Energy.H._proof_1,propext,safe
+Corrected,theorem,Septic.Energy.H._proof_2,propext,safe
+Corrected,theorem,Septic.Energy.H._proof_3,propext,safe
+Corrected,theorem,Septic.Energy.H._proof_4,propext,safe
+Corrected,theorem,Septic.Energy.H._proof_5,propext,safe
+Corrected,theorem,Septic.Energy.H._proof_6,propext,safe
+Corrected,theorem,Septic.Energy.H.eq_1,"Classical.choice, Quot.sound, propext",safe
+Corrected,theorem,Septic.Energy.H_derivative,"Classical.choice, Quot.sound, propext",safe
+Corrected,theorem,Septic.Energy.Hx._proof_1,propext,safe
+Corrected,theorem,Septic.Energy.annulus,"Classical.choice, Quot.sound, propext",safe
+Corrected,theorem,Septic.Energy.axis,"Classical.choice, Quot.sound, propext",safe
+Corrected,theorem,Septic.Energy.energy.eq_1,"Classical.choice, Quot.sound, propext",safe
+Corrected,theorem,Septic.Energy.energy_derivative,"Classical.choice, Quot.sound, propext",safe
+Corrected,theorem,Septic.Energy.homological,"Classical.choice, Quot.sound, propext",safe
+Corrected,theorem,Septic.Energy.mean._proof_1,propext,safe
+Corrected,theorem,Septic.Energy.mean._proof_2,propext,safe
+Corrected,theorem,Septic.Energy.mean._proof_3,propext,safe
+Corrected,theorem,Septic.Energy.mean._proof_4,propext,safe
+Corrected,theorem,Septic.Energy.mean._proof_5,propext,safe
+Corrected,theorem,Septic.Energy.mean._proof_6,propext,safe
+Corrected,theorem,Septic.Energy.mean._proof_7,propext,safe
+Corrected,theorem,Septic.Energy.remainder_bound,"Classical.choice, Quot.sound, propext",safe
+Corrected,theorem,Septic.Energy.test,"Classical.choice, Quot.sound, propext",safe
+CrossTime,constructor,Septic.Axis.Moving.mk,"Classical.choice, Quot.sound, propext",safe
+CrossTime,definition,Septic.Axis.Moving.casesOn,"Classical.choice, Quot.sound, propext",safe
+CrossTime,definition,Septic.Axis.Moving.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+CrossTime,definition,Septic.Axis.Moving.recOn,"Classical.choice, Quot.sound, propext",safe
+CrossTime,definition,Septic.Axis.distanceA,"Classical.choice, Quot.sound, propext",safe
+CrossTime,definition,Septic.Axis.distanceB,"Classical.choice, Quot.sound, propext",safe
+CrossTime,definition,Septic.Axis.entry,"Classical.choice, Quot.sound, propext",safe
+CrossTime,definition,Septic.Axis.leave,"Classical.choice, Quot.sound, propext",safe
+CrossTime,inductive,Septic.Axis.Moving,"Classical.choice, Quot.sound, propext",safe
+CrossTime,recursor,Septic.Axis.Moving.rec,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Excursion.at_axis,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Excursion.crossings,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Excursion.monotone_parts,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Excursion.peak_positive,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Excursion.transverse,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Moving.continuous,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Moving.endpoint,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Moving.left,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Moving.near,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Moving.patches,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Moving.right,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Moving.times,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Moving.xC,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.Moving.yC,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Axis.entry._proof_1,propext,safe
+CrossTime,theorem,Septic.Axis.monotone_selector,"Classical.choice, Quot.sound, propext",safe
+CrossTime,theorem,Septic.Physical.field.eq_1,"Classical.choice, Quot.sound, propext",safe
+Curvature,definition,Septic.Fold.P,"Classical.choice, Quot.sound, propext",safe
+Curvature,theorem,Septic.Fold.P._proof_1,propext,safe
+Curvature,theorem,Septic.Fold.P._proof_2,propext,safe
+Curvature,theorem,Septic.Fold.P._proof_3,propext,safe
+Curvature,theorem,Septic.Fold.P._proof_4,propext,safe
+Curvature,theorem,Septic.Fold.barrier_margin,"Classical.choice, Quot.sound, propext",safe
+Curvature,theorem,Septic.Fold.quintic_det,"Classical.choice, Quot.sound, propext",safe
+Curvature,theorem,Septic.Fold.quintic_det._simp_1_1,propext,safe
+Curvature,theorem,Septic.Fold.quintic_det._simp_1_2,propext,safe
+Curvature,theorem,Septic.Fold.quintic_det._simp_1_3,propext,safe
+Curvature,theorem,Septic.Fold.quintic_det._simp_1_4,propext,safe
+Curvature,theorem,Septic.Fold.quintic_det._simp_1_5,propext,safe
+Curvature,theorem,Septic.Fold.quintic_det._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+Curvature,theorem,Septic.Fold.quintic_det._simp_1_7,propext,safe
+Curvature,theorem,Septic.Fold.repair_positive,"Classical.choice, Quot.sound, propext",safe
+Curvature,theorem,Septic.Fold.return_above,"Classical.choice, Quot.sound, propext",safe
+Curvature,theorem,Septic.Fold.weak_det,"Classical.choice, Quot.sound, propext",safe
+Curvature,theorem,Septic.Fold.weak_shift,"Classical.choice, Quot.sound, propext",safe
+EnclosureWitness,definition,Rotor.Enclosure.Witness.S,propext,safe
+EnclosureWitness,definition,Rotor.Enclosure.Witness.V,propext,safe
+EnclosureWitness,definition,Rotor.Enclosure.Witness.X,propext,safe
+EnclosureWitness,definition,Rotor.Enclosure.Witness.rest,propext,safe
+EnclosureWitness,definition,Rotor.Enclosure.Witness.start,propext,safe
+EnclosureWitness,definition,Rotor.Enclosure.Witness.time,propext,safe
+EnclosureWitness,theorem,Rotor.Enclosure.Witness.S.eq_1,propext,safe
+EnclosureWitness,theorem,Rotor.Enclosure.Witness.endpoint,"Classical.choice, Quot.sound, propext",safe
+EnclosureWitness,theorem,Rotor.Enclosure.Witness.rest_ok,"Classical.choice, Quot.sound, propext",safe
+EnclosureWitness,theorem,Rotor.Enclosure.Witness.time.eq_1,propext,safe
+EnclosureWitness,theorem,Rotor.Enclosure.Witness.values,propext,safe
+Excursion,theorem,Rotor.Excursion.ac_comparison,"Classical.choice, Quot.sound, propext",safe
+Excursion,theorem,Rotor.Excursion.compare_reference,"Classical.choice, Quot.sound, propext",safe
+Excursion,theorem,Rotor.Excursion.compare_reference._simp_1_1,"Classical.choice, Quot.sound, propext",safe
+Excursion,theorem,Rotor.Excursion.dissipation,"Classical.choice, Quot.sound, propext",safe
+Excursion,theorem,Rotor.Excursion.dissipation._simp_1_1,propext,safe
+Excursion,theorem,Rotor.Excursion.dissipation._simp_1_2,propext,safe
+Excursion,theorem,Rotor.Excursion.dissipation._simp_1_3,propext,safe
+Excursion,theorem,Rotor.Excursion.dissipation._simp_1_4,propext,safe
+Excursion,theorem,Rotor.Excursion.dissipation._simp_1_5,propext,safe
+Excursion,theorem,Rotor.Excursion.dissipation._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+Excursion,theorem,Rotor.Excursion.dissipation._simp_1_7,propext,safe
+Excursion,theorem,Rotor.Excursion.factor_integrable,"Classical.choice, Quot.sound, propext",safe
+Excursion,theorem,Rotor.Excursion.ordered_speeds,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,constructor,Septic.Physical.FirstReturn.mk,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,definition,Septic.Physical.FirstReturn.casesOn,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,definition,Septic.Physical.FirstReturn.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,definition,Septic.Physical.FirstReturn.recOn,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,inductive,Septic.Physical.FirstReturn,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,recursor,Septic.Physical.FirstReturn.rec,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.actual,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.displacement,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.final,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.finish_pos,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.first,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.initial,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.not_later,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.ode,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.start_pos,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.time,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.FirstReturn.unique,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.Right.at_zero,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.first_return_germ,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.first_return_iff,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.join_solutions,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.nextHit_regular,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.returnDomain_open,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.return_path,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.right_until,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.solution_C1,"Classical.choice, Quot.sound, propext",safe
+FirstReturn,theorem,Septic.Physical.starts_open,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,constructor,Septic.Axis.Bundle.mk,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,definition,Septic.Axis.Bundle.casesOn,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,definition,Septic.Axis.Bundle.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,definition,Septic.Axis.Bundle.recOn,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,definition,Septic.Axis.peakPoint,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,definition,Septic.Axis.phase,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,inductive,Septic.Axis.Bundle,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,recursor,Septic.Axis.Bundle.rec,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.Bundle.exc,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.Bundle.extension,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.Bundle.lc,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.Bundle.ode,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.Bundle.rc,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.Bundle.xc,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.Bundle.yc,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.Excursion.phase_smooth,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.Excursion.segment,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.bundle,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.canonical_chart,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.canonical_extension,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.family_near,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.peakPoint._proof_1,propext,safe
+FlowBundle,theorem,Septic.Axis.peakPoint.eq_1,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.peak_smooth,"Classical.choice, Quot.sound, propext",safe
+FlowBundle,theorem,Septic.Axis.phase.eq_1,"Classical.choice, Quot.sound, propext",safe
+FlowChain,definition,Septic.Time.Along,"Classical.choice, Quot.sound, propext",safe
+FlowChain,definition,Septic.Time.Box,"Classical.choice, Quot.sound, propext",safe
+FlowChain,definition,Septic.Time.Good,"Classical.choice, Quot.sound, propext",safe
+FlowChain,definition,Septic.Time.Ready,"Classical.choice, Quot.sound, propext",safe
+FlowChain,definition,Septic.Time.Segment,"Classical.choice, Quot.sound, propext",safe
+FlowChain,definition,Septic.Time.available,"Classical.choice, Quot.sound, propext",safe
+FlowChain,definition,Septic.Time.splice,"Classical.choice, Quot.sound, propext",safe
+FlowChain,definition,Septic.Time.state,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.Along._proof_1,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.Box._proof_1,propext,safe
+FlowChain,theorem,Septic.Time.Good.ready,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.Ready.advance,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.Segment.eval,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.Segment.extend,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.Segment.restrict,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.Segment.smooth,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.Segment.unique,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.ready_zero,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.shifted,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.splice.eq_1,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.splice_eq,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.state._proof_1,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.state_zero,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.uniform_box,"Classical.choice, Quot.sound, propext",safe
+FlowChain,theorem,Septic.Time.zero_segment,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,constructor,Septic.FoldLimit.Direction.mk,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.casesOn,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.d,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.left,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.noConfusion,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.proj,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.recOn,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.right,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.Direction.s,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,definition,Septic.FoldLimit.tangent,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,inductive,Septic.FoldLimit.Direction,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,recursor,Septic.FoldLimit.Direction.rec,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.Fold.Gauss.detH.eq_1,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.Fold.Gauss.mixed.eq_1,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.Direction.along,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.Direction.carry,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.Direction.mk.inj,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.Direction.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.Direction.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.Direction.offset,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.det_limit,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.determinant_tail,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.dir_limit,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.projected_second,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.FoldLimit.tangent.eq_1,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.Maxwell.determinant.eq_1,"Classical.choice, Quot.sound, propext",safe
+FoldLimit,theorem,Septic.Maxwell.hessEntry.eq_1,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,definition,Septic.Fold.Gauss.Rises,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,definition,Septic.Fold.Gauss.StrictConvexH,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,definition,Septic.Fold.Gauss.TwoChanges,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,definition,Septic.Fold.Gauss.detH,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,definition,Septic.Fold.Gauss.mixed,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,definition,Septic.Fold.Gauss.second,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.analytic_switch,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.box_switch,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.bracket_rise,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.convex_of_leading_det,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.extend_to_septic,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.mixed._proof_1,propext,safe
+GaussSwitch,theorem,Septic.Fold.Gauss.positive_second_cofinal,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.quintic_det,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.quintic_second,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.quintic_tail,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.quintic_weak,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.scaled_changes,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.strong_of_limit,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.two_changes_of_tail,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,Septic.Fold.Gauss.weak_of_limit,"Classical.choice, Quot.sound, propext",safe
+GaussSwitch,theorem,_private.GaussSwitch.0.Septic.Fold.Gauss.slope_hit,"Classical.choice, Quot.sound, propext",safe
+Grid,definition,Septic.Sector.HighEntries,"Classical.choice, Quot.sound, propext",safe
+Grid,definition,Septic.Sector.LowEntries,"Classical.choice, Quot.sound, propext",safe
+Grid,theorem,Septic.Sector.HighEntries._proof_1,propext,safe
+Grid,theorem,Septic.Sector.LowEntries._proof_1,propext,safe
+Grid,theorem,Septic.Sector.certified_sector,"Classical.choice, Quot.sound, propext",safe
+Grid,theorem,Septic.Sector.cover,"Classical.choice, Quot.sound, propext",safe
+Grid,theorem,Septic.Sector.high_sign,"Classical.choice, Quot.sound, propext",safe
+Grid,theorem,Septic.Sector.low_sign,"Classical.choice, Quot.sound, propext",safe
+Grid,theorem,Septic.Sector.pieces_to_boxes,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,constructor,Septic.IntegralProfile.Variation.mk,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,definition,Septic.IntegralProfile.Variation.casesOn,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,definition,Septic.IntegralProfile.Variation.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,definition,Septic.IntegralProfile.Variation.recOn,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,definition,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.velocities.match_1_1,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,inductive,Septic.IntegralProfile.Variation,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,recursor,Septic.IntegralProfile.Variation.rec,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.arc,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.au,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.bv,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.compact,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.distances,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.hp,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.log_cutoff,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.log_derivative,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.log_integral,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.meet,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.products,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.pt,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.split,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.topA,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.topB,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.ud,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.vd,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.velocities,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.ηc,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.ηp,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.ξc,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.Variation.ξp,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,Septic.IntegralProfile.gap_integral,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.log_derivative._simp_1_1,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.log_derivative._simp_1_2,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.log_derivative._simp_1_3,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.log_derivative._simp_1_4,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.log_derivative._simp_1_5,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.log_derivative._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.log_derivative._simp_1_7,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.products._simp_1_1,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.products._simp_1_2,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.products._simp_1_3,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.products._simp_1_4,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.products._simp_1_5,propext,safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.products._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+IntegralProfile,theorem,_private.IntegralProfile.0.Septic.IntegralProfile.Variation.products._simp_1_7,propext,safe
+Joining,theorem,Septic.Axis.Moving.endpoints,"Classical.choice, Quot.sound, propext",safe
+Joining,theorem,Septic.Axis.Moving.family,"Classical.choice, Quot.sound, propext",safe
+Joining,theorem,Septic.Axis.Moving.panels,"Classical.choice, Quot.sound, propext",safe
+Joining,theorem,Septic.Axis.at_zero_excursion,"Classical.choice, Quot.sound, propext",safe
+Joining,theorem,Septic.Axis.distanceA.eq_1,"Classical.choice, Quot.sound, propext",safe
+Joining,theorem,Septic.Axis.distanceB.eq_1,"Classical.choice, Quot.sound, propext",safe
+Joining,theorem,Septic.Axis.straddles_excursion,"Classical.choice, Quot.sound, propext",safe
+LimitSet,definition,Rotor.LimitSet.Attracts,"Quot.sound, propext",safe
+LimitSet,definition,Rotor.LimitSet.limit,"Quot.sound, propext",safe
+LimitSet,theorem,Rotor.LimitSet.compact_attracting_limit,"Classical.choice, Quot.sound, propext",safe
+LimitSet,theorem,Rotor.LimitSet.forward_limit,"Classical.choice, Quot.sound, propext",safe
+LimitSet,theorem,Rotor.LimitSet.invariant_limit,"Classical.choice, Quot.sound, propext",safe
+LimitSet,theorem,Rotor.LimitSet.limit_subset_closed,"Classical.choice, Quot.sound, propext",safe
+LimitSet,theorem,Rotor.LimitSet.observable_limit,"Classical.choice, Quot.sound, propext",safe
+LimitSet,theorem,Rotor.LimitSet.precompact_limit,"Classical.choice, Quot.sound, propext",safe
+LimitSet,theorem,Rotor.LimitSet.two_responses,"Classical.choice, Quot.sound, propext",safe
+LowProfile,constructor,Septic.LowProfile.BaseArc.mk,"Classical.choice, Quot.sound, propext",safe
+LowProfile,constructor,Septic.LowProfile.CompactArc.mk,"Classical.choice, Quot.sound, propext",safe
+LowProfile,definition,Septic.LowProfile.BaseArc.casesOn,"Classical.choice, Quot.sound, propext",safe
+LowProfile,definition,Septic.LowProfile.BaseArc.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+LowProfile,definition,Septic.LowProfile.BaseArc.recOn,"Classical.choice, Quot.sound, propext",safe
+LowProfile,definition,Septic.LowProfile.CompactArc.casesOn,"Classical.choice, Quot.sound, propext",safe
+LowProfile,definition,Septic.LowProfile.CompactArc.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+LowProfile,definition,Septic.LowProfile.CompactArc.recOn,"Classical.choice, Quot.sound, propext",safe
+LowProfile,inductive,Septic.LowProfile.BaseArc,"Classical.choice, Quot.sound, propext",safe
+LowProfile,inductive,Septic.LowProfile.CompactArc,"Classical.choice, Quot.sound, propext",safe
+LowProfile,recursor,Septic.LowProfile.BaseArc.rec,"Classical.choice, Quot.sound, propext",safe
+LowProfile,recursor,Septic.LowProfile.CompactArc.rec,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.Ac,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.Ad,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.Ap,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.Bc,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.Bd,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.Bp,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.cutoff,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.down_up,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.integrable,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.seg,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.two_pairs,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.up_down,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.BaseArc.weight,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.Ac,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.Ap,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.Bc,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.Bp,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.H012,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.Uc,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.Vc,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.integrable,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.negative,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.positive,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.CompactArc.seg,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.below_base,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,Septic.LowProfile.integrable_k,"Classical.choice, Quot.sound, propext",safe
+LowProfile,theorem,_private.LowProfile.0.Septic.LowProfile.integrable_k._simp_1_1,,safe
+MainBound,theorem,Septic.Axis.all_panels,"Classical.choice, Quot.sound, propext",safe
+MainBound,theorem,Septic.extra_mark,"Classical.choice, Quot.sound, propext",safe
+MainBound,theorem,Septic.geometric_bounds,"Classical.choice, Quot.sound, propext",safe
+MainBound,theorem,Septic.root_order,"Classical.choice, Quot.sound, propext",safe
+MainBound,theorem,Septic.simple_when_sharp,"Classical.choice, Quot.sound, propext",safe
+MainBound,theorem,Septic.upper_bounds,"Classical.choice, Quot.sound, propext",safe
+MainBound,theorem,Septic.upper_three,"Classical.choice, Quot.sound, propext",safe
+MainBound,theorem,Septic.upper_two,"Classical.choice, Quot.sound, propext",safe
+Maxwell,constructor,Septic.Maxwell.Balance.mk,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.Balance.casesOn,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.Balance.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.Balance.recOn,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.F,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.J,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.L,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.P,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.W,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.closedForm,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.determinant,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.hessEntry,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.rowA,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.rowB,"Classical.choice, Quot.sound, propext",safe
+Maxwell,definition,Septic.Maxwell.volume,"Classical.choice, Quot.sound, propext",safe
+Maxwell,inductive,Septic.Maxwell.Balance,"Classical.choice, Quot.sound, propext",safe
+Maxwell,recursor,Septic.Maxwell.Balance.rec,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.Balance.hu,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.Balance.huv,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.Balance.left,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.Balance.level,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.Balance.right,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.J._proof_1,propext,safe
+Maxwell,theorem,Septic.Maxwell.L._proof_1,propext,safe
+Maxwell,theorem,Septic.Maxwell.L._proof_2,propext,safe
+Maxwell,theorem,Septic.Maxwell.L._proof_3,propext,safe
+Maxwell,theorem,Septic.Maxwell.P._proof_1,propext,safe
+Maxwell,theorem,Septic.Maxwell.P._proof_2,propext,safe
+Maxwell,theorem,Septic.Maxwell.P._proof_3,propext,safe
+Maxwell,theorem,Septic.Maxwell.coefficients,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.curvatures,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.deriv_F,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.deriv_P,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.det_formula,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.det_formula._simp_1_1,propext,safe
+Maxwell,theorem,Septic.Maxwell.det_formula._simp_1_2,propext,safe
+Maxwell,theorem,Septic.Maxwell.det_formula._simp_1_3,propext,safe
+Maxwell,theorem,Septic.Maxwell.det_formula._simp_1_4,propext,safe
+Maxwell,theorem,Septic.Maxwell.det_formula._simp_1_5,propext,safe
+Maxwell,theorem,Septic.Maxwell.det_formula._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.det_formula._simp_1_7,propext,safe
+Maxwell,theorem,Septic.Maxwell.factorization,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.negative,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.row_volume,"Classical.choice, Quot.sound, propext",safe
+Maxwell,theorem,Septic.Maxwell.shape,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,definition,Septic.marks,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,definition,Septic.totalOrder,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,definition,Septic.weight,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.BoundThree.finite_order,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.BoundThree.total,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.BoundTwo.total,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.Count.choose_marks,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.Count.marked_four,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.Count.marked_pair,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.Count.marked_root,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.Count.marked_three,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.ReturnMap.SameOrder.weight_eq,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.orbit_le_total,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,Septic.weight.eq_1,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,_private.Multiplicity.0.Septic.Count.marked_four._proof_1_2,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,_private.Multiplicity.0.Septic.Count.marked_pair._proof_1_2,"Classical.choice, Quot.sound, propext",safe
+Multiplicity,theorem,_private.Multiplicity.0.Septic.Count.marked_three._proof_1_2,"Classical.choice, Quot.sound, propext",safe
+OrbitThreshold,definition,Septic.Fold.IsCut,"Classical.choice, Quot.sound, propext",safe
+OrbitThreshold,definition,Septic.Fold.pairSet,"Classical.choice, Quot.sound, propext",safe
+OrbitThreshold,theorem,Septic.Fold.cut_scale,"Classical.choice, Quot.sound, propext",safe
+OrbitThreshold,theorem,Septic.Fold.cut_unique,"Classical.choice, Quot.sound, propext",safe
+OrbitThreshold,theorem,Septic.Fold.only_double,"Classical.choice, Quot.sound, propext",safe
+OrbitThreshold,theorem,Septic.Fold.pairSet._proof_1,propext,safe
+OrbitThreshold,theorem,Septic.Fold.pair_scale,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,definition,Septic.Axis.atBase,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,definition,Septic.Axis.panelsAt,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,theorem,Septic.Axis.few_count,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,theorem,Septic.Axis.general_count,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,theorem,Septic.Axis.main_of_panels,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,theorem,Septic.Axis.panelsAt.agreement,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,theorem,Septic.Axis.relevant_signs,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,theorem,Septic.Axis.schwarz_local,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,theorem,Septic.Flow.schwarz.eq_1,"Classical.choice, Quot.sound, propext",safe
+PhysicalBound,theorem,Septic.Physical.phi.eq_1,"Classical.choice, Quot.sound, propext",safe
+PhysicalScale,definition,Septic.Fold.height,"Classical.choice, Quot.sound, propext",safe
+PhysicalScale,definition,Septic.Fold.normHeight,"Classical.choice, Quot.sound, propext",safe
+PhysicalScale,theorem,Septic.Fold.cut_unscale,"Classical.choice, Quot.sound, propext",safe
+PhysicalScale,theorem,Septic.Fold.height_normalize,"Classical.choice, Quot.sound, propext",safe
+PhysicalScale,theorem,Septic.Fold.height_normalize._simp_1_1,propext,safe
+PhysicalScale,theorem,Septic.Fold.height_normalize._simp_1_2,propext,safe
+PhysicalScale,theorem,Septic.Fold.height_normalize._simp_1_3,propext,safe
+PhysicalScale,theorem,Septic.Fold.height_normalize._simp_1_4,propext,safe
+PhysicalScale,theorem,Septic.Fold.height_normalize._simp_1_5,propext,safe
+PhysicalScale,theorem,Septic.Fold.height_normalize._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+PhysicalScale,theorem,Septic.Fold.height_normalize._simp_1_7,propext,safe
+PhysicalScale,theorem,Septic.Fold.height_of_cut,"Classical.choice, Quot.sound, propext",safe
+PhysicalScale,theorem,Septic.Fold.height_of_no_cut,"Classical.choice, Quot.sound, propext",safe
+PhysicalScale,theorem,Septic.Fold.height_scale,"Classical.choice, Quot.sound, propext",safe
+Residual,definition,Septic.Residual.InTube,"Classical.choice, Quot.sound, propext",safe
+Residual,definition,Septic.Residual.LocalBound,"Classical.choice, Quot.sound, propext",safe
+Residual,definition,Septic.Residual.first,"Classical.choice, Quot.sound, propext",safe
+Residual,definition,Septic.Residual.source,"Classical.choice, Quot.sound, propext",safe
+Residual,theorem,Septic.Residual.first_exit,"Classical.choice, Quot.sound, propext",safe
+Residual,theorem,Septic.Residual.linear_bound,"Classical.choice, Quot.sound, propext",safe
+Residual,theorem,Septic.Residual.product_error,"Classical.choice, Quot.sound, propext",safe
+Residual,theorem,Septic.Residual.state_bound,"Classical.choice, Quot.sound, propext",safe
+Residual,theorem,Septic.Residual.two_orders,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,definition,Septic.Scale.dilate,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,Septic.Scale.factor,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,Septic.Scale.injective,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,Septic.Scale.orbit,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,Septic.Scale.orbit_eq,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,Septic.Scale.orbit_le,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,Septic.Scale.primitive,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,Septic.Scale.solution,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,Septic.Scale.transfer,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,Septic.Scale.transfer_one,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,_private.ScaleOrbit.0.Septic.Scale.orbit_eq._simp_1_1,propext,safe
+ScaleOrbit,theorem,_private.ScaleOrbit.0.Septic.Scale.orbit_eq._simp_1_2,propext,safe
+ScaleOrbit,theorem,_private.ScaleOrbit.0.Septic.Scale.orbit_eq._simp_1_3,propext,safe
+ScaleOrbit,theorem,_private.ScaleOrbit.0.Septic.Scale.orbit_eq._simp_1_4,propext,safe
+ScaleOrbit,theorem,_private.ScaleOrbit.0.Septic.Scale.orbit_eq._simp_1_5,propext,safe
+ScaleOrbit,theorem,_private.ScaleOrbit.0.Septic.Scale.orbit_eq._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+ScaleOrbit,theorem,_private.ScaleOrbit.0.Septic.Scale.orbit_eq._simp_1_7,propext,safe
+ScaledGauss,definition,Septic.Fold.Gauss.HasQuadraticSecond,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,definition,Septic.Fold.Gauss.physicalDet,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,definition,Septic.Fold.Gauss.physicalK,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,definition,Septic.Fold.Gauss.physicalMixed,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,definition,Septic.Fold.Gauss.physicalSecond,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,definition,Septic.Fold.Gauss.slopeA,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,definition,Septic.Fold.Gauss.slopeB,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,theorem,Septic.Fold.Gauss.HasQuadraticSecond._proof_1,propext,safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_box_switch,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_det_scale,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_scale,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_second_scale,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_second_scale._simp_1_1,propext,safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_second_scale._simp_1_2,propext,safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_second_scale._simp_1_3,propext,safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_second_scale._simp_1_4,propext,safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_second_scale._simp_1_5,propext,safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_second_scale._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,theorem,Septic.Fold.Gauss.physical_second_scale._simp_1_7,propext,safe
+ScaledGauss,theorem,_private.ScaledGauss.0.Septic.Fold.Gauss.det_congruence,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,theorem,_private.ScaledGauss.0.Septic.Fold.Gauss.det_congruence._simp_1_1,propext,safe
+ScaledGauss,theorem,_private.ScaledGauss.0.Septic.Fold.Gauss.det_congruence._simp_1_2,propext,safe
+ScaledGauss,theorem,_private.ScaledGauss.0.Septic.Fold.Gauss.det_congruence._simp_1_3,propext,safe
+ScaledGauss,theorem,_private.ScaledGauss.0.Septic.Fold.Gauss.det_congruence._simp_1_4,propext,safe
+ScaledGauss,theorem,_private.ScaledGauss.0.Septic.Fold.Gauss.det_congruence._simp_1_5,propext,safe
+ScaledGauss,theorem,_private.ScaledGauss.0.Septic.Fold.Gauss.det_congruence._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+ScaledGauss,theorem,_private.ScaledGauss.0.Septic.Fold.Gauss.det_congruence._simp_1_7,propext,safe
+Sector,constructor,Septic.Sector.Data.mk,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Boxes,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.aa,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.bb,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.c,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.casesOn,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.diag,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.noConfusion,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.recOn,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.u,"Classical.choice, Quot.sound, propext",safe
+Sector,definition,Septic.Sector.Data.v,"Classical.choice, Quot.sound, propext",safe
+Sector,inductive,Septic.Sector.Data,"Classical.choice, Quot.sound, propext",safe
+Sector,recursor,Septic.Sector.Data.rec,"Classical.choice, Quot.sound, propext",safe
+Sector,theorem,Septic.Sector.Boxes._proof_1,propext,safe
+Sector,theorem,Septic.Sector.Boxes._proof_2,propext,safe
+Sector,theorem,Septic.Sector.Boxes._proof_3,propext,safe
+Sector,theorem,Septic.Sector.Boxes._proof_4,propext,safe
+Sector,theorem,Septic.Sector.Boxes._proof_5,propext,safe
+Sector,theorem,Septic.Sector.Boxes._proof_6,propext,safe
+Sector,theorem,Septic.Sector.Boxes._proof_7,propext,safe
+Sector,theorem,Septic.Sector.Boxes._proof_8,propext,safe
+Sector,theorem,Septic.Sector.Data.balance,"Classical.choice, Quot.sound, propext",safe
+Sector,theorem,Septic.Sector.Data.mk.inj,"Classical.choice, Quot.sound, propext",safe
+Sector,theorem,Septic.Sector.Data.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+Sector,theorem,Septic.Sector.Data.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+Sector,theorem,Septic.Sector.eventual_sign,"Classical.choice, Quot.sound, propext",safe
+Sector,theorem,Septic.Sector.finite_section,"Classical.choice, Quot.sound, propext",safe
+Sector,theorem,Septic.Sector.physical_tail,"Classical.choice, Quot.sound, propext",safe
+Sector,theorem,Septic.Sector.switch_on_sector,"Classical.choice, Quot.sound, propext",safe
+SharpTests,definition,Septic.Attained,"Classical.choice, Quot.sound, propext",safe
+SharpTests,definition,Septic.testGap,"Classical.choice, Quot.sound, propext",safe
+SharpTests,theorem,Septic.saturated,"Classical.choice, Quot.sound, propext",safe
+SharpTests,theorem,Septic.test_three,"Classical.choice, Quot.sound, propext",safe
+SharpTests,theorem,Septic.test_two,"Classical.choice, Quot.sound, propext",safe
+SharpTests,theorem,Septic.test_zero,"Classical.choice, Quot.sound, propext",safe
+SignCases,definition,Septic.Classification.Few,"Classical.choice, Quot.sound, propext",safe
+SignCases,definition,Septic.Classification.Three,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.Few._proof_1,propext,safe
+SignCases,theorem,Septic.Classification.classify,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.decreasing,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.eventually_positive,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.few_of_no_three,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.few_of_nonneg,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.few_of_two_roots,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.increasing,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.increasing_tail,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.nonzero_interior,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.not_flat,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.positive_after,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,Septic.Classification.three_monotonicity,"Classical.choice, Quot.sound, propext",safe
+SignCases,theorem,_private.SignCases.0.Septic.Classification.eventually_positive._simp_1_1,propext,safe
+StrongC2,constructor,Septic.StrongC2.Cut.mk,"Classical.choice, Quot.sound, propext",safe
+StrongC2,constructor,Septic.StrongC2.Endpoint.mk,"Classical.choice, Quot.sound, propext",safe
+StrongC2,constructor,Septic.StrongC2.FoldCurve.mk,"Classical.choice, Quot.sound, propext",safe
+StrongC2,constructor,Septic.StrongC2.Layer.mk,"Classical.choice, Quot.sound, propext",safe
+StrongC2,constructor,Septic.StrongC2.PeakArc.mk,"Classical.choice, Quot.sound, propext",safe
+StrongC2,constructor,Septic.StrongC2.SchurData.mk,"Classical.choice, Quot.sound, propext",safe
+StrongC2,constructor,Septic.StrongC2.Translation.mk,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.AxisError,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.J,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.a,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.b,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.casesOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Cut.recOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.casesOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.curvAt,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.jet,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.perturb,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.recOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Endpoint.slopeAt,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.B,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.G,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.H,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.accC,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.accT,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.cDir,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.casesOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.path,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.recOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.speed,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.tDir,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.v,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.FoldCurve.w,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.J,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.X,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.Y,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.Z,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.a,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.b,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.casesOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.drive,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.force,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.rate,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layer.recOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Layers,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.A,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.B,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.X,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.Y,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.Z,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.c,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.casesOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.drive,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.finish,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.force,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.p,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.rate,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.recOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.t,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.PeakArc.σ,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.M,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.U,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.casesOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.d,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.growth,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.SchurData.recOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.B,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.F,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.G,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation._sizeOf_1,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation._sizeOf_inst,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.acc,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.casesOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.ctorIdx,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.mk.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.noConfusion,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.noConfusionType,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.p,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.recOn,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.trace,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Translation.v,"Classical.choice, Quot.sound, propext",safe
+StrongC2,definition,Septic.StrongC2.Turning,"Classical.choice, Quot.sound, propext",safe
+StrongC2,inductive,Septic.StrongC2.Cut,"Classical.choice, Quot.sound, propext",safe
+StrongC2,inductive,Septic.StrongC2.Endpoint,"Classical.choice, Quot.sound, propext",safe
+StrongC2,inductive,Septic.StrongC2.FoldCurve,"Classical.choice, Quot.sound, propext",safe
+StrongC2,inductive,Septic.StrongC2.Layer,"Classical.choice, Quot.sound, propext",safe
+StrongC2,inductive,Septic.StrongC2.PeakArc,"Classical.choice, Quot.sound, propext",safe
+StrongC2,inductive,Septic.StrongC2.SchurData,"Classical.choice, Quot.sound, propext",safe
+StrongC2,inductive,Septic.StrongC2.Translation,"Classical.choice, Quot.sound, propext",safe
+StrongC2,recursor,Septic.StrongC2.Cut.rec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,recursor,Septic.StrongC2.Endpoint.rec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,recursor,Septic.StrongC2.FoldCurve.rec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,recursor,Septic.StrongC2.Layer.rec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,recursor,Septic.StrongC2.PeakArc.rec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,recursor,Septic.StrongC2.SchurData.rec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,recursor,Septic.StrongC2.Translation.rec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.advance,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.compression,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.dj,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.entry,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.exit,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.length,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.major,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.mk.inj,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.place,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.post,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.rough,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.terminal,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Cut.weight,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Endpoint.curvLim,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Endpoint.curvature,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Endpoint.firstLim,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Endpoint.flat,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Endpoint.mk.inj,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Endpoint.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Endpoint.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Endpoint.shiftLim,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Endpoint.slopeLim,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.closed,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.first,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.hG,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.hH,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.hp,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.hv,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.mk.inj,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.stationary,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.FoldCurve.sym,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.eqJ,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.eqX,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.eqY,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.eqZ,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.mk.inj,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.order,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.positive,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Layer.terminal,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.atZero,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.drives,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.dx,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.dy,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.dz,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.hfinish,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.mk.inj,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.positive,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.rates,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.sign,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.start,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.PeakArc.stop,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.SchurData.bounds,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.SchurData.dpos,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.SchurData.large,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.SchurData.mk.inj,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.SchurData.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.SchurData.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.hF,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.hG,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.hp,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.hv,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.mk.inj,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.mk.injEq,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.mk.sizeOf_spec,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.psd,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.same,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.Translation.sym,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.axis_limit,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.cut_transport,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.eliminate_peak,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.eliminate_peak._simp_1_1,propext,safe
+StrongC2,theorem,Septic.StrongC2.eliminate_peak._simp_1_2,propext,safe
+StrongC2,theorem,Septic.StrongC2.eliminate_peak._simp_1_3,propext,safe
+StrongC2,theorem,Septic.StrongC2.eliminate_peak._simp_1_4,propext,safe
+StrongC2,theorem,Septic.StrongC2.eliminate_peak._simp_1_5,propext,safe
+StrongC2,theorem,Septic.StrongC2.eliminate_peak._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.eliminate_peak._simp_1_7,propext,safe
+StrongC2,theorem,Septic.StrongC2.endpoint_limit,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.flat_limit,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.fold_direction_limit,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.layer_bound,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.mixed_limit,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.mixed_sq,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.schur_limit,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.schur_limit._simp_1_1,propext,safe
+StrongC2,theorem,Septic.StrongC2.schur_limit._simp_1_2,propext,safe
+StrongC2,theorem,Septic.StrongC2.schur_limit._simp_1_3,propext,safe
+StrongC2,theorem,Septic.StrongC2.schur_limit._simp_1_4,propext,safe
+StrongC2,theorem,Septic.StrongC2.schur_limit._simp_1_5,propext,safe
+StrongC2,theorem,Septic.StrongC2.schur_limit._simp_1_6,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.schur_limit._simp_1_7,propext,safe
+StrongC2,theorem,Septic.StrongC2.second_along,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.shift_identity,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,Septic.StrongC2.turning_layers,"Classical.choice, Quot.sound, propext",safe
+StrongC2,theorem,_private.StrongC2.0.Septic.StrongC2.compare,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,constructor,Septic.Axis.TimeFamily.mk,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,definition,Septic.Axis.TimeFamily.casesOn,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,definition,Septic.Axis.TimeFamily.mk._flat_ctor,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,definition,Septic.Axis.TimeFamily.recOn,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,definition,Septic.Axis.peakGraph,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,definition,Septic.Axis.reverseTime,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,definition,_private.TimeGraph.0.Septic.Axis.TimeFamily.implicit_time.match_1_1,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,inductive,Septic.Axis.TimeFamily,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,recursor,Septic.Axis.TimeFamily.rec,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.Excursion.ordinate_anti,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.atPeak,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.chart,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.graph,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.graph_smooth,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.implicit_time,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.left,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.near,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.peak,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.right,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.TimeFamily.smooth,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.closed_time_graph,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.graph_at,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.height_at_peak,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.ordinate_interior,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.peakGraph._proof_1,propext,safe
+TimeGraph,theorem,Septic.Axis.peakGraph.eq_1,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.peak_ordinate,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.reverseTime_eq,"Classical.choice, Quot.sound, propext",safe
+TimeGraph,theorem,Septic.Axis.reverse_inside,"Classical.choice, Quot.sound, propext",safe
+TwoSides,definition,Septic.Axis.straddles,"Classical.choice, Quot.sound, propext",safe
+TwoSides,theorem,Septic.Axis.continuous_selection,"Classical.choice, Quot.sound, propext",safe
+TwoSides,theorem,Septic.Axis.levels_of_graph,"Classical.choice, Quot.sound, propext",safe
+TwoSides,theorem,Septic.Axis.side_equations,"Classical.choice, Quot.sound, propext",safe
+WeakArc,theorem,Septic.Axis.Excursion.energy,"Classical.choice, Quot.sound, propext",safe
+WeakArc,theorem,Septic.Axis.Excursion.energy_right,"Classical.choice, Quot.sound, propext",safe
+WeakArc,theorem,Septic.Axis.Run.energy,"Classical.choice, Quot.sound, propext",safe
+WeakArc,theorem,Septic.Axis.Run.energy_side,"Classical.choice, Quot.sound, propext",safe
+WeakArc,theorem,Septic.Axis.small_force,"Classical.choice, Quot.sound, propext",safe
+WeakArc,theorem,Septic.Axis.weak_arc,"Classical.choice, Quot.sound, propext",safe
+WeakArc,theorem,Septic.Axis.weak_arrival,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.Block,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.Patch,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.Patch._f,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.Patch._sunfold,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.Patch._unsafe_rec,"Classical.choice, Quot.sound, propext",partial
+ZeroCount,definition,Septic.ZeroCount.Patch.match_1,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.Stable,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.Stable._f,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.Stable._sunfold,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.Stable._unsafe_rec,"Classical.choice, Quot.sound, propext",partial
+ZeroCount,definition,Septic.ZeroCount.Stable.match_1,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.budget,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.budget._f,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.budget._sunfold,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,definition,Septic.ZeroCount.budget._unsafe_rec,"Classical.choice, Quot.sound, propext",partial
+ZeroCount,definition,Septic.ZeroCount.budget.match_1,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,theorem,Septic.ZeroCount.compact_shape_bound,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,theorem,Septic.ZeroCount.covered_bound,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,theorem,Septic.ZeroCount.finite_positive_zeros,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,theorem,Septic.ZeroCount.patch_bound,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,theorem,Septic.ZeroCount.small_parameter_bound,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,theorem,Septic.ZeroCount.stable_nonzero,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,theorem,Septic.ZeroCount.stable_patch,"Classical.choice, Quot.sound, propext",safe
+ZeroCount,theorem,Septic.ZeroCount.unique_simple_tail,"Classical.choice, Quot.sound, propext",safe

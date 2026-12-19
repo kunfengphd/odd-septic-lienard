@@ -1,6 +1,6 @@
 # Limit cycles in odd polynomial Liénard systems
 
-## T3.5R · 18 December 2026
+## T3.5R · 19 December 2026
 
 The [current preprint and proof guide](T3.5R/README.md) cover arbitrary odd degree under a shape condition, fold geometry, release and impact thresholds, and a forced two-mode rotor at 8,000 rpm.
 
@@ -8,9 +8,9 @@ The [current preprint and proof guide](T3.5R/README.md) cover arbitrary odd degr
 
 [T3.5R 论文与验证说明](T3.5R/README.md) 说明从极限环理论到转子试验的推导、两个同步载荷算例的适用条件和 Lean 核查范围。
 
-The [clean build](T3.5R/audit/build.csv) and [kernel replay](T3.5R/audit/frontier.json) cover all 471 modules in the T3.5R verification graph, including [76 Taylor paths](T3.5R/audit/base-paths.log).
+All 516 modules in the T3.5R Lean library have been built from source and replayed by the kernel. The [statement guide](T3.5R/audit/correspondence.md) covers twelve numbered results and the final remark, with [five additional proofs](T3.5R/audit/paper-replay.log) checked separately. The [Taylor certificates](T3.5R/audit/base-paths.log) cover 15,337 integration steps.
 
-T3.5R 主验证链的 471 个项目模块均已从空目录编译通过并完成 Lean 内核重放。核查结果包含全部 76 条逐弧 Taylor 证明。
+T3.5R 的 516 个项目模块及另列的 5 份补充证明已编译并通过 Lean 内核重放。论文的 12 个编号结果和注记 9.3 均有[逐项说明](T3.5R/audit/verification-zh.md)。命题 8.2 增加临界冲击速度与释放位移的严格比较。
 
 ## T2 · A sharp bound on limit cycles of odd septic Liénard systems
 

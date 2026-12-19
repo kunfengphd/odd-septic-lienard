@@ -1,0 +1,1183 @@
+Rotor.OddOrbit.main {l : Rotor.AnalyticFlow.Tail} {N : ℕ} {d ε : ℝ} (hN : 3 ≤ N) (hd : d ≠ 0)
+  (hl : ∀ jd ∈ l, 3 ≤ jd.1 ∧ jd.1 < N) (hε : 0 < ε)
+  (hs : ∀ z > 0, 0 ≤ deriv (deriv (deriv (Rotor.OddOrbit.transformed ((N, d) :: l)))) z) (a b c : ℝ) :
+  have m := Rotor.OddOrbit.fromCoefficients ((N, d) :: l) ε a b c hε hs;
+  (∀ (Γ : Set (ℝ × ℝ)), Rotor.OddOrbit.IsLimitCycle m Γ ↔ Rotor.OddOrbit.Orbit m Γ) ∧
+    {Γ | Rotor.OddOrbit.IsLimitCycle m Γ}.encard ≤ (Rotor.OddOrbit.cycleMarks m).encard ∧
+      ((Rotor.OddOrbit.cycleMarks m).encard ≤ if c < 0 then 3 else 2) ∧
+        (∀ (Γ : Set (ℝ × ℝ)),
+            Rotor.OddOrbit.Orbit m Γ →
+              ∃ t,
+                Rotor.OddOrbit.live m t ∧
+                  Rotor.OddOrbit.α m t = Rotor.OddOrbit.sectionPoint Γ ∧
+                    Rotor.OddOrbit.axisGap m t = 0 ∧
+                      Rotor.OddOrbit.multiplicity m Γ = analyticOrderAt (Rotor.OddOrbit.axisGap m) t) ∧
+          (∀ (t : ℝ), Rotor.OddOrbit.live m t → 0 < deriv (Rotor.OddRotate.gap m t) c) ∧
+            (0 ≤ c →
+              ∀ (t : ℝ),
+                Rotor.OddOrbit.live m t →
+                  Rotor.OddOrbit.E m t = 0 →
+                    deriv (Rotor.OddOrbit.E m) t = 0 →
+                      deriv (deriv (Rotor.OddOrbit.E m)) t ≠ 0 ∧ analyticOrderAt (Rotor.OddOrbit.E m) t = 2)
+'Rotor.OddOrbit.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.OddOrbit.original_orbit {μ : Rotor.OddOrbit.Model} {Γ : Set (ℝ × ℝ)} :
+  Rotor.OddOrbit.Orbit μ Γ ↔
+    ∃ x y p,
+      0 < p ∧
+        Function.Periodic x p ∧
+          Function.Periodic y p ∧
+            (∀ (s : ℝ), Rotor.OddOrbit.equation μ x y s) ∧
+              (∃ r s, (x r, y r) ≠ (x s, y s)) ∧ Γ = Set.range fun s => (x s, y s)
+'Rotor.OddOrbit.original_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.OddOrbit.physical_multiplicity {μ : Rotor.OddOrbit.Model} {Γ : Set (ℝ × ℝ)} (h : Rotor.OddOrbit.Orbit μ Γ) :
+  (∃ F, ∀ᶠ (s : ℝ) in nhds (Rotor.OddOrbit.sectionPoint Γ), ∃ x y T, Rotor.OddOrbit.FirstReturn μ s (F s) x y T) ∧
+    ∀ (F : ℝ → ℝ),
+      (∀ᶠ (s : ℝ) in nhds (Rotor.OddOrbit.sectionPoint Γ), ∃ x y T, Rotor.OddOrbit.FirstReturn μ s (F s) x y T) →
+        AnalyticAt ℝ (fun s => F s - s) (Rotor.OddOrbit.sectionPoint Γ) ∧
+          analyticOrderAt (fun s => F s - s) (Rotor.OddOrbit.sectionPoint Γ) = Rotor.OddOrbit.multiplicity μ Γ
+'Rotor.OddOrbit.physical_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.OddOrbit.SolvesAt.mechanical {μ : Rotor.OddOrbit.Model} {x y : ℝ → ℝ} {s : ℝ}
+  (h : Rotor.OddOrbit.SolvesAt μ x y s) :
+  have v := Rotor.OddOrbit.mechanicalVelocity μ x y;
+  HasDerivAt x (v s) s ∧
+    HasDerivAt v (-x s - μ.ε * Rotor.OddOrbit.polynomial μ (x s ^ 2) * v s) s ∧
+      HasDerivAt (fun r => (x r ^ 2 + v r ^ 2) / 2) (-μ.ε * Rotor.OddOrbit.polynomial μ (x s ^ 2) * v s ^ 2) s
+'Rotor.OddOrbit.SolvesAt.mechanical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.PaperAnalysis.mixed_examples (z : ℝ) :
+  deriv (deriv (deriv (Rotor.OddOrbit.transformed Rotor.PaperAnalysis.mixed))) z = 42 - 216 * z + 660 * z ^ 2 ∧
+    0 < deriv (deriv (deriv (Rotor.OddOrbit.transformed Rotor.PaperAnalysis.mixed))) z ∧
+      deriv (deriv (deriv (Rotor.OddOrbit.transformed Rotor.OddJet.exampleTail))) z = 60 * (z - 1) ^ 2
+'Rotor.PaperAnalysis.mixed_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.global_diagram {l : Rotor.AnalyticFlow.Tail} {N : ℕ} {d ε : ℝ} (hN : 3 ≤ N) (hd : d ≠ 0)
+  (hl : ∀ jd ∈ l, 3 ≤ jd.1 ∧ jd.1 < N) (hε : 0 < ε)
+  (hs : ∀ z > 0, 0 ≤ deriv (deriv (deriv (Rotor.OddOrbit.transformed ((N, d) :: l)))) z) :
+  have M := fun a b c => Rotor.OddOrbit.fromCoefficients ((N, d) :: l) ε a b c hε hs;
+  (∀ (a : ℝ), ∃! B, Rotor.DGlobal.Frontier (M a 0 0) B) ∧
+    (∀ (a b c : ℝ),
+        (∀ (Γ : Set (ℝ × ℝ)), Rotor.OddOrbit.IsLimitCycle (M a b c) Γ ↔ Rotor.OddOrbit.Orbit (M a b c) Γ) ∧
+          (Rotor.OddOrbit.cycleMarks (M a b c)).encard ≤ if c < 0 then 3 else 2) ∧
+      ∀ δ > 0, ∃ a ∈ Set.Ioo (-δ) 0, ∃ b ∈ Set.Ioo 0 δ, ∃ c ∈ Set.Ioo (-δ) 0, Rotor.OddSharp.Realizes (M a b c) δ
+'Rotor.DGlobal.global_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.sharp_two {μ : Rotor.OddOrbit.Model} {b : ℝ} (h : Rotor.DGlobal.coeff μ) (hb : b < 0) :
+  ∃ c > 0,
+    Rotor.DGlobal.twins (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b) c) ∧
+      Rotor.DGlobal.nested (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b) c) ∧
+        (Rotor.OddOrbit.cycleMarks (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b) c)).encard = 2
+'Rotor.DGlobal.sharp_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.physical_frontier {l : Rotor.AnalyticFlow.Tail} {N : ℕ} {d ε : ℝ} (hN : 3 ≤ N) (hd : d ≠ 0)
+  (hl : ∀ jd ∈ l, 3 ≤ jd.1 ∧ jd.1 < N) (hε : 0 < ε)
+  (hs : ∀ z > 0, 0 ≤ deriv (deriv (deriv (Rotor.OddOrbit.transformed ((N, d) :: l)))) z) (a : ℝ) :
+  ∃! B, Rotor.DGlobal.PhaseFrontier (Rotor.OddOrbit.fromCoefficients ((N, d) :: l) ε a 0 0 hε hs) B
+'Rotor.DGlobal.physical_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.peak_theorem {μ : Rotor.OddOrbit.Model} (h : Rotor.DGlobal.coeff μ) (hb : μ.b < Rotor.WLead.Bstar μ μ.a) :
+  ∃! C,
+    Rotor.DGlobal.Diagram (Rotor.OddRotate.vary μ) C ∧
+      Rotor.DGlobal.boundAt (Rotor.DGlobal.HC μ) C ∧
+        ∃ t u v,
+          Rotor.DGlobal.PeakBranches (Rotor.OddRotate.vary μ) C t u v ∧
+            Rotor.DGlobal.PeakRegular μ C u v ∧ Rotor.DGlobal.PeakEnd μ C t u v
+'Rotor.DGlobal.peak_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.FoldChart.positive {μ : Rotor.OddOrbit.Model} (h : Rotor.DGlobal.coeff μ) {c : ℝ}
+  (hc : Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) c) :
+  have x := (μ.ε, μ.a, μ.b);
+  ∃ C T,
+    C x = c ∧
+      ContDiffAt ℝ ⊤ C x ∧
+        ContDiffAt ℝ ⊤ T x ∧
+          ∀ᶠ (p : Rotor.FoldChart.Trip) in nhds x,
+            0 < p.1 ∧
+              Rotor.DGlobal.Diagram (Rotor.FoldChart.sheet μ p) (C p) ∧
+                Rotor.DGlobal.critical (Rotor.FoldChart.sheet μ p (C p)) (T p)
+'Rotor.FoldChart.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.FoldChart.negative {μ : Rotor.OddOrbit.Model} (h : Rotor.DGlobal.coeff μ) (ha : μ.a < 0) {b : ℝ}
+  (hb : Rotor.DGlobal.Frontier μ b) :
+  have x := (μ.ε, μ.a);
+  ∃ B T,
+    B x = b ∧
+      ContDiffAt ℝ ⊤ B x ∧
+        ContDiffAt ℝ ⊤ T x ∧
+          ∀ᶠ (p : ℝ × ℝ) in nhds x,
+            0 < p.1 ∧
+              p.2 < 0 ∧
+                Rotor.DGlobal.Frontier (Rotor.FoldChart.family μ p.1 p.2 0) (B p) ∧
+                  Rotor.DGlobal.critical (Rotor.FoldChart.boundary μ p (B p)) (T p)
+'Rotor.FoldChart.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.zero_attractor {μ : Rotor.OddOrbit.Model} {b : ℝ} (h : Rotor.DGlobal.coeff μ)
+  (hs : b < 0 ∨ b = 0 ∧ μ.a < 0) :
+  have M := Rotor.DGlobal.base μ b;
+  ∃ Γ,
+    {Λ | Rotor.OddOrbit.Orbit M Λ} = {Γ} ∧
+      Rotor.OddOrbit.IsLimitCycle M Γ ∧
+        Rotor.OddOrbit.multiplicity M Γ = 1 ∧
+          Rotor.OddOrbit.Attracting M (Rotor.OddOrbit.sectionPoint Γ) ∧
+            ∃ t,
+              Rotor.OddOrbit.live M t ∧
+                Rotor.OddOrbit.E M t = 0 ∧
+                  Rotor.OddOrbit.α M t = Rotor.OddOrbit.sectionPoint Γ ∧
+                    0 < deriv (Rotor.OddOrbit.E M) t ∧ Rotor.OddOrbit.multiplier M t ∈ Set.Ioo 0 1
+'Rotor.DGlobal.zero_attractor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.Bstar_slope {μ : Rotor.OddOrbit.Model} {a : ℝ} (h : Rotor.DGlobal.coeff μ) (ha : a < 0) :
+  have b := Rotor.WLead.Bstar μ a;
+  ∃ t,
+    Rotor.DGlobal.critical (Rotor.OddSharp.adjust μ a b 0) t ∧
+      0 < deriv (fun w => Rotor.OddOrbit.E (Rotor.OddSharp.adjust μ w b 0) t) a ∧
+        0 < deriv (fun v => Rotor.OddOrbit.E (Rotor.OddSharp.adjust μ a v 0) t) b ∧
+          AnalyticAt ℝ (Rotor.WLead.Bstar μ) a ∧
+            deriv (Rotor.WLead.Bstar μ) a =
+                -deriv (fun w => Rotor.OddOrbit.E (Rotor.OddSharp.adjust μ w b 0) t) a /
+                  deriv (fun v => Rotor.OddOrbit.E (Rotor.OddSharp.adjust μ a v 0) t) b ∧
+              deriv (Rotor.WLead.Bstar μ) a < 0
+'Rotor.DGlobal.Bstar_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.Sweep.positive_tail {m : ℝ → Rotor.OddOrbit.Model} (g : Rotor.DGlobal.Sweep m) :
+  ∃ d > 0, ∀ t > d, Rotor.OddOrbit.live (m 0) t ∧ 0 < Rotor.OddOrbit.E (m 0) t
+'Rotor.DGlobal.Sweep.positive_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.Partition.hidden {μ : Rotor.OddOrbit.Model} {p q : ℝ} (H : Rotor.DGlobal.Partition μ p q) (hp : p < q) :
+  ∃ U,
+    IsOpen U ∧
+      (0, 0) ∈ U ∧
+        ∀ (x y : ℝ → ℝ),
+          Rotor.DGlobal.Forward μ x y → (x 0, y 0) ∈ U → Rotor.DGlobal.ToOrigin x y ∧ ¬Rotor.DGlobal.ToCycle μ q x y
+'Rotor.DGlobal.Partition.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.coeff.stable_rest {μ : Rotor.OddOrbit.Model} (h : Rotor.DGlobal.coeff μ) (hc : 0 < μ.c) :
+  Rotor.DGlobal.StableRest μ
+'Rotor.DGlobal.coeff.stable_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.coeff.global_rest {μ : Rotor.OddOrbit.Model} (h : Rotor.DGlobal.coeff μ) (hc : 0 < μ.c)
+  (he : Rotor.DGlobal.noneAt μ) : Rotor.DGlobal.Evolution μ ∧ Rotor.DGlobal.StableRest μ ∧ Rotor.DGlobal.Rest μ
+'Rotor.DGlobal.coeff.global_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.coeff.destination {μ : Rotor.OddOrbit.Model} (h : Rotor.DGlobal.coeff μ) (hc : 0 < μ.c) {x y : ℝ → ℝ}
+  (H : Rotor.DGlobal.Forward μ x y) : Rotor.DGlobal.ToOrigin x y ∨ ∃ p, Rotor.DGlobal.ToCycle μ p x y
+'Rotor.DGlobal.coeff.destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.DGlobal.coeff.forward_bounded {μ : Rotor.OddOrbit.Model} (h : Rotor.DGlobal.coeff μ) (hc : 0 < μ.c) {x y : ℝ → ℝ}
+  (H : Rotor.DGlobal.Forward μ x y) : ∃ R > 0, ∀ s ≥ 0, ‖(x s, y s)‖ ≤ R
+'Rotor.DGlobal.coeff.forward_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.EndTrace.shooting {μ : Rotor.OddOrbit.Model} {t : ℝ} (hl : Rotor.OddRoots.High μ.tail) (ht : 0 < t) :
+  ContinuousAt (Rotor.EndTrace.extended μ.tail) (Rotor.OddOrbit.knobs μ, t) ∧
+    (Rotor.OddOrbit.live μ t →
+        AnalyticAt ℝ (Rotor.EndTrace.extended μ.tail) (Rotor.OddOrbit.knobs μ, t) ∧
+          Rotor.EndTrace.extended μ.tail (Rotor.OddOrbit.knobs μ, t) = Rotor.OddOrbit.E μ t) ∧
+      (Rotor.EndTrace.extended μ.tail (Rotor.OddOrbit.knobs μ, t) = 0 ↔
+          Rotor.OddOrbit.live μ t ∧ Rotor.OddOrbit.E μ t = 0) ∧
+        (0 ≤ μ.c → StrictMono (Rotor.EndTrace.inA μ t) ∧ StrictMono (Rotor.EndTrace.inB μ t)) ∧
+          StrictMonoOn (Rotor.EndTrace.inC μ t) (Set.Ici 0) ∧
+            (Rotor.OddOrbit.live μ t →
+              0 < deriv (Rotor.EndTrace.inA μ t) μ.a ∧
+                0 < deriv (Rotor.EndTrace.inB μ t) μ.b ∧ 0 < deriv (Rotor.EndTrace.inC μ t) μ.c)
+'Rotor.EndTrace.shooting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.MGrad.section_five_complete {μ : Rotor.OddOrbit.Model} (h : Rotor.DGlobal.coeff μ) {c : ℝ}
+  (hf : Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) c) :
+  have M := Rotor.OddRotate.vary μ c;
+  ∃ t,
+    Rotor.DGlobal.critical M t ∧
+      (∃ ν, Rotor.MMoment.Represents (2 * t) (Rotor.MGrad.rawMoments M t) ν) ∧
+        (∃ η, Rotor.MMoment.Represents (2 * t) (Rotor.MGrad.moments M t) η) ∧
+          Rotor.MMoment.BothBounds (2 * t) (Rotor.MGrad.rawMoments M t) (Rotor.MGrad.moments M t) ∧
+            (∀ (j : ℕ), ∃ C U, Rotor.MGrad.Germ M t j C U) ∧
+              ∀ (j : ℕ) (C U : ℝ → ℝ),
+                Rotor.MGrad.Germ M t j C U →
+                  Rotor.MGrad.rawMoments M t j = -deriv C 0 ∧ Rotor.MGrad.moments M t j = -deriv C 0 / (2 * ↑j + 1)
+'Rotor.MGrad.section_five_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.MGrad.beam_integral {μ : Rotor.OddOrbit.Model} {t : ℝ} (hp : Rotor.OddOrbit.live μ t)
+  (hstat : deriv (Rotor.OddOrbit.E μ) t = 0) (j : ℕ) :
+  deriv (fun w => Rotor.VarFlow.energy (Rotor.VarFlow.beam μ.tail j) ((w, Rotor.OddOrbit.knobs μ), t)) 0 =
+    ∫ (s : ℝ) in Rotor.OddOrbit.L μ t..Rotor.OddOrbit.R μ t, Rotor.MGrad.weight μ t s * Rotor.MGrad.Z μ t s ^ j
+'Rotor.MGrad.beam_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.MGrad.factor_end {μ : Rotor.OddOrbit.Model} {t : ℝ} (hp : Rotor.OddOrbit.live μ t)
+  (hstat : deriv (Rotor.OddOrbit.E μ) t = 0) : Rotor.MGrad.factor μ t (Rotor.OddOrbit.R μ t) = 1
+'Rotor.MGrad.factor_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.MGrad.Germ.unique {μ : Rotor.OddOrbit.Model} {t : ℝ} {j : ℕ} {C T : ℝ → ℝ} (h : Rotor.OddOrbit.Admissible μ)
+  (hc : 0 ≤ μ.c) (hp : Rotor.DGlobal.critical μ t) {C' T' : ℝ → ℝ} (g : Rotor.MGrad.Germ μ t j C T)
+  (g' : Rotor.MGrad.Germ μ t j C' T') : C =ᶠ[nhds 0] C' ∧ T =ᶠ[nhds 0] T'
+'Rotor.MGrad.Germ.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.PaperAnalysis.fold_slopes {μ : Rotor.OddOrbit.Model} {c : ℝ} (h : Rotor.DGlobal.coeff μ)
+  (hf : Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) c) :
+  ∃ t A B,
+    Rotor.DGlobal.critical (Rotor.OddRotate.vary μ c) t ∧
+      A 0 = c ∧
+        B 0 = c ∧
+          AnalyticAt ℝ A 0 ∧
+            AnalyticAt ℝ B 0 ∧
+              (∀ᶠ (w : ℝ) in nhds 0,
+                  Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.OddSharp.adjust μ (μ.a + w) μ.b 0)) (A w) ∧
+                    Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.OddSharp.adjust μ μ.a (μ.b + w) 0)) (B w)) ∧
+                deriv B 0 < 0 ∧
+                  deriv B 0 ^ 2 < -deriv A 0 ∧
+                    √(Rotor.MMoment.maximum (Rotor.MGrad.rawMoments (Rotor.OddRotate.vary μ c) t) 1) < √(2 * t)
+'Rotor.PaperAnalysis.fold_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.PaperAnalysis.constant_shift {μ : Rotor.OddOrbit.Model} {t c : ℝ} {C U : ℝ → ℝ} (h : Rotor.DGlobal.coeff μ)
+  (hf : Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) c) (ht : Rotor.DGlobal.critical (Rotor.OddRotate.vary μ c) t)
+  (g : Rotor.MGrad.Germ (Rotor.OddRotate.vary μ c) t 0 C U) : ∀ᶠ (w : ℝ) in nhds 0, C w = c - w
+'Rotor.PaperAnalysis.constant_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.PaperAnalysis.identify_direction {μ : Rotor.OddOrbit.Model} {t : ℝ} {j : ℕ} {C U : ℝ → ℝ}
+  (g : Rotor.MGrad.Germ μ t j C U) (hc : 0 < μ.c) (m : ℝ → Rotor.OddOrbit.Model)
+  (hm : ∀ (w : ℝ), Rotor.DGlobal.coeff (m w))
+  (hf :
+    ∀ (w x : ℝ),
+      Rotor.VarFlow.friction (Rotor.VarFlow.beam μ.tail j) (w, μ.ε, μ.a, μ.b, C w) x =
+        Rotor.OddOrbit.force (Rotor.OddRotate.vary (m w) (C w)) x) :
+  ∀ᶠ (w : ℝ) in nhds 0, Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (m w)) (C w)
+'Rotor.PaperAnalysis.identify_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.WLead.section_six {n : ℕ} {d : ℝ} {l : Rotor.AnalyticFlow.Tail} {N : ℕ} {D ε : ℝ} (hN : 3 ≤ N) (hD : D ≠ 0)
+  (hl : ∀ p ∈ l, 3 ≤ p.1 ∧ p.1 < N) (hε : 0 < ε)
+  (hshape : ∀ z > 0, 0 ≤ deriv (deriv (deriv (Rotor.OddOrbit.transformed ((N, D) :: l)))) z) (hn : 3 ≤ n)
+  (hm : ∀ p ∈ (N, D) :: l, n ≤ p.1) (hs : Rotor.WLead.coefficient ((N, D) :: l) n = d) (hd : d ≠ 0) :
+  Rotor.WLead.BoundaryAndSharpness (Rotor.OddOrbit.fromCoefficients ((N, D) :: l) ε 0 0 0 hε hshape) n d
+'Rotor.WLead.section_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.WLead.refined_D3 {μ : Rotor.OddOrbit.Model} {n : ℕ} {d : ℝ} (h : Rotor.DGlobal.coeff μ) (hn : 3 ≤ n) (hd : 0 < d)
+  (hl : ∀ p ∈ μ.tail, n ≤ p.1) (hs : Rotor.WLead.coefficient μ.tail n = d) :
+  have k := n - 2;
+  have K := Rotor.WLead.kappa n;
+  have J := Rotor.WLead.correction μ n d;
+  ∃ R S,
+    AnalyticAt ℝ R 0 ∧
+      AnalyticAt ℝ S 0 ∧
+        ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          Rotor.WLead.Bstar μ (-(d * ρ ^ k)) = d * ρ ^ (k + 1) * (K + J * ρ + ρ ^ 2 * R ρ) ∧
+            deriv (Rotor.WLead.Bstar μ) (-(d * ρ ^ k)) =
+              -(↑k + 1) / ↑k * K * ρ - (↑k + 2) / ↑k * J * ρ ^ 2 + ρ ^ 3 * S ρ
+'Rotor.WLead.refined_D3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.PaperAnalysis.all_monomials (l : Rotor.AnalyticFlow.Tail) {z : ℝ} (hz : 0 < z) :
+  Rotor.WLead.H (Rotor.VarFlow.static l) (0, 1, 0, 0, 0, z) / (Real.pi * z / 2) =
+    (List.map (fun p => Rotor.WLead.lam p.1 * p.2 * z ^ p.1) l).sum
+'Rotor.PaperAnalysis.all_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.WLead.lam_formula (j : ℕ) : Rotor.WLead.lam j = 2 / 4 ^ (j + 1) * ↑((2 * j + 2).choose (j + 1))
+'Rotor.WLead.lam_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.WLead.harmonic_moment (j : ℕ) (r : ℝ) :
+  ∫ (t : ℝ) in -(Real.pi / 2)..Real.pi / 2, (r * Real.cos t) ^ 2 * (r * Real.cos t) ^ (2 * j) =
+    Real.pi / 2 * r ^ 2 * Rotor.WLead.lam j * (r ^ 2) ^ j
+'Rotor.WLead.harmonic_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.WLead.second_formula {μ : Rotor.OddOrbit.Model} (hμ : μ.tail = [(3, 1)]) :
+  ∃ R,
+    AnalyticAt ℝ R 0 ∧
+      ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.OddSharp.adjust μ 0 (-s) 0))
+          (√s ^ 3 * (2 / √35 + μ.ε ^ 2 * s ^ 3 * R (μ.ε * √s ^ 3)))
+'Rotor.WLead.second_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.WLead.third_formula {μ : Rotor.OddOrbit.Model} (hμ : μ.tail = [(3, 1)]) {a : ℝ} (ha : 0 < a) :
+  ∃ R,
+    AnalyticAt ℝ R 0 ∧
+      ∀ᶠ (s : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.OddSharp.adjust μ a (-s) 0)) (s ^ 2 * (9 / 40 + s * R s) / a)
+'Rotor.WLead.third_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Ninth.classification {ε : ℝ} (he : 0 < ε) : Rotor.Ninth.Classification he
+'Rotor.Ninth.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Ninth.two_rays {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (A : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    0 < Rotor.Ninth.slice 0.36 A ∧
+      Rotor.Ninth.slice 0.36 A < Rotor.Ninth.slice 0.37 A ∧
+        Rotor.Ninth.slice 0.37 A < Rotor.Ninth.ceiling A ∧ Rotor.Ninth.Active he A 0.36 ∧ Rotor.Ninth.Inactive he A 0.37
+'Rotor.Ninth.two_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.WLead.analytic_three {μ : Rotor.OddOrbit.Model} {n : ℕ} {d : ℝ} (h : Rotor.OddOrbit.Admissible μ) (hn : 3 ≤ n)
+  (hd : 0 < d) (hl : ∀ p ∈ μ.tail, n ≤ p.1)
+  (hs : (List.map Prod.snd (List.filter (fun p => p.1 == n) μ.tail)).sum = d) :
+  ∃ a b c, a < 0 ∧ 0 < b ∧ c < 0 ∧ Rotor.WLead.ThreeBranches μ n d a b c
+'Rotor.WLead.analytic_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Joint.theorem_seven :
+  ∃ δ K,
+    0 < δ ∧
+      0 < K ∧
+        ∀ (μ : Rotor.OddOrbit.Model),
+          μ.tail = [(3, 1)] →
+            (∃ c, Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) c) →
+              μ.ε * Rotor.Joint.M μ.a μ.b ^ 3 < δ →
+                Rotor.Joint.PhysicalGraph μ (Rotor.Joint.threshold μ) ∧
+                  ∃ α p η,
+                    Rotor.Joint.Scale μ α p η ∧
+                      |Rotor.Joint.det (Rotor.Joint.threshold μ) (Rotor.Joint.atModel μ) -
+                            p ^ 2 * (η ^ 2 * Rotor.Joint.leadDet p)| ≤
+                        p ^ 2 * (K * η ^ 4)
+'Rotor.Joint.theorem_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Joint.open_saddle (μ : Rotor.OddOrbit.Model) (hμ : μ.tail = [(3, 1)]) {U : Set (ℝ × ℝ)} (hU : U ∈ nhds (0, 0)) :
+  ∃ V,
+    V.Nonempty ∧
+      IsOpen V ∧
+        V ⊆ U ∧
+          ∀ y ∈ V,
+            have v := (μ.ε, 0, y);
+            Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.OddSharp.adjust μ y.1 y.2 0))
+                (Rotor.Joint.threshold μ v) ∧
+              Rotor.Joint.Signs (Rotor.Joint.threshold μ) v
+'Rotor.Joint.open_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.PaperAnalysis.septic_scaling {μ : Rotor.OddOrbit.Model} {c : ℝ} {ν : Rotor.OddOrbit.Model} {ℓ : ℝ} (hℓ : 0 < ℓ)
+  (hμ : μ.tail = [(3, 1)]) (hν : ν.tail = [(3, 1)]) (he : μ.ε * ℓ ^ 3 = ν.ε)
+  (hf : Rotor.DGlobal.Fold (Rotor.OddRotate.vary ν) c) :
+  Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.OddSharp.adjust μ (ℓ * ν.a) (ℓ ^ 2 * ν.b) 0)) (ℓ ^ 3 * c)
+'Rotor.PaperAnalysis.septic_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Drift.Seventh.physicalB :
+  ∃ R,
+    AnalyticAt ℝ R 0 ∧
+      ∀ᶠ (η : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ (μ : Rotor.OddOrbit.Model),
+          μ.tail = [(3, 1)] →
+            ∀ (α : ℝ),
+              0 < α →
+                μ.ε * α ^ 3 = η →
+                  Rotor.WLead.Bstar μ (-7 * α / 4) / α ^ 2 =
+                      35 / 48 + -(164 / 3) * (343 / 301989888) * η ^ 2 + η ^ 4 * R η ∧
+                    Rotor.WLead.Bstar μ (-7 * α / 4) < 5 * (-7 * α / 4) ^ 2 / 21
+'Rotor.Drift.Seventh.physicalB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.PaperAnalysis.septic_drift (p q : ℝ) (hp : q < p) :
+  ∃ G Z R,
+    Rotor.Drift.Expansion (fun w => (w.1, p, -7 / 8 * (2 * p + q), 35 / 48 * (p + 2 * q), w.2)) (-35 / 64 * q)
+      (343 / 301989888 * (500 * q ^ 3 - 475 * p * q ^ 2 + 205 * p ^ 2 * q - 41 * p ^ 3)) G Z R
+'Rotor.PaperAnalysis.septic_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Drift.Tilt.correctedC (p u : ℝ) (h : u < 1) :
+  ∃ B Z R, Rotor.Drift.Expansion (Rotor.Drift.Tilt.lawC p u) (Rotor.Drift.Tilt.c p u) (Rotor.Drift.Tilt.C p u) B Z R
+'Rotor.Drift.Tilt.correctedC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Drift.Tilt.det_coefficient (p : ℝ) :
+  64 / 49 * (18 / 35) * deriv (deriv (Rotor.Drift.Tilt.C p)) 0 = (2050 * p - 3000) / 1310720
+'Rotor.Drift.Tilt.det_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Ninth.uniform_correction :
+  ∃ R,
+    AnalyticAt ℝ R 0 ∧
+      ∀ᶠ (η : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∀ (ε : ℝ) (he : 0 < ε),
+          ∀ A > 0,
+            Rotor.Ninth.intensity ε A = η →
+              Rotor.Ninth.threshold he (-A) / Rotor.Ninth.radius A ^ 3 =
+                  21 / 16 - 1230957 / 1677721600 * η ^ 2 + η ^ 4 * R η ∧
+                Rotor.Ninth.threshold he (-A) < Rotor.Ninth.slice Rotor.Ninth.constant A ∧
+                  Rotor.Ninth.Inactive he A Rotor.Ninth.constant
+'Rotor.Ninth.uniform_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Ninth.critical_ray {ε : ℝ} (he : 0 < ε) :
+  ∃ R,
+    AnalyticAt ℝ R 0 ∧
+      ∀ᶠ (A : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        Rotor.Ninth.threshold he (-A) / Rotor.Ninth.radius A ^ 3 =
+            21 / 16 - 1230957 / 1677721600 * Rotor.Ninth.intensity ε A ^ 2 +
+              Rotor.Ninth.intensity ε A ^ 4 * R (Rotor.Ninth.intensity ε A) ∧
+          Rotor.Ninth.threshold he (-A) < Rotor.Ninth.slice Rotor.Ninth.constant A ∧
+            ∀ c > 0,
+              {Γ | Rotor.OddOrbit.Orbit (Rotor.Ninth.system he (-A) (Rotor.Ninth.slice Rotor.Ninth.constant A) c) Γ} = ∅
+'Rotor.Ninth.critical_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Ninth.classified_rays {ε : ℝ} (he : 0 < ε) :
+  (∀ γ < Rotor.Ninth.constant, ∀ᶠ (A : ℝ) in nhdsWithin 0 (Set.Ioi 0), Rotor.Ninth.Active he A γ) ∧
+    ∀ γ ≥ Rotor.Ninth.constant, ∀ᶠ (A : ℝ) in nhdsWithin 0 (Set.Ioi 0), Rotor.Ninth.Inactive he A γ
+'Rotor.Ninth.classified_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.theorem_eight {l : Rotor.AnalyticFlow.Tail} {N : ℕ} {d ε : ℝ} (hN : 3 ≤ N) (hd : d ≠ 0)
+  (hl : ∀ jd ∈ l, 3 ≤ jd.1 ∧ jd.1 < N) (hε : 0 < ε)
+  (hs : ∀ z > 0, 0 ≤ deriv (deriv (deriv (Rotor.OddOrbit.transformed ((N, d) :: l)))) z) (a : ℝ) :
+  have M := Rotor.OddOrbit.fromCoefficients ((N, d) :: l) ε a 0 0 hε hs;
+  ∃ B₀,
+    Rotor.DGlobal.Frontier M B₀ ∧
+      ∀ b < B₀,
+        ∃ c,
+          Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.Release.model M (a, b))) c ∧
+            ∀ {L ν Ωref cref : ℝ} {I : Set ℝ},
+              0 < L →
+                0 < ν →
+                  IsOpen I →
+                    (∀ Ω ∈ I, 0 < Rotor.Release.damping ν Ωref cref Ω) →
+                      Rotor.Release.speed ν Ωref cref c ∈ I →
+                        ∃ C T q B,
+                          C (a, b) = c ∧
+                            Rotor.Release.Chart M (a, b) L ν Ωref cref I C T q B ∧
+                              Rotor.ReleaseJet.Regular C q B (Rotor.Release.threshold M L ν Ωref cref I) (a, b) ν Ωref
+                                cref
+'Rotor.Release.theorem_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.physical_test {μ : Rotor.OddOrbit.Model} {L : ℝ} (h : Rotor.DGlobal.coeff μ) (hc : 0 < μ.c)
+  (hm : Rotor.DGlobal.pair μ) (hL : 0 < L) : ∃ t, Rotor.Release.ReleaseTest μ L t
+'Rotor.Release.physical_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.speed_strict {μ : Rotor.OddOrbit.Model} {l r C L ν Ωref cref Ω₁ Ω₂ : ℝ} (h : Rotor.DGlobal.coeff μ)
+  (hf : Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) C) (hL : 0 < L) (hν : 0 < ν)
+  (h₁ : Rotor.Release.speed ν Ωref cref C < Ω₁) (h₂ : Ω₁ < Ω₂) (hd : 0 < Rotor.Release.damping ν Ωref cref Ω₂)
+  (ht₁ : Rotor.Release.ReleaseTest (Rotor.OddRotate.vary μ (Rotor.Release.damping ν Ωref cref Ω₁)) L l)
+  (ht₂ : Rotor.Release.ReleaseTest (Rotor.OddRotate.vary μ (Rotor.Release.damping ν Ωref cref Ω₂)) L r) :
+  Rotor.Release.peakQ L r < Rotor.Release.peakQ L l
+'Rotor.Release.speed_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.high_release {μ : Rotor.OddOrbit.Model} {p : Rotor.Release.Param} {c t L ν Q Ωref cref : ℝ} {I : Set ℝ}
+  (h : Rotor.DGlobal.coeff μ) (hL : 0 < L) (hν : 0 < ν) (hI : IsOpen I)
+  (hd : ∀ Ω ∈ I, 0 < Rotor.Release.damping ν Ωref cref Ω) (hc : 0 < c)
+  (ht : Rotor.DGlobal.critical (Rotor.OddRotate.vary (Rotor.Release.model μ p) c) t)
+  (hΩ : Rotor.Release.speed ν Ωref cref c ∈ I) (hq : Rotor.Release.peakQ L t ≤ Q) :
+  Rotor.Release.triggering μ L ν Ωref cref I (p, Q) = I ∩ Set.Ioi (Rotor.Release.speed ν Ωref cref c) ∧
+    Rotor.Release.threshold μ L ν Ωref cref I (p, Q) = Rotor.Release.speed ν Ωref cref c
+'Rotor.Release.high_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.fixed_strength_det {μ : Rotor.OddOrbit.Model} {C : Rotor.Release.Param → ℝ} {F : Rotor.Joint.Arg → ℝ}
+  (hC : ContDiffAt ℝ ⊤ C (μ.a, μ.b)) (g : Rotor.Joint.PhysicalGraph μ F)
+  (hd :
+    ∀ᶠ (z : Rotor.Release.Param) in nhds (μ.a, μ.b),
+      Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.Release.model μ z)) (C z)) :
+  Rotor.ReleaseJet.det2 C (μ.a, μ.b) = Rotor.Joint.det F (Rotor.Joint.atModel μ)
+'Rotor.Release.fixed_strength_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.septic_active_limit :
+  ∃ δ > 0,
+    ∀ (μ : Rotor.OddOrbit.Model),
+      μ.tail = [(3, 1)] →
+        μ.ε * Rotor.Joint.M μ.a μ.b ^ 3 < δ →
+          ∀ {c L ν Ωref cref : ℝ} {I : Set ℝ},
+            Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) c →
+              0 < L →
+                0 < ν →
+                  IsOpen I →
+                    (∀ Ω ∈ I, 0 < Rotor.Release.damping ν Ωref cref Ω) →
+                      Rotor.Release.speed ν Ωref cref c ∈ I →
+                        ∃ C T q B,
+                          C (μ.a, μ.b) = c ∧
+                            Rotor.Release.Chart μ (μ.a, μ.b) L ν Ωref cref I C T q B ∧
+                              ∃ d < 0,
+                                Filter.Tendsto
+                                  (fun z =>
+                                    Rotor.ReleaseJet.det3
+                                      (Rotor.ReleaseJet.hess (Rotor.Release.threshold μ L ν Ωref cref I) z))
+                                  (nhdsWithin ((μ.a, μ.b), q (μ.a, μ.b)) {z | 0 < Rotor.ReleaseJet.xi q z}) (nhds d)
+'Rotor.Release.septic_active_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.ReleaseJet.det3_limit {S : Rotor.ReleaseJet.Point → Prop} {x : Rotor.ReleaseJet.Point}
+  {τ : Rotor.ReleaseJet.Point → ℝ} {H : Rotor.ReleaseJet.Point → Rotor.ReleaseJet.Point → ℝ}
+  (h :
+    ∀ (u v : Rotor.ReleaseJet.Point),
+      Filter.Tendsto (fun z => Rotor.ReleaseJet.hess τ z u v) (nhdsWithin x {z | S z}) (nhds (H u v))) :
+  Filter.Tendsto (fun z => Rotor.ReleaseJet.det3 (Rotor.ReleaseJet.hess τ z)) (nhdsWithin x {z | S z})
+    (nhds (Rotor.ReleaseJet.det3 H))
+'Rotor.ReleaseJet.det3_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.two_tests {μ : Rotor.OddOrbit.Model} {L c C : ℝ} (h : Rotor.DGlobal.coeff μ)
+  (hf : Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) C) (hc : c ∈ Set.Ioo 0 C) (hL : 0 < L) :
+  ∃ t, Rotor.Release.ReleaseTest (Rotor.OddRotate.vary μ c) L t ∧ Rotor.Release.ImpactTest (Rotor.OddRotate.vary μ c) t
+'Rotor.Release.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.OddOrbit.live.branchSum_deriv {μ : Rotor.OddOrbit.Model} {t : ℝ} (H : Rotor.OddOrbit.live μ t) {h : ℝ}
+  (hh : h ∈ Set.Ioo 0 t) :
+  HasDerivAt (Rotor.OddOrbit.branchSum μ t)
+    (-2 * (Rotor.OddOrbit.A μ h t - Rotor.OddOrbit.B μ h t) ^ 2 / (Rotor.OddOrbit.A μ h t * Rotor.OddOrbit.B μ h t)) h
+'Rotor.OddOrbit.live.branchSum_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.OddOrbit.live.strict_sum {μ : Rotor.OddOrbit.Model} {t : ℝ} (H : Rotor.OddOrbit.live μ t)
+  (h : Rotor.OddOrbit.Admissible μ) : 8 * t < Rotor.OddOrbit.branchSum μ t 0
+'Rotor.OddOrbit.live.strict_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.OddOrbit.live.axis_gt_turn {μ : Rotor.OddOrbit.Model} {t : ℝ} (H : Rotor.OddOrbit.live μ t)
+  (h : Rotor.OddOrbit.Admissible μ) (hz : Rotor.OddOrbit.E μ t = 0) : √(2 * t) < Rotor.OddOrbit.α μ t
+'Rotor.OddOrbit.live.axis_gt_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Release.impact_gt_release {μ : Rotor.OddOrbit.Model} {C c L ω : ℝ} (h : Rotor.DGlobal.coeff μ)
+  (hf : Rotor.DGlobal.Fold (Rotor.OddRotate.vary μ) C) (hc : c ∈ Set.Ioo 0 C) (hL : 0 < L) (hω : 0 < ω) :
+  ∃ t,
+    Rotor.Release.ReleaseTest (Rotor.OddRotate.vary μ c) L t ∧
+      Rotor.Release.ImpactTest (Rotor.OddRotate.vary μ c) t ∧
+        ω * Rotor.Release.peakQ L t < ω * L * Rotor.OddOrbit.α (Rotor.OddRotate.vary μ c) t
+'Rotor.Release.impact_gt_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.forward {a b c B : ℝ} {f g : ℝ → ℝ} (par : Rotor.Trap.Calibration a b c B) (hf : Rotor.Trap.Load f)
+  (hg : Rotor.Trap.Load g) (v : ℝ) :
+  ∃ x p w y,
+    Rotor.Trap.Physical a b c f g v x p w y ∧
+      ∀ (X P W Y : ℝ → ℝ),
+        Rotor.Trap.Physical a b c f g v X P W Y → ∀ t ≥ 0, x t = X t ∧ p t = P t ∧ w t = W t ∧ y t = Y t
+'Rotor.Supplement.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Join.all_verified :
+  Rotor.Cert.Log.records.length = 76 ∧
+    Rotor.Cert.Log.totalSteps Rotor.Cert.Log.records = 15337 ∧
+      (∀ a ∈ Rotor.Cert.Log.records,
+          Rotor.Cert.Taylor.Steps a.1 a.2 ∧ Rotor.Cert.Resolves a.1 ∧ Rotor.Join.Realization a.1) ∧
+        Rotor.Join.Mechanical
+'Rotor.Join.all_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.nominal_contrast {f g : ℝ → ℝ} {v : ℝ} (hv : 2 * Real.pi * |v| = 12) (hf : Rotor.Trap.Load f)
+  (hg : Rotor.Trap.Load g) :
+  (Rotor.Trap.Response (-6.890625) 10.954931640625 5e-2 f g v fun m => 42 ≤ m ∧ m ≤ 44) ∧
+    Rotor.Trap.Response (-6.890625) 12 5e-2 f g v fun m => m ≤ 10
+'Rotor.Supplement.nominal_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.row_totals :
+  Rotor.Supplement.rowData Rotor.Cert.Model.outerA 1 203 220000000 220000000 = true ∧
+    Rotor.Supplement.rowData Rotor.Cert.Model.lowerA 15 3022 (-188000000) (-210000000) = true ∧
+      Rotor.Supplement.rowData Rotor.Cert.Model.smallA 35 7061 175800000 50000000 = true ∧
+        Rotor.Supplement.rowData Rotor.Cert.Model.smallB 25 5051 220000000 50000000 = true
+'Rotor.Supplement.row_totals' depends on axioms: [propext]
+Rotor.Supplement.stop_margin (a : Rotor.Cert.Summary × List ℕ) (ha : a ∈ Rotor.Cert.Log.records) :
+  a.1.turn.hi * Rotor.Cert.E8 + 60 * Rotor.Cert.S < a.1.dst * Rotor.Cert.S
+'Rotor.Supplement.stop_margin' depends on axioms: [propext, Quot.sound]
+Rotor.Skew.arbitrary_initial {a b c : ℝ} (p : Rotor.Trap.Calibration a b c 12) (q : Rotor.Trap.State) :
+  ∃ r K,
+    0 ≤ K ∧
+      r 0 = q ∧
+        (∀ t ≥ 0, Rotor.Trap.Actual a b c 0 0 r t) ∧
+          ∀ (s : ℝ → Rotor.Trap.State),
+            s 0 = q →
+              (∀ t ≥ 0, Rotor.Trap.Actual a b c 0 0 s t) →
+                Set.EqOn s r (Set.Ici 0) ∧
+                  (∀ t ≥ 0, t * Rotor.Skew.E a b c (s t) ≤ Rotor.Skew.strictE a b c K q) ∧
+                    Filter.Tendsto s Filter.atTop (nhds 0)
+'Rotor.Skew.arbitrary_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.harmonic_loads (φ : ℝ) :
+  (Rotor.Trap.Load fun t => 25e-4 * Real.cos (Rotor.Sync.angle φ t)) ∧
+    Rotor.Trap.Load fun t => 25e-4 * Real.sin (Rotor.Sync.angle φ t)
+'Rotor.Supplement.harmonic_loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.damping_data (x : ℝ) :
+  Rotor.Supplement.nominal 12 x - Rotor.Supplement.nominal 10.954931640625 x = 45e-3 * (12 - 10.954931640625) * x ^ 2 ∧
+    Rotor.Supplement.nominal 12 0 = Rotor.Supplement.nominal 10.954931640625 0 ∧
+      20 * 1.5 = 30 ∧ Rotor.Supplement.nominal 12 1.5 < 0 ∧ Rotor.Supplement.nominal 10.954931640625 1.5 < 0
+'Rotor.Supplement.damping_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.aux_bound {w y q : ℝ} (hq : |q| ≤ 475e-4) :
+  Rotor.Trap.auxRate w y q ≤ -0.35 * Rotor.Trap.auxE w y + 95e-3 * √(Rotor.Trap.auxE w y)
+'Rotor.Supplement.aux_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.second_speed {w y : ℝ} (he : Rotor.Trap.auxE w y ≤ 784e-4) : |y| < 0.3
+'Rotor.Supplement.second_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.smallA_example {v r : ℝ} (hv : Rotor.Cert.Log.s_smallA_01.axisVel.covers v)
+  (hr : Rotor.Cert.Log.s_smallA_01.stopRad.covers r) : 1.75996 < v ∧ r < 1.75685 ∧ 11.05 < 2 * Real.pi * v ∧ r < 1.7569
+'Rotor.Supplement.smallA_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.rest_friction (a b c u p : ℝ) :
+  HasDerivAt (fun r => Rotor.Trap.damp a b c (r * u) * (r * p)) (15e-3 * c * p) 0
+'Rotor.Supplement.rest_friction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.first_energy {x v : ℝ → ℝ} {t D u : ℝ} (hx : HasDerivAt x (v t) t)
+  (hv : HasDerivAt v (-x t - D * v t + u) t) :
+  HasDerivAt (fun s => x s ^ 2 + v s ^ 2) (-2 * D * v t ^ 2 + 2 * u * v t) t
+'Rotor.Supplement.first_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.difference_law {p P : ℝ} (hp : 0 ≤ p) (hP : 0 ≤ P) (D g U u : ℝ) :
+  2 * p * (-D * p - u - (-g * P - U)) + 2 * D * p / (p + P) * (p ^ 2 - P ^ 2) = 2 * p * ((g - D) * P + U - u)
+'Rotor.Supplement.difference_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.strip_polynomials {a b c : ℝ} (p : Rotor.Trap.Box a b c) {x : ℝ} (hx : x ^ 2 ≤ 4.84) :
+  (x ^ 2 - 3) ^ 2 * (7 * x ^ 2 + 7.495) + 14.77 * x ^ 2 - 67.415 ≤ Rotor.Trap.damp a b c x / 15e-3 ∧
+    Rotor.Trap.damp a b c x / 15e-3 ≤ -0.52 * (x ^ 2) ^ 2 + 36.03 * x ^ 2 + 6e-2 ∧
+      4e-2 + x ^ 2 * (32.8 - 34.505 * x ^ 2) ≤ Rotor.Trap.damp a b c x / 15e-3
+'Rotor.Supplement.strip_polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.positive_strip {a b c : ℝ} (p : Rotor.Trap.Box a b c) {x : ℝ} (hx : x ^ 2 ≤ 0.25) :
+  0 < Rotor.Trap.damp a b c x
+'Rotor.Supplement.positive_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.clock_small {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 0.2) {x : ℝ} (he : 0.23 ≤ x ^ 2 + p ^ 2) :
+  0 < 7.34 * p ^ 3 + 2.0063 * p ^ 2 - 1.0032 * p + 0.113976 ∧
+    7.34 * p ^ 3 + 2.0063 * p ^ 2 - 1.0032 * p + 0.113976 ≤
+      (5 * p - 1) * (p + 0.3) ^ 2 + 0.9 * (p * (p + 0.3) + x ^ 2 - (2.6 * p + 7e-3) * |x|)
+'Rotor.Supplement.clock_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.clock_large {p : ℝ} (hp : 0.2 ≤ p) (x : ℝ) :
+  0 < 5 * p ^ 3 + 1.379 * p ^ 2 + 0.11181 * p - 90011025e-9 ∧
+    5 * p ^ 3 + 1.379 * p ^ 2 + 0.11181 * p - 90011025e-9 ≤
+      (5 * p - 1) * (p + 0.3) ^ 2 + 0.9 * (p * (p + 0.3) + x ^ 2 - (2.6 * p + 7e-3) * |x|)
+'Rotor.Supplement.clock_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.B_strict {a b c : ℝ} (p : Rotor.Trap.Calibration a b c 12) : a ^ 2 / 4 < b
+'Rotor.Supplement.B_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.decay_estimate {q K : ℝ} (hq : 6e-4 ≤ q) (hu : q ≤ K) (x y w z : ℝ) :
+  have N := Rotor.Skew.weight K;
+  have bound :=
+    (3 + 2 * 15e-3 ^ 2 - 2 * (N - K) * q) * x ^ 2 - (1 - 1 / 12.25) * z ^ 2 +
+      (2 * 12.25 + 1 + 2 * 0.35 ^ 2 + 2 * 15e-3 ^ 2 - 2 * N * 0.35) * w ^ 2;
+  Rotor.Skew.R K q x y w z + Rotor.Skew.V x y w z ≤ bound ∧ bound ≤ 0
+'Rotor.Supplement.decay_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.forward_sync {a b c B : ℝ} {f g : ℝ → ℝ} (par : Rotor.Trap.Calibration a b c B)
+  (hf : Rotor.Trap.Load f) (hg : Rotor.Trap.Load g) (A φ v : ℝ) :
+  ∃ x p w y,
+    Rotor.Sync.Physical A φ a b c (Rotor.Sync.first A φ f) (Rotor.Sync.second A φ g) v x p w y ∧
+      ∀ (X P W Y : ℝ → ℝ),
+        Rotor.Sync.Physical A φ a b c (Rotor.Sync.first A φ f) (Rotor.Sync.second A φ g) v X P W Y →
+          ∀ t ≥ 0, x t = X t ∧ p t = P t ∧ w t = W t ∧ y t = Y t
+'Rotor.Supplement.forward_sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Sync.verified (A φ a b c v : ℝ) (f g : ℝ → ℝ) (hf : Rotor.Trap.Load f) (hg : Rotor.Trap.Load g) :
+  (Rotor.Trap.Calibration a b c 10.954931640625 →
+      (Rotor.Trap.Shock v 11 →
+          Rotor.Sync.Outcome A φ a b c (Rotor.Sync.first A φ f) (Rotor.Sync.second A φ g) v fun m => m ≤ 10) ∧
+        (Rotor.Trap.Shock v 12 →
+          Rotor.Sync.Outcome A φ a b c (Rotor.Sync.first A φ f) (Rotor.Sync.second A φ g) v fun m => 42 ≤ m ∧ m ≤ 44)) ∧
+    (Rotor.Trap.Calibration a b c 12 →
+      2 * Real.pi * |v| ∈ Set.Icc 10.95 12.05 →
+        Rotor.Sync.Outcome A φ a b c (Rotor.Sync.first A φ f) (Rotor.Sync.second A φ g) v fun m => m ≤ 10)
+'Rotor.Sync.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Sync.example_8000 (φ a b c v : ℝ) (f g : ℝ → ℝ) (hf : Rotor.Trap.Load f) (hg : Rotor.Trap.Load g) :
+  20 * (3 / 40) = 1.5 ∧
+    1.10 < Rotor.Sync.eccentricity (3 / 40) ∧
+      Rotor.Sync.eccentricity (3 / 40) < 1.11 ∧
+        (Rotor.Trap.Calibration a b c 10.954931640625 →
+            (Rotor.Trap.Shock v 11 →
+                Rotor.Sync.Outcome (3 / 40) φ a b c (Rotor.Sync.first (3 / 40) φ f) (Rotor.Sync.second (3 / 40) φ g) v
+                  fun m => m ≤ 10) ∧
+              (Rotor.Trap.Shock v 12 →
+                Rotor.Sync.Outcome (3 / 40) φ a b c (Rotor.Sync.first (3 / 40) φ f) (Rotor.Sync.second (3 / 40) φ g) v
+                  fun m => 42 ≤ m ∧ m ≤ 44)) ∧
+          (Rotor.Trap.Calibration a b c 12 →
+            2 * Real.pi * |v| ∈ Set.Icc 10.95 12.05 →
+              Rotor.Sync.Outcome (3 / 40) φ a b c (Rotor.Sync.first (3 / 40) φ f) (Rotor.Sync.second (3 / 40) φ g) v
+                fun m => m ≤ 10)
+'Rotor.Sync.example_8000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Sync.independent (φ a b c v : ℝ) (f g : ℝ → ℝ) (hm : Measurable f) (hf : ∀ᵐ (t : ℝ), |f t| ≤ 1e-4)
+  (hg : Rotor.Trap.Load g) :
+  20 * (3 / 50) = 1.2 ∧
+    0.88 < Rotor.Sync.eccentricity (3 / 50) ∧
+      Rotor.Sync.eccentricity (3 / 50) < 0.89 ∧
+        (Rotor.Trap.Calibration a b c 10.954931640625 →
+            (Rotor.Trap.Shock v 11 →
+                Rotor.Sync.Outcome (3 / 50) φ a b c f (Rotor.Sync.second (3 / 50) φ g) v fun m => m ≤ 10) ∧
+              (Rotor.Trap.Shock v 12 →
+                Rotor.Sync.Outcome (3 / 50) φ a b c f (Rotor.Sync.second (3 / 50) φ g) v fun m => 42 ≤ m ∧ m ≤ 44)) ∧
+          (Rotor.Trap.Calibration a b c 12 →
+            2 * Real.pi * |v| ∈ Set.Icc 10.95 12.05 →
+              Rotor.Sync.Outcome (3 / 50) φ a b c f (Rotor.Sync.second (3 / 50) φ g) v fun m => m ≤ 10)
+'Rotor.Sync.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.scales :
+  8000 / 60 / 50 = 8 / 3 ∧
+    (175 / 50) ^ 2 = 12.25 ∧
+      20 * (100 * Real.pi) / 1000 = 2 * Real.pi ∧
+        8000 / 60 * 0.15 = 20 ∧
+          1000 * 20 * 25e-4 / (8 / 3) ^ 2 = 7.03125 ∧
+            15e-3 * (8 / 3) * (3 / 40) = 3e-3 ∧ 36 * 35.2 / (100 * Real.pi) < 5 ∧ 35.2 / (100 * Real.pi) < 0.15
+'Rotor.Supplement.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.translated (D : ℝ → ℝ) (X V H F u p y δ : ℝ) :
+  -(X + u) - D (X + u) * (V + p) + 15e-3 * (H + y) + (F + δ) - (-X - D X * V + 15e-3 * H + F) =
+    -u - (D (X + u) * p + (D (X + u) - D X) * V) + 15e-3 * y + δ
+'Rotor.Supplement.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rotor.Supplement.first_variation (a b c X V u p : ℝ) :
+  HasDerivAt (fun r => Rotor.Trap.damp a b c (X + r * u) * (V + r * p) - Rotor.Trap.damp a b c X * V)
+    (Rotor.Trap.damp a b c X * p + deriv (Rotor.Trap.damp a b c) X * V * u) 0
+'Rotor.Supplement.first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Rotor.DGlobal.Frontier (μ : Rotor.OddOrbit.Model) (B : ℝ) : Prop
+number of parameters: 2
+fields:
+  Rotor.DGlobal.Frontier.exactDomain : Rotor.DGlobal.domain μ B
+  Rotor.DGlobal.Frontier.nonnegative : 0 ≤ μ.a → B = 0
+  Rotor.DGlobal.Frontier.negative : μ.a < 0 →
+      0 < B ∧ Rotor.DGlobal.boundAt (Rotor.DGlobal.HB μ) B ∧ Rotor.DGlobal.Diagram (Rotor.DGlobal.base μ) B
+  Rotor.DGlobal.Frontier.active : ∀ b < B,
+      ∃! C,
+        Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b)) C ∧
+          Rotor.DGlobal.boundAt (Rotor.DGlobal.HC (Rotor.DGlobal.row μ b)) C
+  Rotor.DGlobal.Frontier.inactive : ∀ b ≥ B,
+      ∀ c > 0, Rotor.DGlobal.noneAt (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b) c)
+constructor:
+  Rotor.DGlobal.Frontier.mk {μ : Rotor.OddOrbit.Model} {B : ℝ} (exactDomain : Rotor.DGlobal.domain μ B)
+    (nonnegative : 0 ≤ μ.a → B = 0)
+    (negative :
+      μ.a < 0 → 0 < B ∧ Rotor.DGlobal.boundAt (Rotor.DGlobal.HB μ) B ∧ Rotor.DGlobal.Diagram (Rotor.DGlobal.base μ) B)
+    (active :
+      ∀ b < B,
+        ∃! C,
+          Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b)) C ∧
+            Rotor.DGlobal.boundAt (Rotor.DGlobal.HC (Rotor.DGlobal.row μ b)) C)
+    (inactive : ∀ b ≥ B, ∀ c > 0, Rotor.DGlobal.noneAt (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b) c)) :
+    Rotor.DGlobal.Frontier μ B
+structure Rotor.DGlobal.Diagram (m : ℝ → Rotor.OddOrbit.Model) (C : ℝ) : Prop
+number of parameters: 2
+fields:
+  Rotor.DGlobal.Diagram.fold : Rotor.DGlobal.Fold m C
+  Rotor.DGlobal.Diagram.unique : ∀ (p : ℝ), Rotor.DGlobal.Fold m p → p = C
+  Rotor.DGlobal.Diagram.peak : ∃! t, Rotor.DGlobal.critical (m C) t
+  Rotor.DGlobal.Diagram.below : ∀ p ∈ Set.Ioo 0 C, Rotor.DGlobal.twins (m p) ∧ Rotor.DGlobal.nested (m p)
+  Rotor.DGlobal.Diagram.atCritical : Rotor.DGlobal.double (m C) ∧ Rotor.DGlobal.transition m C
+  Rotor.DGlobal.Diagram.above : ∀ p > C, Rotor.DGlobal.noneAt (m p)
+constructor:
+  Rotor.DGlobal.Diagram.mk {m : ℝ → Rotor.OddOrbit.Model} {C : ℝ} (fold : Rotor.DGlobal.Fold m C)
+    (unique : ∀ (p : ℝ), Rotor.DGlobal.Fold m p → p = C) (peak : ∃! t, Rotor.DGlobal.critical (m C) t)
+    (below : ∀ p ∈ Set.Ioo 0 C, Rotor.DGlobal.twins (m p) ∧ Rotor.DGlobal.nested (m p))
+    (atCritical : Rotor.DGlobal.double (m C) ∧ Rotor.DGlobal.transition m C)
+    (above : ∀ p > C, Rotor.DGlobal.noneAt (m p)) : Rotor.DGlobal.Diagram m C
+structure Rotor.DGlobal.PhaseFrontier (μ : Rotor.OddOrbit.Model) (B : ℝ) : Prop
+number of parameters: 2
+fields:
+  Rotor.DGlobal.PhaseFrontier.parameters : Rotor.DGlobal.Frontier μ B
+  Rotor.DGlobal.PhaseFrontier.wellPosed : ∀ (b c : ℝ),
+      Rotor.DGlobal.Evolution (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b) c)
+  Rotor.DGlobal.PhaseFrontier.active : ∀ b < B, ∃! C, Rotor.DGlobal.PhaseDiagram (Rotor.DGlobal.row μ b) C
+  Rotor.DGlobal.PhaseFrontier.inactive : ∀ b ≥ B,
+      ∀ c > 0, Rotor.DGlobal.Rest (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b) c)
+constructor:
+  Rotor.DGlobal.PhaseFrontier.mk {μ : Rotor.OddOrbit.Model} {B : ℝ} (parameters : Rotor.DGlobal.Frontier μ B)
+    (wellPosed : ∀ (b c : ℝ), Rotor.DGlobal.Evolution (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b) c))
+    (active : ∀ b < B, ∃! C, Rotor.DGlobal.PhaseDiagram (Rotor.DGlobal.row μ b) C)
+    (inactive : ∀ b ≥ B, ∀ c > 0, Rotor.DGlobal.Rest (Rotor.OddRotate.vary (Rotor.DGlobal.row μ b) c)) :
+    Rotor.DGlobal.PhaseFrontier μ B
+structure Rotor.DGlobal.PhaseDiagram (μ : Rotor.OddOrbit.Model) (C : ℝ) : Prop
+number of parameters: 2
+fields:
+  Rotor.DGlobal.PhaseDiagram.criticalValue : Rotor.DGlobal.Diagram (Rotor.OddRotate.vary μ) C
+  Rotor.DGlobal.PhaseDiagram.strict : Rotor.DGlobal.boundAt (Rotor.DGlobal.HC μ) C
+  Rotor.DGlobal.PhaseDiagram.under : ∀ c ∈ Set.Ioo 0 C,
+      ∃ p q, p < q ∧ Rotor.DGlobal.Partition (Rotor.OddRotate.vary μ c) p q
+  Rotor.DGlobal.PhaseDiagram.atFold : ∃ p, Rotor.DGlobal.Partition (Rotor.OddRotate.vary μ C) p p
+  Rotor.DGlobal.PhaseDiagram.over : ∀ c > C, Rotor.DGlobal.Rest (Rotor.OddRotate.vary μ c)
+constructor:
+  Rotor.DGlobal.PhaseDiagram.mk {μ : Rotor.OddOrbit.Model} {C : ℝ}
+    (criticalValue : Rotor.DGlobal.Diagram (Rotor.OddRotate.vary μ) C)
+    (strict : Rotor.DGlobal.boundAt (Rotor.DGlobal.HC μ) C)
+    (under : ∀ c ∈ Set.Ioo 0 C, ∃ p q, p < q ∧ Rotor.DGlobal.Partition (Rotor.OddRotate.vary μ c) p q)
+    (atFold : ∃ p, Rotor.DGlobal.Partition (Rotor.OddRotate.vary μ C) p p)
+    (over : ∀ c > C, Rotor.DGlobal.Rest (Rotor.OddRotate.vary μ c)) : Rotor.DGlobal.PhaseDiagram μ C
+def Rotor.OddSharp.Realizes : Rotor.OddOrbit.Model → ℝ → Prop :=
+fun μ d =>
+  {Γ | Rotor.OddOrbit.IsLimitCycle μ Γ}.encard = 3 ∧
+    (Rotor.OddOrbit.cycleMarks μ).encard = 3 ∧
+      ∀ (Γ : Set (ℝ × ℝ)),
+        Rotor.OddOrbit.Orbit μ Γ →
+          Rotor.OddOrbit.multiplicity μ Γ = 1 ∧
+            ∃ t ∈ Set.Ioo 0 d,
+              Rotor.OddOrbit.live μ t ∧ Rotor.OddOrbit.E μ t = 0 ∧ Rotor.OddOrbit.α μ t = Rotor.OddOrbit.sectionPoint Γ
+structure Rotor.MGrad.Germ (μ : Rotor.OddOrbit.Model) (t : ℝ) (j : ℕ) (C T : ℝ → ℝ) : Prop
+number of parameters: 5
+fields:
+  Rotor.MGrad.Germ.base : C 0 = μ.c
+  Rotor.MGrad.Germ.peak : T 0 = t
+  Rotor.MGrad.Germ.smooth : AnalyticAt ℝ C 0
+  Rotor.MGrad.Germ.height : AnalyticAt ℝ T 0
+  Rotor.MGrad.Germ.stationary : ∀ᶠ (w : ℝ) in nhds 0,
+      Rotor.MGrad.params μ ((w, C w), T w) ∈ Rotor.VarFlow.domain (Rotor.VarFlow.beam μ.tail j) ∧
+        Rotor.MGrad.fieldE μ j ((w, C w), T w) = 0 ∧ deriv (fun s => Rotor.MGrad.fieldE μ j ((w, C w), s)) (T w) = 0
+constructor:
+  Rotor.MGrad.Germ.mk {μ : Rotor.OddOrbit.Model} {t : ℝ} {j : ℕ} {C T : ℝ → ℝ} (base : C 0 = μ.c) (peak : T 0 = t)
+    (smooth : AnalyticAt ℝ C 0) (height : AnalyticAt ℝ T 0)
+    (stationary :
+      ∀ᶠ (w : ℝ) in nhds 0,
+        Rotor.MGrad.params μ ((w, C w), T w) ∈ Rotor.VarFlow.domain (Rotor.VarFlow.beam μ.tail j) ∧
+          Rotor.MGrad.fieldE μ j ((w, C w), T w) = 0 ∧
+            deriv (fun s => Rotor.MGrad.fieldE μ j ((w, C w), s)) (T w) = 0) :
+    Rotor.MGrad.Germ μ t j C T
+def Rotor.MMoment.Represents : ℝ → (ℕ → ℝ) → MeasureTheory.Measure ℝ → Prop :=
+fun T m ν => MeasureTheory.IsProbabilityMeasure ν ∧ ν.support = Set.Icc 0 T ∧ ∀ (j : ℕ), ∫ (z : ℝ), z ^ j ∂ν = m j
+structure Rotor.MMoment.Conclusions (T : ℝ) (m : ℕ → ℝ) : Prop
+number of parameters: 2
+fields:
+  Rotor.MMoment.Conclusions.normalize : m 0 = 1
+  Rotor.MMoment.Conclusions.positive : ∀ (j : ℕ), 0 < m j
+  Rotor.MMoment.Conclusions.hankel_pos : ∀ (r q : ℕ), (Rotor.MMoment.hankel m r q).PosDef
+  Rotor.MMoment.Conclusions.localizing_pos : ∀ (r q : ℕ), (Rotor.MMoment.hankel (Rotor.MMoment.slack T m) r q).PosDef
+  Rotor.MMoment.Conclusions.greatest : ∀ (q : ℕ), IsGreatest (Rotor.MMoment.quotients m q) (Rotor.MMoment.maximum m q)
+  Rotor.MMoment.Conclusions.bound : ∀ (q : ℕ), Rotor.MMoment.maximum m q < T
+  Rotor.MMoment.Conclusions.mono : Monotone (Rotor.MMoment.maximum m)
+  Rotor.MMoment.Conclusions.last : m 2 / m 1 < m 3 / m 2 ∧
+      m 3 / m 2 ≤ Rotor.MMoment.maximum m 1 ∧ Rotor.MMoment.maximum m 1 < T
+constructor:
+  Rotor.MMoment.Conclusions.mk {T : ℝ} {m : ℕ → ℝ} (normalize : m 0 = 1) (positive : ∀ (j : ℕ), 0 < m j)
+    (hankel_pos : ∀ (r q : ℕ), (Rotor.MMoment.hankel m r q).PosDef)
+    (localizing_pos : ∀ (r q : ℕ), (Rotor.MMoment.hankel (Rotor.MMoment.slack T m) r q).PosDef)
+    (greatest : ∀ (q : ℕ), IsGreatest (Rotor.MMoment.quotients m q) (Rotor.MMoment.maximum m q))
+    (bound : ∀ (q : ℕ), Rotor.MMoment.maximum m q < T) (mono : Monotone (Rotor.MMoment.maximum m))
+    (last : m 2 / m 1 < m 3 / m 2 ∧ m 3 / m 2 ≤ Rotor.MMoment.maximum m 1 ∧ Rotor.MMoment.maximum m 1 < T) :
+    Rotor.MMoment.Conclusions T m
+structure Rotor.MMoment.BothBounds (T : ℝ) (m d : ℕ → ℝ) : Prop
+number of parameters: 3
+fields:
+  Rotor.MMoment.BothBounds.original : Rotor.MMoment.Conclusions T m
+  Rotor.MMoment.BothBounds.normalized : Rotor.MMoment.Conclusions T d
+  Rotor.MMoment.BothBounds.formula : d = Rotor.MMoment.dilute m
+  Rotor.MMoment.BothBounds.slope : m 1 ^ 2 < m 2
+  Rotor.MMoment.BothBounds.strict : ∀ (q : ℕ), Rotor.MMoment.maximum d q < Rotor.MMoment.maximum m q
+  Rotor.MMoment.BothBounds.grow_raw : StrictMono (Rotor.MMoment.maximum m)
+  Rotor.MMoment.BothBounds.grow_normalized : StrictMono (Rotor.MMoment.maximum d)
+  Rotor.MMoment.BothBounds.limit_raw : Filter.Tendsto (Rotor.MMoment.maximum m) Filter.atTop (nhds T)
+  Rotor.MMoment.BothBounds.limit_normalized : Filter.Tendsto (Rotor.MMoment.maximum d) Filter.atTop (nhds T)
+constructor:
+  Rotor.MMoment.BothBounds.mk {T : ℝ} {m d : ℕ → ℝ} (original : Rotor.MMoment.Conclusions T m)
+    (normalized : Rotor.MMoment.Conclusions T d) (formula : d = Rotor.MMoment.dilute m) (slope : m 1 ^ 2 < m 2)
+    (strict : ∀ (q : ℕ), Rotor.MMoment.maximum d q < Rotor.MMoment.maximum m q)
+    (grow_raw : StrictMono (Rotor.MMoment.maximum m)) (grow_normalized : StrictMono (Rotor.MMoment.maximum d))
+    (limit_raw : Filter.Tendsto (Rotor.MMoment.maximum m) Filter.atTop (nhds T))
+    (limit_normalized : Filter.Tendsto (Rotor.MMoment.maximum d) Filter.atTop (nhds T)) : Rotor.MMoment.BothBounds T m d
+structure Rotor.WLead.BoundaryAndSharpness (μ : Rotor.OddOrbit.Model) (n : ℕ) (d : ℝ) : Prop
+number of parameters: 3
+fields:
+  Rotor.WLead.BoundaryAndSharpness.positive : 0 < d
+  Rotor.WLead.BoundaryAndSharpness.globalBoundary : ∀ (a : ℝ),
+      Rotor.DGlobal.Frontier (Rotor.OddSharp.adjust μ a 0 0) (Rotor.WLead.Bstar μ a)
+  Rotor.WLead.BoundaryAndSharpness.chart : ∃ B Z,
+      Rotor.WLead.Profile μ n d B Z ∧ Rotor.Edge.Data (n - 2) d B (Rotor.WLead.Bstar μ)
+  Rotor.WLead.BoundaryAndSharpness.regular : Rotor.Edge.Regularity (n - 2) d (Rotor.WLead.kappa n) (Rotor.WLead.Bstar μ)
+  Rotor.WLead.BoundaryAndSharpness.expansion : let k := n - 2;
+    let K := Rotor.WLead.kappa n;
+    let J := Rotor.WLead.correction μ n d;
+    ∃ R S,
+      AnalyticAt ℝ R 0 ∧
+        AnalyticAt ℝ S 0 ∧
+          ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            Rotor.WLead.Bstar μ (-(d * ρ ^ k)) = d * ρ ^ (k + 1) * (K + J * ρ + ρ ^ 2 * R ρ) ∧
+              deriv (Rotor.WLead.Bstar μ) (-(d * ρ ^ k)) =
+                -(↑k + 1) / ↑k * K * ρ - (↑k + 2) / ↑k * J * ρ ^ 2 + ρ ^ 3 * S ρ
+  Rotor.WLead.BoundaryAndSharpness.traces : n = 3 →
+      Filter.Tendsto (deriv (deriv (Rotor.WLead.Bstar μ))) (nhdsWithin 0 (Set.Iio 0)) (nhds (10 / (21 * d))) ∧
+        Filter.Tendsto (deriv (deriv (Rotor.WLead.Bstar μ))) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+  Rotor.WLead.BoundaryAndSharpness.sharp : ∃ a b c, a < 0 ∧ 0 < b ∧ c < 0 ∧ Rotor.WLead.ThreeBranches μ n d a b c
+  Rotor.WLead.BoundaryAndSharpness.tiny : ∀ (δ : ℝ),
+      0 < δ →
+        ∃ a ∈ Set.Ioo (-δ) 0,
+          ∃ b ∈ Set.Ioo 0 δ, ∃ c ∈ Set.Ioo (-δ) 0, Rotor.OddSharp.Realizes (Rotor.OddSharp.adjust μ a b c) δ
+constructor:
+  Rotor.WLead.BoundaryAndSharpness.mk {μ : Rotor.OddOrbit.Model} {n : ℕ} {d : ℝ} (positive : 0 < d)
+    (globalBoundary : ∀ (a : ℝ), Rotor.DGlobal.Frontier (Rotor.OddSharp.adjust μ a 0 0) (Rotor.WLead.Bstar μ a))
+    (chart : ∃ B Z, Rotor.WLead.Profile μ n d B Z ∧ Rotor.Edge.Data (n - 2) d B (Rotor.WLead.Bstar μ))
+    (regular : Rotor.Edge.Regularity (n - 2) d (Rotor.WLead.kappa n) (Rotor.WLead.Bstar μ))
+    (expansion :
+      let k := n - 2;
+      let K := Rotor.WLead.kappa n;
+      let J := Rotor.WLead.correction μ n d;
+      ∃ R S,
+        AnalyticAt ℝ R 0 ∧
+          AnalyticAt ℝ S 0 ∧
+            ∀ᶠ (ρ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+              Rotor.WLead.Bstar μ (-(d * ρ ^ k)) = d * ρ ^ (k + 1) * (K + J * ρ + ρ ^ 2 * R ρ) ∧
+                deriv (Rotor.WLead.Bstar μ) (-(d * ρ ^ k)) =
+                  -(↑k + 1) / ↑k * K * ρ - (↑k + 2) / ↑k * J * ρ ^ 2 + ρ ^ 3 * S ρ)
+    (traces :
+      n = 3 →
+        Filter.Tendsto (deriv (deriv (Rotor.WLead.Bstar μ))) (nhdsWithin 0 (Set.Iio 0)) (nhds (10 / (21 * d))) ∧
+          Filter.Tendsto (deriv (deriv (Rotor.WLead.Bstar μ))) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0))
+    (sharp : ∃ a b c, a < 0 ∧ 0 < b ∧ c < 0 ∧ Rotor.WLead.ThreeBranches μ n d a b c)
+    (tiny :
+      ∀ (δ : ℝ),
+        0 < δ →
+          ∃ a ∈ Set.Ioo (-δ) 0,
+            ∃ b ∈ Set.Ioo 0 δ, ∃ c ∈ Set.Ioo (-δ) 0, Rotor.OddSharp.Realizes (Rotor.OddSharp.adjust μ a b c) δ) :
+    Rotor.WLead.BoundaryAndSharpness μ n d
+structure Rotor.Edge.Regularity (k : ℕ) (d κ : ℝ) (B : ℝ → ℝ) : Prop
+number of parameters: 4
+fields:
+  Rotor.Edge.Regularity.value : (fun ρ => B (-(d * ρ ^ k)) - d * ρ ^ (k + 1) * κ) =O[nhdsWithin 0 (Set.Ioi 0)] fun ρ =>
+      ρ ^ (k + 2)
+  Rotor.Edge.Regularity.derivative : (fun ρ =>
+        deriv B (-(d * ρ ^ k)) + (↑k + 1) / ↑k * κ * ρ) =O[nhdsWithin 0 (Set.Ioi 0)]
+      fun ρ => ρ ^ 2
+  Rotor.Edge.Regularity.c1 : ContDiffAt ℝ 1 B 0
+  Rotor.Edge.Regularity.zero : B 0 = 0
+  Rotor.Edge.Regularity.tangent : HasDerivAt B 0 0
+  Rotor.Edge.Regularity.holder : Rotor.Edge.LocalHolder (deriv B) (↑k)⁻¹
+  Rotor.Edge.Regularity.sharp : ∀ (γ : ℝ), (↑k)⁻¹ < γ → ¬Rotor.Edge.LocalHolder (deriv B) γ
+  Rotor.Edge.Regularity.no_second : ¬DifferentiableAt ℝ (deriv B) 0
+constructor:
+  Rotor.Edge.Regularity.mk {k : ℕ} {d κ : ℝ} {B : ℝ → ℝ}
+    (value : (fun ρ => B (-(d * ρ ^ k)) - d * ρ ^ (k + 1) * κ) =O[nhdsWithin 0 (Set.Ioi 0)] fun ρ => ρ ^ (k + 2))
+    (derivative : (fun ρ => deriv B (-(d * ρ ^ k)) + (↑k + 1) / ↑k * κ * ρ) =O[nhdsWithin 0 (Set.Ioi 0)] fun ρ => ρ ^ 2)
+    (c1 : ContDiffAt ℝ 1 B 0) (zero : B 0 = 0) (tangent : HasDerivAt B 0 0)
+    (holder : Rotor.Edge.LocalHolder (deriv B) (↑k)⁻¹)
+    (sharp : ∀ (γ : ℝ), (↑k)⁻¹ < γ → ¬Rotor.Edge.LocalHolder (deriv B) γ)
+    (no_second : ¬DifferentiableAt ℝ (deriv B) 0) : Rotor.Edge.Regularity k d κ B
+structure Rotor.Drift.Expansion (A : Rotor.WLead.Law) (b k : ℝ) (B Z R : ℝ → ℝ) : Prop
+number of parameters: 6
+fields:
+  Rotor.Drift.Expansion.track : Rotor.WLead.Track A b 1 B Z
+  Rotor.Drift.Expansion.symmetry : ∀ᶠ (η : ℝ) in nhds 0, B (-η) = B η ∧ Z (-η) = Z η
+  Rotor.Drift.Expansion.remainder : AnalyticAt ℝ R 0
+  Rotor.Drift.Expansion.identity : ∀ᶠ (η : ℝ) in nhds 0, B η = b + k * η ^ 2 + η ^ 4 * R η
+constructor:
+  Rotor.Drift.Expansion.mk {A : Rotor.WLead.Law} {b k : ℝ} {B Z R : ℝ → ℝ} (track : Rotor.WLead.Track A b 1 B Z)
+    (symmetry : ∀ᶠ (η : ℝ) in nhds 0, B (-η) = B η ∧ Z (-η) = Z η) (remainder : AnalyticAt ℝ R 0)
+    (identity : ∀ᶠ (η : ℝ) in nhds 0, B η = b + k * η ^ 2 + η ^ 4 * R η) : Rotor.Drift.Expansion A b k B Z R
+def Rotor.WLead.Track : Rotor.WLead.Law → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun P b z B Z =>
+  B 0 = b ∧
+    Z 0 = z ∧
+      AnalyticAt ℝ B 0 ∧
+        AnalyticAt ℝ Z 0 ∧
+          deriv B 0 =
+              -deriv (fun w => Rotor.WLead.surface P ((w, b), z)) 0 /
+                deriv (fun v => Rotor.WLead.surface P ((0, v), z)) b ∧
+            (∀ᶠ (w : ℝ) in nhds 0, Rotor.WLead.FoldPoint P w (B w) (Z w)) ∧
+              ∀ᶠ (w : ℝ) in nhds 0,
+                Rotor.WLead.surface P ((w, B w), Z w) = 0 ∧
+                  Rotor.DoubleChart.slope (Rotor.WLead.surface P) ((w, B w), Z w) = 0
+structure Rotor.Joint.PhysicalGraph (μ : Rotor.OddOrbit.Model) (C : Rotor.Joint.Arg → ℝ) : Prop
+number of parameters: 2
+fields:
+  Rotor.Joint.PhysicalGraph.analytic : AnalyticAt ℝ C (Rotor.Joint.atModel μ)
+  Rotor.Joint.PhysicalGraph.diagram : ∀ᶠ (v : Rotor.Joint.Arg) in nhds (Rotor.Joint.atModel μ),
+      ∀ (h : 0 < v.1), Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.Joint.model μ v h)) (C v)
+  Rotor.Joint.PhysicalGraph.signs : Rotor.Joint.Signs C (Rotor.Joint.atModel μ)
+constructor:
+  Rotor.Joint.PhysicalGraph.mk {μ : Rotor.OddOrbit.Model} {C : Rotor.Joint.Arg → ℝ}
+    (analytic : AnalyticAt ℝ C (Rotor.Joint.atModel μ))
+    (diagram :
+      ∀ᶠ (v : Rotor.Joint.Arg) in nhds (Rotor.Joint.atModel μ),
+        ∀ (h : 0 < v.1), Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.Joint.model μ v h)) (C v))
+    (signs : Rotor.Joint.Signs C (Rotor.Joint.atModel μ)) : Rotor.Joint.PhysicalGraph μ C
+def Rotor.Joint.Signs : (Rotor.Joint.Arg → ℝ) → Rotor.Joint.Arg → Prop :=
+fun C v =>
+  0 < Rotor.Joint.second C v 1 0 ∧
+    0 < Rotor.Joint.cross C v ∧ 0 < Rotor.Joint.second C v 0 1 ∧ Rotor.Joint.det C v < 0 ∧ Rotor.Joint.strength C v < 0
+structure Rotor.Joint.Scale (μ : Rotor.OddOrbit.Model) (α p η : ℝ) : Prop
+number of parameters: 4
+fields:
+  Rotor.Joint.Scale.alpha : 0 < α
+  Rotor.Joint.Scale.positive : 0 < p
+  Rotor.Joint.Scale.below : p < 1
+  Rotor.Joint.Scale.coordinateA : p * μ.a / α = Rotor.Drift.Compact.a p
+  Rotor.Joint.Scale.coordinateB : p * μ.b / α ^ 2 = Rotor.Drift.Compact.b p
+  Rotor.Joint.Scale.strength : η = μ.ε * α ^ 3 / p
+  Rotor.Joint.Scale.normalized : η = μ.ε * Rotor.Joint.M μ.a μ.b ^ 3 * p ^ 2 / Rotor.Joint.D₀ p ^ 3
+  Rotor.Joint.Scale.small : η ≤ 64 * μ.ε * Rotor.Joint.M μ.a μ.b ^ 3
+  Rotor.Joint.Scale.nonzero : 0 < η
+  Rotor.Joint.Scale.minimum : Rotor.Joint.average μ.a μ.b α < 0 ∧
+      deriv (Rotor.Joint.average μ.a μ.b) α = 0 ∧
+        ∀ (x : ℝ), 0 ≤ x → x ≠ α → Rotor.Joint.average μ.a μ.b α < Rotor.Joint.average μ.a μ.b x
+  Rotor.Joint.Scale.intercept : -p * Rotor.Joint.average μ.a μ.b α / α ^ 3 = Rotor.Drift.Compact.c p
+constructor:
+  Rotor.Joint.Scale.mk {μ : Rotor.OddOrbit.Model} {α p η : ℝ} (alpha : 0 < α) (positive : 0 < p) (below : p < 1)
+    (coordinateA : p * μ.a / α = Rotor.Drift.Compact.a p) (coordinateB : p * μ.b / α ^ 2 = Rotor.Drift.Compact.b p)
+    (strength : η = μ.ε * α ^ 3 / p) (normalized : η = μ.ε * Rotor.Joint.M μ.a μ.b ^ 3 * p ^ 2 / Rotor.Joint.D₀ p ^ 3)
+    (small : η ≤ 64 * μ.ε * Rotor.Joint.M μ.a μ.b ^ 3) (nonzero : 0 < η)
+    (minimum :
+      Rotor.Joint.average μ.a μ.b α < 0 ∧
+        deriv (Rotor.Joint.average μ.a μ.b) α = 0 ∧
+          ∀ (x : ℝ), 0 ≤ x → x ≠ α → Rotor.Joint.average μ.a μ.b α < Rotor.Joint.average μ.a μ.b x)
+    (intercept : -p * Rotor.Joint.average μ.a μ.b α / α ^ 3 = Rotor.Drift.Compact.c p) : Rotor.Joint.Scale μ α p η
+structure Rotor.Release.Chart (μ : Rotor.OddOrbit.Model) (p₀ : Rotor.Release.Param) (L ν Ωref cref : ℝ) (I : Set ℝ)
+  (C T q : Rotor.Release.Param → ℝ) (B : Rotor.Release.Point → ℝ) : Prop
+number of parameters: 11
+fields:
+  Rotor.Release.Chart.analyticC : ContDiffAt ℝ ⊤ C p₀
+  Rotor.Release.Chart.analyticT : ContDiffAt ℝ ⊤ T p₀
+  Rotor.Release.Chart.analyticQ : ContDiffAt ℝ ⊤ q p₀
+  Rotor.Release.Chart.analyticB : ContDiffAt ℝ ⊤ B (p₀, q p₀)
+  Rotor.Release.Chart.positive : 0 < B (p₀, q p₀)
+  Rotor.Release.Chart.criticalGraph : ∀ᶠ (p : Rotor.Release.Param) in nhds p₀,
+      Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.Release.model μ p)) (C p) ∧
+        Rotor.DGlobal.critical (Rotor.OddRotate.vary (Rotor.Release.model μ p) (C p)) (T p) ∧
+          q p = Rotor.Release.peakQ L (T p) ∧
+            0 < q p ∧ B (p, q p) = Rotor.Release.beta μ L ν p (C p) (T p) ∧ 0 < Rotor.Release.beta μ L ν p (C p) (T p)
+  Rotor.Release.Chart.access : ∀ᶠ (z : Rotor.Release.Point) in nhds (p₀, q p₀),
+      Rotor.Release.Physical μ L ν Ωref cref I C q B z
+constructor:
+  Rotor.Release.Chart.mk {μ : Rotor.OddOrbit.Model} {p₀ : Rotor.Release.Param} {L ν Ωref cref : ℝ} {I : Set ℝ}
+    {C T q : Rotor.Release.Param → ℝ} {B : Rotor.Release.Point → ℝ} (analyticC : ContDiffAt ℝ ⊤ C p₀)
+    (analyticT : ContDiffAt ℝ ⊤ T p₀) (analyticQ : ContDiffAt ℝ ⊤ q p₀) (analyticB : ContDiffAt ℝ ⊤ B (p₀, q p₀))
+    (positive : 0 < B (p₀, q p₀))
+    (criticalGraph :
+      ∀ᶠ (p : Rotor.Release.Param) in nhds p₀,
+        Rotor.DGlobal.Diagram (Rotor.OddRotate.vary (Rotor.Release.model μ p)) (C p) ∧
+          Rotor.DGlobal.critical (Rotor.OddRotate.vary (Rotor.Release.model μ p) (C p)) (T p) ∧
+            q p = Rotor.Release.peakQ L (T p) ∧
+              0 < q p ∧
+                B (p, q p) = Rotor.Release.beta μ L ν p (C p) (T p) ∧ 0 < Rotor.Release.beta μ L ν p (C p) (T p))
+    (access : ∀ᶠ (z : Rotor.Release.Point) in nhds (p₀, q p₀), Rotor.Release.Physical μ L ν Ωref cref I C q B z) :
+    Rotor.Release.Chart μ p₀ L ν Ωref cref I C T q B
+structure Rotor.ReleaseJet.Regular (C Qstar : Rotor.ReleaseJet.Param → ℝ) (B τ : Rotor.ReleaseJet.Point → ℝ)
+  (p₀ : Rotor.ReleaseJet.Param) (ν Ωref cref : ℝ) : Prop
+number of parameters: 8
+fields:
+  Rotor.ReleaseJet.Regular.cubic : (fun z =>
+        τ z - Rotor.ReleaseJet.base C ν Ωref cref z -
+          max (Rotor.ReleaseJet.xi Qstar z) 0 ^ 2 * B (z.1, Qstar z.1)) =O[nhds (p₀, Qstar p₀)]
+      fun z => max (Rotor.ReleaseJet.xi Qstar z) 0 ^ 3
+  Rotor.ReleaseJet.Regular.smooth : ContDiffAt ℝ 1 τ (p₀, Qstar p₀)
+  Rotor.ReleaseJet.Regular.lip : ∃ K, ∃ U ∈ nhds (p₀, Qstar p₀), LipschitzOnWith K (fderiv ℝ τ) U
+  Rotor.ReleaseJet.Regular.sides : ∀ (u v : Rotor.ReleaseJet.Point),
+      Filter.Tendsto (fun z => Rotor.ReleaseJet.hess τ z u v)
+          (nhdsWithin (p₀, Qstar p₀) {z | 0 < Rotor.ReleaseJet.xi Qstar z})
+          (nhds (Rotor.ReleaseJet.hess (Rotor.ReleaseJet.active C Qstar B ν Ωref cref) (p₀, Qstar p₀) u v)) ∧
+        Filter.Tendsto (fun z => Rotor.ReleaseJet.hess τ z u v)
+          (nhdsWithin (p₀, Qstar p₀) {z | Rotor.ReleaseJet.xi Qstar z < 0})
+          (nhds (Rotor.ReleaseJet.hess (Rotor.ReleaseJet.base C ν Ωref cref) (p₀, Qstar p₀) u v))
+  Rotor.ReleaseJet.Regular.jump : ∀ (u v : Rotor.ReleaseJet.Point),
+      Rotor.ReleaseJet.hess (Rotor.ReleaseJet.active C Qstar B ν Ωref cref) (p₀, Qstar p₀) u v =
+        Rotor.ReleaseJet.hess (Rotor.ReleaseJet.base C ν Ωref cref) (p₀, Qstar p₀) u v +
+          2 * B (p₀, Qstar p₀) * (fderiv ℝ (Rotor.ReleaseJet.xi Qstar) (p₀, Qstar p₀)) u *
+            (fderiv ℝ (Rotor.ReleaseJet.xi Qstar) (p₀, Qstar p₀)) v
+  Rotor.ReleaseJet.Regular.det : Rotor.ReleaseJet.det3
+        (Rotor.ReleaseJet.hess (Rotor.ReleaseJet.active C Qstar B ν Ωref cref) (p₀, Qstar p₀)) =
+      2 * B (p₀, Qstar p₀) / ν ^ 2 * Rotor.ReleaseJet.det2 C p₀
+  Rotor.ReleaseJet.Regular.singular : ¬DifferentiableAt ℝ (deriv fun r => τ (p₀, r)) (Qstar p₀)
+constructor:
+  Rotor.ReleaseJet.Regular.mk {C Qstar : Rotor.ReleaseJet.Param → ℝ} {B τ : Rotor.ReleaseJet.Point → ℝ}
+    {p₀ : Rotor.ReleaseJet.Param} {ν Ωref cref : ℝ}
+    (cubic :
+      (fun z =>
+          τ z - Rotor.ReleaseJet.base C ν Ωref cref z -
+            max (Rotor.ReleaseJet.xi Qstar z) 0 ^ 2 * B (z.1, Qstar z.1)) =O[nhds (p₀, Qstar p₀)]
+        fun z => max (Rotor.ReleaseJet.xi Qstar z) 0 ^ 3)
+    (smooth : ContDiffAt ℝ 1 τ (p₀, Qstar p₀)) (lip : ∃ K, ∃ U ∈ nhds (p₀, Qstar p₀), LipschitzOnWith K (fderiv ℝ τ) U)
+    (sides :
+      ∀ (u v : Rotor.ReleaseJet.Point),
+        Filter.Tendsto (fun z => Rotor.ReleaseJet.hess τ z u v)
+            (nhdsWithin (p₀, Qstar p₀) {z | 0 < Rotor.ReleaseJet.xi Qstar z})
+            (nhds (Rotor.ReleaseJet.hess (Rotor.ReleaseJet.active C Qstar B ν Ωref cref) (p₀, Qstar p₀) u v)) ∧
+          Filter.Tendsto (fun z => Rotor.ReleaseJet.hess τ z u v)
+            (nhdsWithin (p₀, Qstar p₀) {z | Rotor.ReleaseJet.xi Qstar z < 0})
+            (nhds (Rotor.ReleaseJet.hess (Rotor.ReleaseJet.base C ν Ωref cref) (p₀, Qstar p₀) u v)))
+    (jump :
+      ∀ (u v : Rotor.ReleaseJet.Point),
+        Rotor.ReleaseJet.hess (Rotor.ReleaseJet.active C Qstar B ν Ωref cref) (p₀, Qstar p₀) u v =
+          Rotor.ReleaseJet.hess (Rotor.ReleaseJet.base C ν Ωref cref) (p₀, Qstar p₀) u v +
+            2 * B (p₀, Qstar p₀) * (fderiv ℝ (Rotor.ReleaseJet.xi Qstar) (p₀, Qstar p₀)) u *
+              (fderiv ℝ (Rotor.ReleaseJet.xi Qstar) (p₀, Qstar p₀)) v)
+    (det :
+      Rotor.ReleaseJet.det3 (Rotor.ReleaseJet.hess (Rotor.ReleaseJet.active C Qstar B ν Ωref cref) (p₀, Qstar p₀)) =
+        2 * B (p₀, Qstar p₀) / ν ^ 2 * Rotor.ReleaseJet.det2 C p₀)
+    (singular : ¬DifferentiableAt ℝ (deriv fun r => τ (p₀, r)) (Qstar p₀)) :
+    Rotor.ReleaseJet.Regular C Qstar B τ p₀ ν Ωref cref
+structure Rotor.Release.ReleaseTest (μ : Rotor.OddOrbit.Model) (L t : ℝ) : Prop
+number of parameters: 3
+fields:
+  Rotor.Release.ReleaseTest.shot : Rotor.OddOrbit.live μ t
+  Rotor.Release.ReleaseTest.matched : Rotor.OddOrbit.E μ t = 0
+  Rotor.Release.ReleaseTest.unstable : 1 < Rotor.OddOrbit.multiplier μ t
+  Rotor.Release.ReleaseTest.repels : Rotor.OddOrbit.Repelling μ (Rotor.OddOrbit.α μ t)
+  Rotor.Release.ReleaseTest.outer : ∃ r,
+      t < r ∧
+        Rotor.OddOrbit.live μ r ∧
+          Rotor.OddOrbit.E μ r = 0 ∧
+            Rotor.OddOrbit.multiplier μ r ∈ Set.Ioo 0 1 ∧
+              Rotor.OddOrbit.Attracting μ (Rotor.OddOrbit.α μ r) ∧
+                ∀ Q > 0,
+                  (Rotor.Release.Access μ (Q / L) ↔ Rotor.Release.peakQ L t < Q) ∧
+                    (Q = Rotor.Release.peakQ L t → Rotor.Release.AtInner μ (Q / L)) ∧
+                      ∀ (x y : ℝ → ℝ),
+                        Rotor.Release.Released μ (Q / L) x y →
+                          (Rotor.DGlobal.ToCycle μ (Rotor.OddOrbit.α μ r) x y ↔ Rotor.Release.peakQ L t < Q) ∧
+                            (Q < Rotor.Release.peakQ L t → Rotor.DGlobal.ToOrigin x y)
+constructor:
+  Rotor.Release.ReleaseTest.mk {μ : Rotor.OddOrbit.Model} {L t : ℝ} (shot : Rotor.OddOrbit.live μ t)
+    (matched : Rotor.OddOrbit.E μ t = 0) (unstable : 1 < Rotor.OddOrbit.multiplier μ t)
+    (repels : Rotor.OddOrbit.Repelling μ (Rotor.OddOrbit.α μ t))
+    (outer :
+      ∃ r,
+        t < r ∧
+          Rotor.OddOrbit.live μ r ∧
+            Rotor.OddOrbit.E μ r = 0 ∧
+              Rotor.OddOrbit.multiplier μ r ∈ Set.Ioo 0 1 ∧
+                Rotor.OddOrbit.Attracting μ (Rotor.OddOrbit.α μ r) ∧
+                  ∀ Q > 0,
+                    (Rotor.Release.Access μ (Q / L) ↔ Rotor.Release.peakQ L t < Q) ∧
+                      (Q = Rotor.Release.peakQ L t → Rotor.Release.AtInner μ (Q / L)) ∧
+                        ∀ (x y : ℝ → ℝ),
+                          Rotor.Release.Released μ (Q / L) x y →
+                            (Rotor.DGlobal.ToCycle μ (Rotor.OddOrbit.α μ r) x y ↔ Rotor.Release.peakQ L t < Q) ∧
+                              (Q < Rotor.Release.peakQ L t → Rotor.DGlobal.ToOrigin x y)) :
+    Rotor.Release.ReleaseTest μ L t
+structure Rotor.Release.ImpactTest (μ : Rotor.OddOrbit.Model) (t : ℝ) : Prop
+number of parameters: 2
+fields:
+  Rotor.Release.ImpactTest.positive : 0 < Rotor.OddOrbit.α μ t
+  Rotor.Release.ImpactTest.wellPosed : Rotor.DGlobal.Evolution μ
+  Rotor.Release.ImpactTest.outcomes : ∃ r Γ,
+      t < r ∧
+        Rotor.OddOrbit.live μ r ∧
+          Rotor.OddOrbit.E μ r = 0 ∧
+            Rotor.OddOrbit.Attracting μ (Rotor.OddOrbit.α μ r) ∧
+              Rotor.OddOrbit.Orbit μ Γ ∧
+                (0, Rotor.OddOrbit.α μ t) ∈ Γ ∧
+                  ∀ scale > 0,
+                    ∀ (x y : ℝ → ℝ),
+                      Rotor.DGlobal.Forward μ x y →
+                        x 0 = 0 →
+                          (Rotor.DGlobal.ToOrigin x y ↔ scale * |y 0| < scale * Rotor.OddOrbit.α μ t) ∧
+                            (Rotor.DGlobal.ToCycle μ (Rotor.OddOrbit.α μ t) x y ↔
+                                scale * |y 0| = scale * Rotor.OddOrbit.α μ t) ∧
+                              (scale * |y 0| = scale * Rotor.OddOrbit.α μ t → ∀ s ≥ 0, (x s, y s) ∈ Γ) ∧
+                                (Rotor.DGlobal.ToCycle μ (Rotor.OddOrbit.α μ r) x y ↔
+                                  scale * Rotor.OddOrbit.α μ t < scale * |y 0|)
+constructor:
+  Rotor.Release.ImpactTest.mk {μ : Rotor.OddOrbit.Model} {t : ℝ} (positive : 0 < Rotor.OddOrbit.α μ t)
+    (wellPosed : Rotor.DGlobal.Evolution μ)
+    (outcomes :
+      ∃ r Γ,
+        t < r ∧
+          Rotor.OddOrbit.live μ r ∧
+            Rotor.OddOrbit.E μ r = 0 ∧
+              Rotor.OddOrbit.Attracting μ (Rotor.OddOrbit.α μ r) ∧
+                Rotor.OddOrbit.Orbit μ Γ ∧
+                  (0, Rotor.OddOrbit.α μ t) ∈ Γ ∧
+                    ∀ scale > 0,
+                      ∀ (x y : ℝ → ℝ),
+                        Rotor.DGlobal.Forward μ x y →
+                          x 0 = 0 →
+                            (Rotor.DGlobal.ToOrigin x y ↔ scale * |y 0| < scale * Rotor.OddOrbit.α μ t) ∧
+                              (Rotor.DGlobal.ToCycle μ (Rotor.OddOrbit.α μ t) x y ↔
+                                  scale * |y 0| = scale * Rotor.OddOrbit.α μ t) ∧
+                                (scale * |y 0| = scale * Rotor.OddOrbit.α μ t → ∀ s ≥ 0, (x s, y s) ∈ Γ) ∧
+                                  (Rotor.DGlobal.ToCycle μ (Rotor.OddOrbit.α μ r) x y ↔
+                                    scale * Rotor.OddOrbit.α μ t < scale * |y 0|)) :
+    Rotor.Release.ImpactTest μ t
+structure Rotor.Trap.Load (f : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  Rotor.Trap.Load.measurable : Measurable f
+  Rotor.Trap.Load.bounded : ∀ᵐ (t : ℝ), |f t| ≤ 25e-4
+constructor:
+  Rotor.Trap.Load.mk {f : ℝ → ℝ} (measurable : Measurable f) (bounded : ∀ᵐ (t : ℝ), |f t| ≤ 25e-4) : Rotor.Trap.Load f
+structure Rotor.Trap.Physical (a b c : ℝ) (f g : ℝ → ℝ) (v : ℝ) (x p w y : ℝ → ℝ) : Prop
+number of parameters: 10
+fields:
+  Rotor.Trap.Physical.hx : x 0 = 0
+  Rotor.Trap.Physical.hp : p 0 = v
+  Rotor.Trap.Physical.hw : w 0 = 0
+  Rotor.Trap.Physical.hy : y 0 = 0
+  Rotor.Trap.Physical.sol : ∀ t ≥ 0, Rotor.Trap.System a b c x p w y f g 0 t
+constructor:
+  Rotor.Trap.Physical.mk {a b c : ℝ} {f g : ℝ → ℝ} {v : ℝ} {x p w y : ℝ → ℝ} (hx : x 0 = 0) (hp : p 0 = v)
+    (hw : w 0 = 0) (hy : y 0 = 0) (sol : ∀ t ≥ 0, Rotor.Trap.System a b c x p w y f g 0 t) :
+    Rotor.Trap.Physical a b c f g v x p w y
+def Rotor.Sync.Outcome : ℝ → ℝ → ℝ → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → (ℝ → Prop) → Prop :=
+fun A φ a b c F G v Q =>
+  (∃ x p w y, Rotor.Sync.Physical A φ a b c F G v x p w y) ∧
+    (∀ (x p w y x' p' w' y' : ℝ → ℝ),
+        Rotor.Sync.Physical A φ a b c F G v x p w y →
+          Rotor.Sync.Physical A φ a b c F G v x' p' w' y' →
+            ∀ t ≥ 0, x t = x' t ∧ p t = p' t ∧ w t = w' t ∧ y t = y' t) ∧
+      ∀ (x p w y : ℝ → ℝ),
+        Rotor.Sync.Physical A φ a b c F G v x p w y →
+          (∀ t ≥ 0,
+              |x t| < 2.2 ∧
+                |p t| < 3 ∧ Rotor.Trap.auxE (w t - Rotor.Sync.S A φ t) (y t - Rotor.Sync.H A φ t) ≤ 784e-4) ∧
+            ∀ s ≥ 5, Q (Rotor.Trap.peak150 x s)
+module PaperGlobal 11
+constant	PaperGlobal	definition	Rotor.DGlobal.StableRest	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	_private.PaperGlobal.0.Rotor.DGlobal.zero_prefix	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	Rotor.DGlobal.coeff.forward_bounded	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	Rotor.DGlobal.coeff.destination	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	Rotor.DGlobal.sharp_two	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	Rotor.DGlobal.coeff.global_rest	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	Rotor.DGlobal.Partition.hidden	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	Rotor.DGlobal.Bstar_slope	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	Rotor.DGlobal.zero_attractor	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	Rotor.DGlobal.coeff.stable_rest	propext,Classical.choice,Quot.sound	safe
+constant	PaperGlobal	theorem	Rotor.DGlobal.Sweep.positive_tail	propext,Classical.choice,Quot.sound	safe
+module PaperAnalysis 10
+constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.mixed_examples	propext,Classical.choice,Quot.sound	safe
+constant	PaperAnalysis	theorem	Rotor.VarFlow.static.eq_1	propext,Classical.choice,Quot.sound	safe
+constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.fold_slopes	propext,Classical.choice,Quot.sound	safe
+constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.mixed.eq_1	propext,Classical.choice,Quot.sound	safe
+constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.septic_drift	propext,Classical.choice,Quot.sound	safe
+constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.all_monomials	propext,Classical.choice,Quot.sound	safe
+constant	PaperAnalysis	definition	Rotor.PaperAnalysis.mixed	propext,Classical.choice,Quot.sound	safe
+constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.septic_scaling	propext,Classical.choice,Quot.sound	safe
+constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.constant_shift	propext,Classical.choice,Quot.sound	safe
+constant	PaperAnalysis	theorem	Rotor.PaperAnalysis.identify_direction	propext,Classical.choice,Quot.sound	safe
+module PaperImpact 11
+constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.OddOrbit.live.sum_lower	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.impact_gt_release	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.Release.peakQ.eq_1	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.OddOrbit.branchSum._proof_1	propext	safe
+constant	PaperImpact	theorem	Rotor.OddOrbit.live.strict_sum	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.OddOrbit.branchSum.eq_1	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.OddOrbit.live.branchSum_deriv	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.OddOrbit.live.sum_decreases	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	_private.PaperImpact.0.Rotor.OddOrbit.nonflat	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	definition	Rotor.OddOrbit.branchSum	propext,Classical.choice,Quot.sound	safe
+constant	PaperImpact	theorem	Rotor.OddOrbit.live.axis_gt_turn	propext,Classical.choice,Quot.sound	safe
+module PaperRelease 8
+constant	PaperRelease	theorem	Rotor.OddOrbit.SolvesAt.mechanical	propext,Classical.choice,Quot.sound	safe
+constant	PaperRelease	theorem	Rotor.Release.high_release	propext,Classical.choice,Quot.sound	safe
+constant	PaperRelease	theorem	Rotor.Release.septic_active_limit	propext,Classical.choice,Quot.sound	safe
+constant	PaperRelease	definition	Rotor.OddOrbit.mechanicalVelocity	propext,Classical.choice,Quot.sound	safe
+constant	PaperRelease	theorem	Rotor.Release.threshold.eq_1	propext,Classical.choice,Quot.sound	safe
+constant	PaperRelease	theorem	_private.PaperRelease.0.Rotor.Release.slice_second	propext,Classical.choice,Quot.sound	safe
+constant	PaperRelease	theorem	Rotor.ReleaseJet.det3_limit	propext,Classical.choice,Quot.sound	safe
+constant	PaperRelease	theorem	Rotor.Release.fixed_strength_det	propext,Classical.choice,Quot.sound	safe
+module RotorAdd 43
+constant	RotorAdd	theorem	Rotor.Supplement.nominal_contrast._simp_1_2	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.forward	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.linked._unsafe_rec		partial
+constant	RotorAdd	theorem	Rotor.Supplement.translated	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.smallA_example	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.linked.match_1		safe
+constant	RotorAdd	theorem	Rotor.Supplement.smallA_example._proof_1_1		safe
+constant	RotorAdd	theorem	Rotor.Trap.Shock.eq_1	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.forward_sync	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.row_totals	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.harmonic_loads	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.first_variation	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.clock_small	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.linked._f		safe
+constant	RotorAdd	theorem	Rotor.Supplement.clock_large	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.positive_strip	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.nominal	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.linked		safe
+constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_3	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.strip_polynomials	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_5	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.B_strict	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.decay_estimate	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.aux_bound	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.linked._sunfold		safe
+constant	RotorAdd	theorem	Rotor.Supplement.smallA_example._proof_1_2		safe
+constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_1	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.scales	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.difference_law	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.summaries		safe
+constant	RotorAdd	theorem	Rotor.Supplement.stop_margin._proof_1_1		safe
+constant	RotorAdd	theorem	Rotor.Supplement.stop_margin	propext,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.nominal_contrast	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.damping_data	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.rest_friction	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.second_speed	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.first_energy	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	definition	Rotor.Supplement.rowData	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.row_totals._proof_1_1	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_6	propext,Classical.choice,Quot.sound	safe
+constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_2	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_7	propext	safe
+constant	RotorAdd	theorem	Rotor.Supplement.difference_law._simp_1_4	propext	safe
+all 5 modules loaded

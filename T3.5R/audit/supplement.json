@@ -1,0 +1,33 @@
+{
+  "modules": 45,
+  "built": 45,
+  "cached": 0,
+  "replay_entries": 958,
+  "named_axiom_checks": 1672,
+  "distinct_named_checks": 1379,
+  "public_theorems": 291,
+  "joint_imports": 516,
+  "joint_import_entries_in_extra": 958,
+  "joint_import_entries": 17548,
+  "joint_import_distinct_names": 17522,
+  "joint_import_entry_kinds": {
+    "definition": 2387,
+    "theorem": 14587,
+    "recursor": 189,
+    "constructor": 196,
+    "inductive": 189
+  },
+  "joint_import_safety": {
+    "safe": 17517,
+    "partial": 31
+  },
+  "source_inventory_public_theorems_all": 6993,
+  "root_only_primary_checks": 5997,
+  "distinct_root_only_primary_checks": 5633,
+  "all_primary_checks": 6017,
+  "distinct_all_primary_checks": 5648,
+  "distinct_combined_named_checks": 7013,
+  "all_primary_and_supplementary_checks": 7689,
+  "artifact_hashes": 728,
+  "toolchain": "Lean (version 4.34.0-rc2, x86_64-w64-windows-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)"
+}

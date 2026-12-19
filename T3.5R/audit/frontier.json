@@ -83,5 +83,18 @@
       "modules": 8,
       "entries": 98
     }
+  },
+  "complete_library": {
+    "modules": 516,
+    "additional_modules": 45,
+    "kernel_entries": 17548,
+    "additional_entries": 958,
+    "axiom_checks_distinct": 7013,
+    "details": "supplement.json",
+    "extra_paper_proof_files": 5,
+    "extra_paper_proof_entries": 83,
+    "paper_index_declarations": 86,
+    "numbered_results": 12,
+    "remarks": 1
   }
 }
